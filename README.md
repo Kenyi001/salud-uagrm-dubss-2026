@@ -13,13 +13,15 @@ Plataforma web *mobile-first*, autocontenida y responsiva diseñada para el regi
 ├── index.html                                  # Aplicación web completa (SPA autocontenida, mobile-first)
 ├── README.md                                   # Documentación técnica del repositorio
 ├── docs/
-│   └── TRABAJO_FINAL_DUBSS_UAGRM_2026.md       # Informe Final institucional (APA 7.ª ed., piloto n=15 y SUS)
+│   ├── TRABAJO_FINAL_DUBSS_UAGRM_2026.md       # Informe Final institucional (APA 7.ª ed., piloto n=15 y SUS)
+│   └── TRABAJO_FINAL_DUBSS_UAGRM_2026.pdf      # Informe Final paginado oficial (30 páginas exactas)
 ├── data/
 │   ├── respaldo_piloto_estudiantes_uagrm.csv   # Dataset piloto UTF-8 (15 registros de estudiantes UAGRM)
 │   ├── evaluacion_usabilidad_sus.csv           # Matriz de 10 ítems SUS (n=15, promedio 83.50/100)
 │   └── muestra_exportacion_sistema.json        # Respaldo JSON consolidado del sistema y métricas piloto
 ├── scripts/
-│   └── generar_evidencias.py                   # Verificación de CSV/JSON, lógica evaluateHabits y capturas móviles
+│   ├── generar_evidencias.py                   # Verificación de CSV/JSON, lógica evaluateHabits y capturas móviles
+│   └── generar_pdf_30p.py                      # Generador reproducible del Informe Final PDF (30 páginas)
 └── evidencias/                                 # Capturas móviles automatizadas (390x844) generadas por Playwright
 ```
 
@@ -74,6 +76,10 @@ Cada variable se puntúa en una escala de 1 a 3 puntos:
 2. Ejecutar el script de auditoría de datos, verificación móvil (`390x844`) y generación de capturas:
    ```bash
    python scripts/generar_evidencias.py
+   ```
+3. Regenerar el Informe Final oficial en PDF (30 páginas exactas con gráficos `matplotlib` y capturas):
+   ```bash
+   python scripts/generar_pdf_30p.py
    ```
 
 ---

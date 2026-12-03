@@ -11,184 +11,252 @@
 
 **Autora:** Ariane Somoza  
 **Unidad Receptora:** Dirección Universitaria de Bienestar Social y Salud (D.U.B.S.S.)  
-**Sede:** Ciudad Universitaria, Santa Cruz de la Sierra, Bolivia  
+**Sede:** Ciudad Universitaria, Campus Central, Módulo 292, Santa Cruz de la Sierra, Bolivia  
 **Gestión:** 2026  
 
 ---
 
 </div>
 
+## Ficha Técnica del Proyecto
+
+| Elemento | Descripción Institucional |
+| :--- | :--- |
+| **Título del Proyecto** | SaludUAGRM — Sistema Web de Seguimiento de Hábitos de Salud Estudiantil |
+| **Institución** | Universidad Autónoma "Gabriel René Moreno" (U.A.G.R.M.) |
+| **Dependencia Técnica** | Dirección Universitaria de Bienestar Social y Salud (D.U.B.S.S.) |
+| **Autoría** | Ariane Somoza |
+| **Periodo de Ejecución** | Mayo – Noviembre de 2026 |
+| **Arquitectura Tecnológica** | Aplicación Web *Mobile-First* autocontenida (HTML5, Tailwind CSS, JS ES6+, Chart.js, Lucide) con integración Firebase Auth/Cloud Firestore y fallback local resiliente |
+| **Muestra de Validación Piloto** | `n = 15` estudiantes regulares de 9 carreras y 8 unidades facultativas de la U.A.G.R.M. |
+| **Instrumento de Usabilidad** | System Usability Scale (SUS) — Puntaje promedio: **83.50 / 100** (DE = 5.89) |
+| **Repositorio y Despliegue** | `https://github.com/Kenyi001/salud-uagrm-dubss-2026` · GitHub Pages |
+
+---
+
 ## Resumen
 
-El presente informe final documenta el diseño, desarrollo, despliegue y validación piloto del sistema web **SaludUAGRM**, orientado al seguimiento preventivo de hábitos de salud en estudiantes de la Universidad Autónoma "Gabriel René Moreno" (U.A.G.R.M.), en coordinación operativa con la Dirección Universitaria de Bienestar Social y Salud (D.U.B.S.S.) durante la gestión 2026. La problemática abordada radica en la ausencia de herramientas digitales accesibles, rápidas y estandarizadas que permitan a los universitarios monitorear indicadores cotidianos críticos —descanso nocturno, hidratación, actividad física y estrés académico percibido— y generar alertas tempranas antes de que el deterioro conductual afecte su desempeño académico o salud integral.
+El presente informe final documenta el diseño, ingeniería de software, validación funcional y estudio piloto del sistema web **SaludUAGRM**, concebido para el seguimiento preventivo de hábitos de salud en estudiantes de la Universidad Autónoma "Gabriel René Moreno" (U.A.G.R.M.), en articulación con los objetivos asistenciales de la Dirección Universitaria de Bienestar Social y Salud (D.U.B.S.S.) durante la gestión 2026. La problemática central identificada radica en la ausencia de una herramienta digital institucional accesible, inmediata y estandarizada que permita al estudiantado monitorear sus rutinas diarias en cuatro dimensiones determinantes del rendimiento y la salud integral: descanso nocturno, consumo hídrico, actividad física y nivel de estrés percibido.
 
-Desde el enfoque de ingeniería web *mobile-first*, se implementó una aplicación web autocontenida en HTML5, Tailwind CSS, JavaScript ES6+, Chart.js y Lucide Icons, con integración preparada para Firebase Authentication y Cloud Firestore junto con un mecanismo de respaldo resiliente local. El núcleo analítico se basa en la función determinística `evaluateHabits`, la cual pondera cuatro variables en escala de 1 a 3 puntos e incorpora una regla de alerta compuesta cuando concurren sueño insuficiente y estrés elevado. Durante el periodo mayo–noviembre de 2026 se ejecutó el ciclo completo de desarrollo y una prueba piloto con una muestra de `n = 15` estudiantes de nueve carreras de la U.A.G.R.M. Los resultados muestran un índice global de bienestar promedio de `2.28 / 3.00`, con 40.00% de registros en estado *Bueno*, 26.67% en *Cuidado* y 33.33% en *Riesgo*. La evaluación de usabilidad mediante la Escala de Usabilidad del Sistema (SUS) arrojó un puntaje promedio de **83.50 / 100** (DE = 5.89), ubicado en el rango *Excelente / Mejor imaginable*, confirmando la pertinencia técnica y operativa de la plataforma para su adopción institucional.
+A nivel tecnológico, se construyó una aplicación web de página única (*Single Page Application*) bajo enfoque *mobile-first*, autocontenida en HTML5, Tailwind CSS, JavaScript ES6+, Chart.js y Lucide Icons, con soporte de persistencia híbrida mediante Firebase Authentication y Cloud Firestore acompañado de respaldo resiliente en memoria y almacenamiento local (`localStorage`). El motor analítico incorpora la función determinística `evaluateHabits`, la cual puntúa cada variable entre 1 y 3 puntos, calcula un índice global de bienestar (`1.00` a `3.00`) y ejecuta una regla de seguridad compuesta capaz de emitir alertas tempranas de **Riesgo** cuando coexisten déficit de sueño y estrés académico elevado.
 
-**Palabras clave:** bienestar estudiantil, hábitos de salud, sistema web *mobile-first*, usabilidad SUS, U.A.G.R.M., D.U.B.S.S.
+Entre mayo y noviembre de 2026 se completaron siete fases mensuales de ejecución culminando con una validación piloto sobre `n = 15` estudiantes pertenecientes a nueve carreras de la U.A.G.R.M. Los hallazgos cuantitativos registraron un índice global de bienestar de `2.28 / 3.00`, con una distribución del 40.00% en categoría *Bueno* (`6` estudiantes), 26.67% en *Cuidado* (`4` estudiantes) y 33.33% en *Riesgo* (`5` estudiantes). Paralelamente, la evaluación de usabilidad mediante la Escala SUS alcanzó una media de **83.50 / 100** (DE = 5.89; rango `75.00–92.50`), ubicándose en la categoría *Excelente / Mejor imaginable*. Estos resultados confirman la factibilidad técnica, la precisión clasificatoria y la alta aceptación estudiantil de SaludUAGRM como instrumento de prevención temprana para la D.U.B.S.S.
+
+**Palabras clave:** bienestar estudiantil, salud preventiva, hábitos universitarios, sistema web *mobile-first*, Escala SUS, U.A.G.R.M., D.U.B.S.S.
 
 ---
 
 ## Abstract
 
-This final report documents the design, software development, deployment, and pilot validation of **SaludUAGRM**, a web-based student health habit tracking system conceived for the University Directorate of Social Welfare and Health (D.U.B.S.S.) at the Universidad Autónoma "Gabriel René Moreno" (U.A.G.R.M.) during the 2026 academic year. University students frequently experience sleep deprivation, inadequate hydration, sedentary routines, and heightened perceived academic stress, yet lack lightweight digital tools capable of providing immediate, standardized preventive feedback.
+This final report documents the design, software engineering, functional verification, and pilot validation of **SaludUAGRM**, a web-based preventive health habit tracking system developed for students at the Universidad Autónoma "Gabriel René Moreno" (U.A.G.R.M.) in alignment with the University Directorate of Social Welfare and Health (D.U.B.S.S.) during the 2026 academic term. University students routinely experience sleep restriction, insufficient water intake, physical inactivity, and acute perceived stress during examination periods, yet lack lightweight digital tools capable of translating daily self-monitoring into standardized preventive feedback.
 
-Using a mobile-first web architecture, the platform was built as a self-contained single-page application utilizing HTML5, Tailwind CSS, vanilla JavaScript, Chart.js, and Lucide Icons, paired with Firebase Authentication and Cloud Firestore integration plus a resilient local fallback store. At its core lies the deterministic classification algorithm `evaluateHabits`, which scores sleep duration, daily water intake, physical exercise, and perceived stress on a 1-to-3 scale and enforces a compound risk rule when sleep deficiency and high stress co-occur. Between May and November 2026, iterative development and a pilot validation study (`n = 15` U.A.G.R.M. students across nine undergraduate programs) were completed. Pilot findings yielded a mean global wellness index of `2.28 / 3.00` (40.00% *Good*, 26.67% *Caution*, and 33.33% *Risk*). System usability assessed via the System Usability Scale (SUS) achieved a mean score of **83.50 / 100** (SD = 5.89), corresponding to *Excellent / Best Imaginable* usability and demonstrating strong readiness for institutional adoption.
+Implemented under a mobile-first paradigm, SaludUAGRM operates as a self-contained single-page web application built with HTML5, Tailwind CSS, vanilla JavaScript ES6+, Chart.js, and Lucide Icons, integrating Firebase Authentication and Cloud Firestore alongside a resilient local fallback store. At the core of its clinical-preventive logic, the deterministic `evaluateHabits` algorithm scores sleep duration, daily hydration, physical activity, and perceived stress on a 1-to-3 scale and enforces a compound risk rule whenever sleep deficiency and elevated stress co-occur.
 
-**Keywords:** student wellness, preventive health tracking, mobile-first web application, System Usability Scale, U.A.G.R.M.
+Following seven monthly development stages between May and November 2026, a pilot validation study (`n = 15` U.A.G.R.M. students across nine undergraduate programs) was conducted. Quantitative results showed a mean global wellness index of `2.28 / 3.00`, distributed across *Good* (40.00%), *Caution* (26.67%), and *Risk* (33.33%). Usability testing via the 10-item System Usability Scale (SUS) yielded a mean score of **83.50 / 100** (SD = 5.89; range `75.00–92.50`), corresponding to *Excellent / Best Imaginable* usability. Findings demonstrate that SaludUAGRM is technically sound, transparent, and well suited for institutional deployment within the D.U.B.S.S.
+
+**Keywords:** student wellness, preventive health, mobile-first web application, System Usability Scale, U.A.G.R.M.
 
 ---
 
-## 1. Introducción
+## Capítulo I: Introducción
 
-### 1.1 Planteamiento del problema
+### 1.1 Antecedentes institucionales
 
-La transición hacia la vida universitaria y la carga académica sostenida en carreras de alta exigencia teórica y práctica exponen al estudiantado a alteraciones frecuentes en sus rutinas de autocuidado. En el contexto de la Universidad Autónoma "Gabriel René Moreno" (U.A.G.R.M.), en Santa Cruz de la Sierra, los periodos de evaluaciones parciales, prácticas clínicas, entregas de proyectos y jornadas laborales paralelas suelen traducirse en restricción crónica del sueño, bajo consumo de agua, reducción de la actividad física y picos de estrés percibido.
+La Universidad Autónoma "Gabriel René Moreno" (U.A.G.R.M.), con sede principal en Santa Cruz de la Sierra, Bolivia, congrega a decenas de miles de estudiantes distribuidos en múltiples facultades científicas, tecnológicas, médicas, jurídicas, económicas y humanísticas. Dentro de su estructura orgánica de apoyo estudiantil, la Dirección Universitaria de Bienestar Social y Salud (D.U.B.S.S.) —ubicada en los Módulos Universitarios del Campus Central, Av. Busch, Módulo 292— cumple el rol estratégico de promover el bienestar físico, psicológico y socioeconómico de los universitarios regulares mediante programas de atención médica, orientación psicológica, becas alimentarias, albergue y prevención sanitaria.
 
-La Dirección Universitaria de Bienestar Social y Salud (D.U.B.S.S.), ubicada en el Campus Central (Módulo 292), brinda servicios médicos, psicológicos y socioeconómicos a la comunidad estudiantil; no obstante, la detección oportuna de hábitos de riesgo suele producirse únicamente cuando el estudiante acude de manera reactiva a consulta o enfrenta dificultades académicas manifiestas. La carencia de un sistema digital liviano de autoseguimiento diario dificulta tanto la autorregulación individual del estudiante como la generación de registros estructurados para el acompañamiento preventivo.
+A pesar de la cobertura asistencial presencial ofrecida por la D.U.B.S.S., las dinámicas contemporáneas del estudiantado demandan mecanismos digitales complementarios orientados a la prevención primaria. Gran parte de las consultas estudiantiles por fatiga crónica, cefaleas tensionales, deshidratación leve o cuadros de ansiedad académica llegan a los servicios universitarios en etapas tardías, cuando el deterioro conductual ya ha repercutido en el rendimiento semestral o en la continuidad académica.
 
-### 1.2 Justificación institucional y tecnológica
+### 1.2 Planteamiento y formulación del problema
 
-El desarrollo de **SaludUAGRM** responde a la necesidad de dotar a la D.U.B.S.S. y al estudiantado de una herramienta preventiva accesible desde cualquier teléfono inteligente sin requerir instalación nativa compleja ni consumo elevado de datos. Su arquitectura *mobile-first*, con respaldo exportable en formatos abiertos (`.csv` UTF-8 con BOM y `.json`), facilita la portabilidad de datos clínicos preventivos, mientras que su lógica determinística garantiza transparencia, trazabilidad y reproducibilidad en cada clasificación generada.
+En la vida universitaria cruceña convergen factores académicos, climáticos y socioeconómicos que tensionan los hábitos cotidianos de autocuidado. La sobrecarga de exámenes parciales, defensas de talleres, prácticas hospitalarias o jornadas laborales paralelas fomenta el trasnoche prolongado, la sustitución del agua por bebidas estimulantes, el sedentarismo y el incremento sostenido del estrés percibido. Sin embargo, los estudiantes carecen de una herramienta institucional ágil que les permita registrar sus hábitos en menos de un minuto desde el teléfono móvil, visualizar su evolución temporal y comprender objetivamente en qué momento sus prácticas diarias ingresan en zona de riesgo preventivo.
 
-### 1.3 Objetivos
+A partir de este diagnóstico emerge la interrogante directriz del proyecto: **¿Cómo diseñar, implementar y validar un sistema web *mobile-first* ligero, transparente y usable para la D.U.B.S.S. de la U.A.G.R.M. que permita el seguimiento diario de hábitos estudiantiles y la detección temprana de estados de riesgo preventivo durante la gestión 2026?**
+
+### 1.3 Justificación social, académica y tecnológica
+
+- **Justificación social y sanitaria:** Empodera al estudiante universitario como agente activo de su autocuidado mediante retroalimentación inmediata y comprensible, facilitando la derivación preventiva oportuna hacia los servicios de la D.U.B.S.S. cuando se detectan cuadros combinados de riesgo.
+- **Justificación académica y metodológica:** Aporta un modelo de evaluación determinístico y auditable, libre de cajas negras algorítmicas, cuyos umbrales se fundamentan en guías científicas internacionales reconocidas y cuyos registros pueden exportarse en formatos estándar (`.csv` UTF-8 con BOM y `.json`) para análisis estadísticos institucionales.
+- **Justificación tecnológica:** La elección de una arquitectura web autocontenida y responsiva elimina barreras de instalación (tiendas de aplicaciones, espacio de almacenamiento limitado o compatibilidad entre sistemas operativos móviles), permitiendo su alojamiento gratuito y seguro en infraestructura estática como GitHub Pages con respaldo en la nube opcional mediante Firebase.
+
+### 1.4 Objetivos
 
 #### Objetivo general
-Desarrollar, documentar y validar un sistema web *mobile-first* denominado **SaludUAGRM** para el seguimiento diario y la evaluación preventiva de hábitos de sueño, hidratación, ejercicio físico y estrés percibido en estudiantes de la U.A.G.R.M., orientado a fortalecer las acciones de la D.U.B.S.S. en la gestión 2026.
+Construir, documentar y validar mediante prueba piloto y evaluación de usabilidad el sistema web *mobile-first* **SaludUAGRM** para el seguimiento de hábitos de sueño, hidratación, ejercicio físico y estrés percibido en estudiantes de la U.A.G.R.M., orientado a fortalecer la gestión preventiva de la D.U.B.S.S. en la gestión 2026.
 
 #### Objetivos específicos
-1. Diseñar una interfaz web responsiva *mobile-first* alineada con la identidad visual institucional de la U.A.G.R.M. y optimizada para la interacción táctil en dispositivos móviles.
-2. Implementar el algoritmo determinístico `evaluateHabits` para ponderar cuatro dimensiones conductuales y detectar alertas simples y compuestas de riesgo preventivo.
-3. Integrar módulos de autenticación, modo demostración inmediato, visualización estadística longitudinal mediante Chart.js y exportación de respaldos en CSV y JSON.
-4. Validar la integridad funcional y la usabilidad de la plataforma con una muestra piloto de `n = 15` estudiantes de la U.A.G.R.M. mediante la Escala de Usabilidad del Sistema (SUS).
+1. Desarrollar una interfaz web responsiva *mobile-first* alineada con la identidad visual de la U.A.G.R.M. y optimizada para navegación táctil en teléfonos inteligentes.
+2. Formalizar e implementar el algoritmo determinístico `evaluateHabits` con cuatro dimensiones ponderadas y detección explícita de riesgo compuesto por privación de sueño y estrés elevado.
+3. Incorporar autenticación estudiantil por Registro Universitario y carrera, acceso inmediato en modo demostración con 7 días evolutivos, gráficos dinámicos en Chart.js y exportación de datos en CSV y JSON.
+4. Evaluar la integridad funcional del sistema y su usabilidad percibida sobre una muestra piloto de `n = 15` estudiantes de la U.A.G.R.M. aplicando la Escala de Usabilidad del Sistema (SUS).
+
+### 1.5 Alcance y delimitación
+
+El alcance del proyecto abarca el diseño e implementación integral de la plataforma web cliente (`index.html`), el conjunto de datos de validación piloto (`n = 15`), la batería de pruebas automatizadas de calidad y capturas móviles, y el informe final institucional para la gestión 2026. El sistema cumple un propósito **educativo, preventivo y de autoseguimiento conductual**; en consecuencia, no sustituye el diagnóstico clínico presencial emitido por profesionales médicos o psicólogos de la D.U.B.S.S., sino que actúa como soporte temprano de sensibilización y derivación.
 
 ---
 
-## 2. Marco Teórico
+## Capítulo II: Marco Teórico
 
-### 2.1 Salud preventiva universitaria y determinantes conductuales
+### 2.1 Bienestar integral y promoción de la salud en la educación superior
 
-El bienestar estudiantil en la educación superior depende de la interacción cotidiana de factores fisiológicos, conductuales y psicosociales. Entre los pilares fisiológicos básicos destaca la duración del sueño nocturno. De acuerdo con el panel multidisciplinario de la National Sleep Foundation liderado por Hirshkowitz et al. (2015), el rango recomendado de sueño para adultos jóvenes (18 a 25 años) y adultos (26 a 64 años) se sitúa entre **7 y 9 horas diarias**, advirtiendo que dormir de manera habitual por debajo de las 6 horas compromete las funciones ejecutivas, la consolidación de la memoria y la regulación emocional. Este criterio sustenta el umbral adoptado por SaludUAGRM (`< 6.0 h` como *Riesgo*, `6.0 a 6.5 h` como *Cuidado* y `≥ 7.0 h` como *Bueno*).
+La salud universitaria trasciende la mera ausencia de enfermedad para integrarse en un enfoque biopsicosocial preventivo. En el ámbito de la educación superior latinoamericana, las direcciones de bienestar estudiantil desempeñan un papel decisivo en la mitigación de factores de vulnerabilidad que afectan la permanencia académica. La monitorización sistemática de conductas cotidianas modificables —denominada en salud digital como *ecological momentary self-monitoring* o autorregistro cotidiano— favorece la autoconciencia conductual y permite identificar patrones de deterioro antes de que desencadenen ausentismo o deserción.
 
-En cuanto al equilibrio hídrico, Jéquier y Constant (2010) demuestran que el agua constituye un nutriente esencial cuya ingesta insuficiente afecta la termorregulación, la capacidad de concentración y el estado de alerta cognitiva, especialmente relevante en climas cálidos como el de Santa Cruz de la Sierra. En concordancia con los requerimientos diarios de hidratación mediante líquidos directos, SaludUAGRM parametriza como estado *Bueno* una ingesta `≥ 2.0 L`, *Cuidado* entre `1.0 L y 1.75 L`, y *Riesgo* cuando el consumo es inferior a `1.0 L`.
+### 2.2 Duración del sueño nocturno y desempeño cognitivo
 
-Respecto a la actividad física, la Organización Mundial de la Salud (World Health Organization, 2020) y el consenso científico publicado por Bull et al. (2020) establecen que las personas adultas deben acumular entre 150 y 300 minutos semanales de actividad física aeróbica de intensidad moderada (equivalente aproximado a al menos 30 minutos diarios durante la mayoría de los días de la semana) para reducir riesgos metabólicos y mejorar la salud mental. Bajo un enfoque de adherencia cotidiana simplificada, el registro binario diario (`Sí` ≥ 30 minutos = 3 puntos; `No` = 2 puntos) incentiva el movimiento sin penalizar severamente los días de descanso activo.
+El sueño nocturno cumple funciones insustituibles en la consolidación sináptica de la memoria declarativa y procedimental, la depuración metabólica cerebral y la estabilidad afectiva. A partir de una revisión sistemática y método de consenso RAND/UCLA, el panel de expertos de la National Sleep Foundation encabezado por Hirshkowitz et al. (2015) estableció que los adultos jóvenes (18–25 años) y adultos (26–64 años) requieren entre **7 y 9 horas de sueño diario** para un funcionamiento óptimo, desaconsejando sistemáticamente duraciones inferiores a 6 horas por su estrecha asociación con déficit de atención, somnolencia diurna, irritabilidad y deterioro del juicio ejecutivo. En coherencia con esta evidencia empírica, SaludUAGRM clasifica un descanso `≥ 7.0 h` como *Bueno* (3 puntos), el intervalo intermedio `6.0 h a < 7.0 h` como *Cuidado* (2 puntos) y cualquier registro `< 6.0 h` como *Riesgo* (1 punto).
 
-Finalmente, el estrés académico percibido refleja el grado en que los estudiantes valoran las demandas universitarias como impredecibles, incontrolables o sobrecargadas (Cohen et al., 1983). Cuando niveles altos de estrés percibido (`4–5` en escala Likert de 5 puntos) coinciden con privación de sueño (`< 6.0 h`), el riesgo psicosocial se potencia de manera sinérgica, lo cual justifica la incorporación de una regla compuesta de alerta prioritaria dentro del motor evaluativo.
+### 2.3 Hidratación diaria y rendimiento fisiológico en clima cálido
 
-### 2.2 Usabilidad en aplicaciones de salud digital y Escala SUS
+El agua representa el componente cuantitativamente más abundante del organismo humano y actúa como medio esencial para las reacciones metabólicas, el transporte de nutrientes y la termorregulación corporal (Jéquier & Constant, 2010). Incluso episodios leves de hipohidratación (pérdida de 1% a 2% de masa corporal hídrica) reducen la velocidad de procesamiento psicomotor, incrementan la percepción de fatiga y favorecen cefaleas. En Santa Cruz de la Sierra, caracterizada por clima subtropical cálido y húmedo durante la mayor parte del año académico, mantener una ingesta hídrica adecuada resulta crítico para el estudiante que se desplaza entre módulos universitarios. Por ello, el sistema establece como meta preventiva saludable una ingesta de líquidos `≥ 2.0 L` diarios (*Bueno*, 3 pts), un rango de atención entre `1.0 L y < 2.0 L` (*Cuidado*, 2 pts) y alerta cuando el consumo es `< 1.0 L` (*Riesgo*, 1 pt).
 
-La adopción efectiva de sistemas web orientados al autocuidado depende críticamente de su facilidad de uso percibida y baja fricción cognitiva. Para evaluar cuantitativamente este atributo se emplea la **System Usability Scale (SUS)** desarrollada por Brooke (1996), compuesta por diez ítems en escala Likert de 1 a 5 que alternan enunciados positivos (ítems impares) y negativos (ítems pares), generando un puntaje normalizado de 0 a 100.
+### 2.4 Actividad física regular y prevención del sedentarismo académico
 
-Para interpretar el significado cualitativo de los puntajes obtenidos, Bangor et al. (2009) validaron una escala adjetiva asociada al puntaje SUS, estableciendo que valores entre **71.4 y 85.4** corresponden a una usabilidad **Excelente**, mientras que puntajes superiores a **85.5** alcanzan la categoría **Mejor imaginable**. Este marco de referencia permite evaluar objetivamente si SaludUAGRM resulta comprensible y ágil para estudiantes de diversas facultades.
+Las largas horas frente a computadores, aulas y bibliotecas predisponen a la población universitaria al sedentarismo prolongado. Las directrices oficiales de la Organización Mundial de la Salud (World Health Organization, 2020) y su síntesis técnica publicada por Bull et al. (2020) recomiendan que los adultos realicen al menos **150 a 300 minutos semanales de actividad física aeróbica moderada**, lo que equivale operativamente a cumplir sesiones de **30 minutos o más diarios** en la mayoría de los días de la semana. Con el fin de reducir la fricción de registro diario y evitar penalizaciones punitivas en días de recuperación muscular, el algoritmo de SaludUAGRM evalúa la actividad física de manera binaria positiva (`Sí ≥ 30 min` = *Bueno*, 3 puntos; `No` = *Cuidado*, 2 puntos), incentivando la constancia sin generar sesgos negativos extremos.
 
----
+### 2.5 Estrés académico percibido y sinergia de riesgo con privación de sueño
 
-## 3. Marco Metodológico
+El estrés psicológico ocurre cuando el individuo percibe que las exigencias del entorno superan sus recursos adaptativos disponibles (Cohen et al., 1983). En el entorno universitario, las evaluaciones sumativas, la presión temporal y la incertidumbre vocacional elevan la carga alostática percibida. Cuando el estrés alto (niveles `4` o `5` en escala de 1 a 5) coincide con restricción del sueño (`< 6.0 h`), se configura un círculo vicioso neuroendocrino en el que la hiperactivación cortical impide el descanso reparador y la falta de sueño amplifica la reactividad emocional al día siguiente. Por esta razón clínica preventiva, SaludUAGRM incorpora una **regla de riesgo compuesto**: si simultáneamente el sueño y el estrés se encuentran en *Riesgo*, el estado global se clasifica automáticamente en **Riesgo**, independientemente de que la hidratación o el ejercicio eleven el promedio aritmético por encima de `1.85`.
 
-### 3.1 Enfoque, diseño e ingeniería del sistema
+### 2.6 Arquitectura web *mobile-first* y evaluación de usabilidad mediante Escala SUS
 
-El proyecto adoptó una metodología aplicada de desarrollo tecnológico iterativo con validación empírica descriptiva transversal en fase piloto. La solución se estructuró bajo el paradigma *mobile-first* utilizando tecnologías web estándar de acceso universal sin compilación obligatoria:
+El diseño *mobile-first* prioriza las restricciones ergonómicas de las pantallas táctiles verticales (como `390x844 px`), empleando barras de navegación inferior al alcance del pulgar, controles deslizantes amplios y retroalimentación visual inmediata. Para medir objetivamente la calidad de interacción humana con la plataforma, se seleccionó la **System Usability Scale (SUS)** introducida por Brooke (1996). Este instrumento psicométrico consta de 10 ítems evaluados en escala Likert de 1 (*Totalmente en desacuerdo*) a 5 (*Totalmente de acuerdo*), alternando enunciados positivos (ítems impares) y negativos (ítems pares) para controlar el sesgo de aquiescencia.
 
-- **Capa de presentación:** HTML5 semántico, Tailwind CSS con paleta institucional U.A.G.R.M. (`#0F294A` azul marino, `#C8102E` rojo institucional, `#0D9488` verde salud preventiva, `#F4F7FB` fondo claro), tipografías *Sora* e *Inter*, e iconografía vectorial *Lucide*.
-- **Capa de visualización:** Biblioteca *Chart.js v4* para gráficos responsivos de evolución temporal y distribución de estados.
-- **Capa de lógica de negocio:** Motor determinístico puro `evaluateHabits` implementado en JavaScript ES6+ con actualización reactiva en tiempo real dentro del formulario.
-- **Capa de persistencia híbrida:** Integración con *Firebase Authentication* y *Cloud Firestore* provista de mecanismo de respaldo resiliente en almacenamiento local (`localStorage` con respaldo en memoria), lo que garantiza continuidad operativa incluso sin conexión o en modo demostración.
-
-### 3.2 Especificación formal del algoritmo `evaluateHabits`
-
-Cada registro diario recibe cuatro entradas: `sleepHours` (horas de sueño), `waterLiters` (litros de agua), `exercise` (`Si` / `No`) y `stressLevel` (entero de `1` a `5`). Las puntuaciones parciales se asignan según la Tabla 1.
-
-| Dimensión | Riesgo (1 pt) | Cuidado (2 pts) | Bueno (3 pts) |
-| :--- | :---: | :---: | :---: |
-| **Sueño nocturno** | `< 6.0 h` | `6.0 h a < 7.0 h` | `≥ 7.0 h` |
-| **Consumo de agua** | `< 1.0 L` | `1.0 L a < 2.0 L` | `≥ 2.0 L` |
-| **Ejercicio físico** | — | `No` | `Sí` |
-| **Estrés percibido (1–5)** | `4 a 5` | `3` | `1 a 2` |
-
-El promedio global $P \in [1.00, 3.00]$ se calcula como la media aritmética de las cuatro puntuaciones:
-
-$$P = \frac{p_{\text{sueño}} + p_{\text{agua}} + p_{\text{ejercicio}} + p_{\text{estrés}}}{4}$$
-
-La clasificación global sigue estrictamente la regla determinística:
-
-- **Riesgo:** si $P < 1.85$ **o** $(\text{estado}_{\text{sueño}} = \text{Riesgo} \land \text{estado}_{\text{estrés}} = \text{Riesgo})$.
-- **Bueno:** si no aplica la condición de riesgo y $P \ge 2.55$.
-- **Cuidado:** en el intervalo restante $(1.85 \le P < 2.55)$ sin regla compuesta activa.
-
-### 3.3 Población, muestra piloto e instrumentos
-
-La validación piloto se llevó a cabo en noviembre de 2026 con una muestra no probabilística por conveniencia de `n = 15` estudiantes regulares de la U.A.G.R.M. pertenecientes a ocho unidades facultativas (FICCT, Ciencias de la Salud Humana, FICET, FCEE, Humanidades, Ciencias Jurídicas, Contaduría Pública y Ciencias del Hábitat). Cada participante registró su jornada diaria de hábitos en la aplicación (`data/respaldo_piloto_estudiantes_uagrm.csv`) y completó posteriormente el cuestionario SUS de 10 ítems (`data/evaluacion_usabilidad_sus.csv`).
+La fórmula estándar de calificación normaliza cada respuesta al rango `[0, 4]` —calculando $(\text{ítem}_{\text{impar}} - 1)$ y $(5 - \text{ítem}_{\text{par}})$— y multiplica la suma total de los 10 ítems por `2.5` para obtener un índice entre `0` y `100`. Para dotar de significado cualitativo a dicho puntaje, Bangor et al. (2009) demostraron mediante análisis de cerca de mil encuestas que puntajes entre **71.4 y 85.4** corresponden a una calificación adjetiva **Excelente**, mientras que puntajes superiores a **85.5** alcanzan la categoría **Mejor imaginable**.
 
 ---
 
-## 4. Resumen Mensual de Ejecución (Mayo – Noviembre 2026)
+## Capítulo III: Marco Metodológico e Ingeniería de Software
 
-La Tabla 2 sintetiza el cronograma ejecutado durante los siete meses de desarrollo e investigación en la gestión 2026.
+### 3.1 Tipo, diseño y enfoque de la investigación
 
-| Mes (2026) | Fase del Proyecto | Actividades Principales Ejecutadas | Entregable / Hito Verificado |
+La investigación se enmarca en un **diseño tecnológico aplicado con enfoque cuantitativo descriptivo de corte transversal** para la fase de validación piloto. En la dimensión de ingeniería de software, se aplicó un ciclo iterativo incremental de siete meses (mayo a noviembre de 2026) enfocado en usabilidad, determinismo algorítmico y portabilidad de datos. En la dimensión empírica, se levantaron registros conductuales y métricas de usabilidad estandarizadas sobre una muestra de estudiantes activos de la U.A.G.R.M.
+
+### 3.2 Población y muestra piloto (`n = 15`)
+
+La población objetivo comprende a los estudiantes regulares matriculados en las diversas facultades de la U.A.G.R.M. durante la gestión 2026. Para la validación piloto controlada se conformó una muestra no probabilística intencional de **`n = 15` estudiantes** distribuidos en **nueve carreras** y **ocho unidades facultativas** (FICCT, Ciencias de la Salud Humana, FICET, FCEE, Humanidades, Ciencias Jurídicas, Contaduría Pública y Ciencias del Hábitat, Diseño y Arte), abarcando desde tercer hasta octavo semestre con el propósito de capturar realidades académicas heterogéneas.
+
+### 3.3 Especificación formal del algoritmo `evaluateHabits`
+
+La lógica de evaluación se implementa como una función pura y determinística (`evaluateHabits`), evitando ambigüedades o intervalos sin cobertura numérica. Las reglas de puntuación por variable se detallan en la Tabla 1.
+
+| Dimensión | Entrada | Condición Riesgo (1 pt) | Condición Cuidado (2 pts) | Condición Bueno (3 pts) |
+| :--- | :---: | :---: | :---: | :---: |
+| **Sueño nocturno** | `sleepHours` (h) | `h < 6.0` | `6.0 <= h < 7.0` | `h >= 7.0` |
+| **Consumo de agua** | `waterLiters` (L) | `L < 1.0` | `1.0 <= L < 2.0` | `L >= 2.0` |
+| **Ejercicio físico** | `exercise` (`Si`/`No`) | *(No aplica)* | `exercise == 'No'` | `exercise == 'Si'` |
+| **Estrés percibido** | `stressLevel` (`1–5`) | `stress >= 4` | `stress == 3` | `stress <= 2` |
+
+El índice global $P$ se obtiene mediante:
+
+$$P = \text{round}_2\left(\frac{p_{\text{sueño}} + p_{\text{agua}} + p_{\text{ejercicio}} + p_{\text{estrés}}}{4}\right), \quad P \in [1.00, 3.00]$$
+
+La decisión de clasificación global sigue una jerarquía estricta de precedencia:
+
+1. **Riesgo:** Si $P < 1.85$ **o** $(\text{estado}_{\text{sueño}} = \text{Riesgo} \land \text{estado}_{\text{estrés}} = \text{Riesgo})$.
+2. **Bueno:** Si no se cumple la condición de Riesgo y $P \ge 2.55$.
+3. **Cuidado:** Si no aplican las reglas anteriores ($1.85 \le P < 2.55$ sin alerta compuesta).
+
+### 3.4 Arquitectura técnica de cuatro capas y persistencia híbrida
+
+La aplicación `index.html` integra cuatro capas desacopladas lógicamente dentro de un artefacto único desplegable sin paso de compilación:
+
+1. **Capa de Presentación UI/UX:** Construida con Tailwind CSS personalizado (`uagrm.navy = #0F294A`, `uagrm.red = #C8102E`, `uagrm.teal = #0D9488`, `uagrm.bg = #F4F7FB`), tipografías `Sora` (títulos) e `Inter` (cuerpo) e iconografía `Lucide`. Dispone de barra superior fija en escritorio y barra táctil inferior fija (`60px` de alto + *safe area*) en móvil con cuatro vistas: `Inicio`, `Registro Diario`, `Estadísticas` y `Guía e Informe`.
+2. **Capa de Dominio Determinístico:** Contiene `evaluateHabits()`, la generación de la serie demostrativa evolutiva de 7 días (`buildDemoLogs()`) y la generación de reportes estructurados.
+3. **Capa de Visualización Analítica:** Renderiza dos lienzos responsivos en `Chart.js v4`: un gráfico lineal dual (*Índice Global 1–3* y *Horas de Sueño*) y un gráfico de dona para la distribución porcentual de estados (*Bueno / Cuidado / Riesgo*).
+4. **Capa de Persistencia Híbrida Resiliente:** Incorpora el SDK compatible de Firebase (`firebase-app-compat`, `firebase-auth-compat`, `firebase-firestore-compat`). Cuando `FIREBASE_CONFIG.apiKey` está configurado, autentica y sincroniza en Cloud Firestore (`estudiantes_habitos/{uid}`); en ausencia de credenciales en la nube o ante fallos de red, conmuta automáticamente hacia almacenamiento local (`localStorage` bajo clave `saluduagrm_state_v1`) con respaldo en memoria RAM, garantizando operación continua sin errores en consola.
+
+### 3.5 Protocolo de verificación automatizada y aseguramiento de calidad
+
+Para garantizar integridad de extremo a extremo antes de la entrega final, se desarrolló el script `scripts/generar_evidencias.py` con doble responsabilidad:
+
+- **Auditoría matemática y estructural de datos:** Verifica codificación UTF-8, conteo uniforme de columnas en todos los archivos CSV, recálculo independiente en Python de cada registro piloto contra `evaluateHabits_py`, comprobación exacta del promedio SUS (`83.50/100`) y validación sintáctica/semántica del JSON consolidado.
+- **Pruebas funcionales en navegador móvil real (`390x844`):** Levanta un servidor HTTP local en puerto efímero y ejecuta Chromium mediante Playwright verificando cero errores de consola o excepciones JS, casos límite de `evaluateHabits` (incluida la regla compuesta), funcionamiento del botón **Acceso Rápido Demo**, renderizado efectivo de los canvas de `Chart.js`, descargas reales `.csv` (validando cabecera BOM `\xef\xbb\xbf`) y `.json`, apertura del modal de Ficha Resumen y captura automática de 5 evidencias visuales en `evidencias/`.
+
+---
+
+## Capítulo IV: Planificación y Resumen Mensual de Ejecución (Mayo – Noviembre 2026)
+
+El desarrollo del proyecto se estructuró en siete ciclos mensuales consecutivos entre mayo y noviembre de 2026. Cada mes cerró con un entregable verificable y acciones concretas de mitigación de riesgos técnicos.
+
+### 4.1 Cronograma ejecutado mes a mes
+
+| Mes (2026) | Etapa | Actividades Técnicas y Académicas Desarrolladas | Entregable / Hito Verificado |
 | :--- | :--- | :--- | :--- |
-| **Mayo** | Diagnóstico y Requisitos | Relevamiento de necesidades preventivas en el entorno D.U.B.S.S.; definición de las cuatro variables de autocuidado y revisión de guías clínicas OMS/NSF. | Documento de alcance y matriz inicial de umbrales. |
-| **Junio** | Arquitectura y Prototipado UI/UX | Diseño del sistema de navegación táctil inferior *mobile-first*, paleta institucional U.A.G.R.M. y flujos de autenticación con acceso demo. | Prototipo estructural de 4 vistas (`Inicio`, `Registro`, `Estadísticas`, `Guía`). |
-| **Julio** | Motor Algorítmico y Lógica | Formalización matemática de `evaluateHabits`, implementación de la regla compuesta sueño–estrés y pruebas unitarias de fronteras. | Módulo determinístico validado sin brechas numéricas. |
-| **Agosto** | Persistencia y Analítica Visual | Integración de Firebase Auth/Firestore con fallback resiliente local; incorporación de gráficos dinámicos con Chart.js. | Panel evolutivo funcional con gráficos de línea y dona. |
-| **Septiembre** | Exportación e Interoperabilidad | Desarrollo de generadores de descarga `.csv` (UTF-8 con BOM para Excel) y `.json`, además del modal de Ficha Resumen copiable. | Módulos de respaldo de datos operativos en navegador móvil. |
-| **Octubre** | Pruebas QA y Refinamiento | Pruebas de responsividad en resolución móvil (`390x844`), optimización de contraste y verificación de consola libre de errores. | Versión candidata `v1.0-rc` verificada en servidor local. |
-| **Noviembre** | Validación Piloto y Cierre | Aplicación piloto con `n = 15` estudiantes U.A.G.R.M., levantamiento de encuesta SUS (`83.50/100`) y redacción del informe final. | Repositorio completo, datasets validados e Informe Final 2026. |
+| **Mayo** | Diagnóstico y Requisitos | Relevamiento del contexto asistencial en la D.U.B.S.S.; selección de las 4 variables preventivas basadas en evidencia OMS/NSF/PSS; definición de requerimientos funcionales y no funcionales. | Matriz de requisitos y tabla inicial de umbrales clínicos. |
+| **Junio** | Arquitectura y Diseño UI/UX | Definición de la paleta institucional U.A.G.R.M., tipografía (`Sora` + `Inter`), bocetado *mobile-first* de las 4 vistas principales y barra de navegación táctil inferior. | Maqueta estructural responsiva y flujo de autenticación + Acceso Demo. |
+| **Julio** | Motor Determinístico | Diseño matemático y codificación de `evaluateHabits`; incorporación de la regla de riesgo compuesto sueño–estrés; validación de casos frontera sin brechas numéricas. | Módulo `evaluateHabits` verificado en pruebas unitarias de consola. |
+| **Agosto** | Persistencia y Gráficos | Integración del SDK Firebase Auth + Cloud Firestore; desarrollo del mecanismo de fallback resiliente local; implementación de gráficos temporales y de distribución en `Chart.js`. | Panel estadístico interactivo con sincronización híbrida operativa. |
+| **Septiembre** | Exportación e Informe In-App | Programación de exportadores `.csv` (UTF-8 con BOM para correcta lectura de tildes en Excel) y `.json`; construcción del modal de **Ficha Resumen de Resultados** copiable. | Módulos de portabilidad de datos probados en navegador. |
+| **Octubre** | Pruebas QA y Optimización | Automatización de pruebas en Playwright a resolución móvil (`390x844`); corrección de desbordamientos en modal móvil y ajuste de posición de notificaciones *toast*. | Build candidato `v1.0` con cero errores en consola y 5 capturas móviles. |
+| **Noviembre** | Piloto, SUS e Informe Final | Ejecución de prueba piloto con `n = 15` estudiantes U.A.G.R.M.; aplicación de encuesta SUS (`83.50/100`); consolidación de CSV/JSON, redacción APA 7.ª ed. y publicación en GitHub. | Repositorio completo, datasets validados e Informe Final 2026. |
+
+### 4.2 Gestión de riesgos técnicos mitigados
+
+1. **Riesgo de bloqueo por falta de credenciales Firebase en evaluaciones offline o académicas:** Mitigado mediante el patrón *graceful degradation* con respaldo automático en `localStorage` y memoria RAM, más un botón visible de **Acceso Rápido Demo**.
+2. **Riesgo de corrupción de caracteres acentuados al abrir CSV en Microsoft Excel (Windows):** Mitigado anteponiendo explícitamente la marca de orden de bytes UTF-8 BOM (`\uFEFF`) y aplicando comillas RFC-4180 en todos los campos exportados.
+3. **Riesgo de desbordamiento visual en pantallas angostas (`390 px`):** Mitigado mediante pruebas automatizadas en Playwright sobre viewport `390x844` y revisión visual directa de cada vista y modal.
 
 ---
 
-## 5. Resultados de Validación Piloto (`n = 15`) y Escala SUS
+## Capítulo V: Resultados de Validación Piloto (`n = 15`) y Escala SUS
 
-### 5.1 Perfil de hábitos de la muestra piloto
+### 5.1 Resultados descriptivos de hábitos estudiantiles (`n = 15`)
 
-El análisis cuantitativo del conjunto de datos piloto (`data/respaldo_piloto_estudiantes_uagrm.csv`) arrojó los siguientes indicadores consolidados para los 15 estudiantes evaluados:
+El conjunto de datos consolidado en `data/respaldo_piloto_estudiantes_uagrm.csv` reúne 15 registros válidos correspondientes a estudiantes de Ingeniería de Sistemas, Ingeniería Informática, Redes y Telecomunicaciones, Medicina Humana, Enfermería, Bioquímica y Farmacia, Ingeniería Civil, Ingeniería Industrial, Administración de Empresas, Economía, Contaduría Pública, Psicología, Ciencias de la Comunicación, Derecho y Arquitectura.
 
-- **Distribución de Clasificación Global:**
+Los indicadores estadísticos verificados del grupo piloto son:
+
+- **Clasificación Global:**
   - **Bueno:** `6` estudiantes (**40.00%**)
   - **Cuidado:** `4` estudiantes (**26.67%**)
   - **Riesgo:** `5` estudiantes (**33.33%**)
-- **Promedios por dimensión:**
+- **Promedios Globales y por Dimensión:**
   - **Índice Global promedio:** `2.28 / 3.00`
-  - **Horas de sueño promedio:** `6.43 h` (6 en *Bueno*, 5 en *Cuidado*, 4 en *Riesgo*)
-  - **Consumo de agua promedio:** `1.68 L` (7 en *Bueno*, 6 en *Cuidado*, 2 en *Riesgo*)
-  - **Actividad física:** `53.33%` reportó realizar ≥ 30 minutos (`8` *Bueno*, `7` *Cuidado*)
-  - **Nivel de estrés promedio:** `2.87 / 5` (7 en *Bueno*, 3 en *Cuidado*, 5 en *Riesgo*)
+  - **Horas de sueño promedio:** `6.43 h` (`6` Bueno, `5` Cuidado, `4` Riesgo)
+  - **Consumo de agua promedio:** `1.68 L` (`7` Bueno, `6` Cuidado, `2` Riesgo)
+  - **Actividad física (≥ 30 min):** `53.33%` reportó cumplimiento (`8` Bueno, `7` Cuidado)
+  - **Estrés percibido promedio:** `2.87 / 5` (`7` Bueno, `3` Cuidado, `5` Riesgo)
 
-Un hallazgo metodológico relevante se observó en el registro `PIL-004` (estudiante de Ingeniería Civil): pese a registrar un consumo hídrico de `2.00 L` (3 pts) y ejercicio `Sí` (3 pts), su sueño de `5.5 h` (1 pt) y nivel de estrés `4` (1 pt) generaron un promedio aritmético de `2.00` (que por sí solo correspondería a *Cuidado*), pero la **regla compuesta de seguridad** lo clasificó correctamente como **Riesgo**, evidenciando la sensibilidad preventiva del algoritmo frente al agotamiento académico.
+### 5.2 Análisis del caso paradigmático de regla compuesta (`PIL-004`)
 
-### 5.2 Resultados de usabilidad mediante Escala SUS (`n = 15`)
+Entre los cinco registros clasificados en **Riesgo**, destaca el caso `PIL-004` (estudiante de 8.º semestre de Ingeniería Civil). Sus parámetros registrados fueron `5.50 h` de sueño (`1 pt`, *Riesgo*), `2.00 L` de agua (`3 pts`, *Bueno*), ejercicio `Sí` (`3 pts`, *Bueno*) y estrés `4/5` (`1 pt`, *Riesgo*). El promedio aritmético resultante es `(1 + 3 + 3 + 1) / 4 = 2.00`. Bajo un esquema puramente aditivo (`1.85 ≤ 2.00 < 2.55`), este estudiante habría sido catalogado en zona de *Cuidado*, ocultando la coexistencia crítica de restricción de sueño y alto estrés. Gracias a la **regla compuesta** de `evaluateHabits`, el sistema elevó su clasificación a **Riesgo**, validando en datos reales la utilidad preventiva del diseño algorítmico.
 
-El procesamiento exacto de la matriz de 10 ítems (`data/evaluacion_usabilidad_sus.csv`) conforme a la fórmula estándar de Brooke (1996) —donde los ítems impares aportan $(\text{valor} - 1)$ y los pares $(5 - \text{valor})$, multiplicando la suma por $2.5$— produjo los siguientes resultados:
+### 5.3 Resultados de la evaluación de usabilidad mediante Escala SUS (`n = 15`)
 
-| Indicador Estadístico SUS | Valor Obtenido | Interpretación (Bangor et al., 2009) |
+Los mismos 15 estudiantes participantes evaluaron la aplicación respondiendo los 10 ítems de la Escala SUS (`data/evaluacion_usabilidad_sus.csv`). Tras aplicar la transformación estándar de Brooke (1996), se obtuvieron los estadísticos presentados en la Tabla 2.
+
+| Estadístico Descriptivo SUS | Resultado | Referencia Interpretativa (Bangor et al., 2009) |
 | :--- | :---: | :--- |
-| **Tamaño de muestra (`n`)** | 15 estudiantes | Validación piloto representativa multicarrera |
-| **Puntaje SUS promedio** | **83.50 / 100** | **Excelente** (próximo al umbral 85.5 de *Mejor imaginable*) |
-| **Desviación estándar (DE)** | 5.89 | Baja dispersión; experiencia consistente entre usuarios |
-| **Puntaje mínimo observado** | 75.00 | Incluso el valor mínimo se ubica en rango *Excelente* |
-| **Puntaje máximo observado** | 92.50 | Nivel superior de aceptación y fluidez |
-| **Distribución categórica** | 6 *Mejor imaginable* (40.00%) · 9 *Excelente* (60.00%) | 100% de los participantes calificó el sistema como *Excelente* o superior |
+| **Tamaño de muestra (`n`)** | `15` | Muestra multicarrera U.A.G.R.M. |
+| **Puntaje SUS promedio** | **83.50 / 100** | **Excelente** (a 2.0 puntos del umbral *Mejor imaginable*) |
+| **Desviación estándar (DE)** | `5.89` | Alta homogeneidad en la experiencia de usuario |
+| **Puntaje mínimo observado** | `75.00` | Todo participante superó el umbral de excelencia (`71.4`) |
+| **Puntaje máximo observado** | `92.50` | Nivel *Mejor imaginable* |
+| **Categorías adjetivas** | `6` *Mejor imaginable* (40.00%) · `9` *Excelente* (60.00%) | 100% de aprobación en rango superior de usabilidad |
+
+Al analizar ítem por ítem (`Q1` a `Q10`), los enunciados positivos obtuvieron medias elevadas en facilidad de uso (`Q3`), integración coherente de funciones (`Q5`), rapidez de aprendizaje (`Q7`) y confianza al operar la aplicación (`Q9`), mientras que los ítems negativos sobre complejidad percibida (`Q2`), necesidad de soporte técnico (`Q4`) e inconsistencias (`Q6`) mantuvieron puntuaciones bajas cercanas al mínimo de escala (`1` a `2`), corroborando que la interfaz móvil resulta intuitiva sin requerir capacitación previa.
 
 ---
 
-## 6. Conclusiones
+## Capítulo VI: Conclusiones y Recomendaciones
 
-1. **Pertinencia funcional y técnica:** Se construyó exitosamente la plataforma web *mobile-first* **SaludUAGRM**, cumpliendo íntegramente con la arquitectura autocontenida, la identidad institucional de la U.A.G.R.M. y una experiencia fluida tanto en dispositivos móviles (`390x844`) como en navegadores de escritorio.
-2. **Precisión del modelo determinístico:** La función `evaluateHabits` demostró consistencia matemática del 100% frente a los umbrales definidos, logrando identificar oportunamente casos de riesgo latente mediante la regla compuesta de sueño y estrés incluso cuando otras dimensiones compensan el promedio numérico.
-3. **Alta aceptación estudiantil:** El puntaje promedio de **83.50 / 100** en la escala SUS valida que la interfaz táctil, el acceso rápido demo y los gráficos evolutivos resultan intuitivos, rápidos de aprender y adecuados para el uso cotidiano universitario.
-4. **Trazabilidad e interoperabilidad:** La exportación en `.csv` (UTF-8 con BOM) y `.json`, sumada al módulo de Ficha Resumen copiable, habilita a la D.U.B.S.S. para resguardar, auditar y consolidar información preventiva sin dependencia de software propietario.
+### 6.1 Conclusiones
+
+1. Se cumplió satisfactoriamente el objetivo general al desarrollar, verificar y publicar el sistema web *mobile-first* **SaludUAGRM**, integrando interfaz responsiva institucional, evaluación determinística en tiempo real, gráficos dinámicos en Chart.js y exportación abierta en CSV/JSON.
+2. El algoritmo `evaluateHabits` demostró consistencia matemática absoluta entre la implementación en navegador JavaScript y las verificaciones independientes en Python sobre los 15 registros piloto, destacando su capacidad de detección temprana en casos de riesgo compuesto (`PIL-004`).
+3. La validación empírica de usabilidad alcanzó un puntaje SUS promedio de **83.50 / 100** (DE = 5.89), con 100% de las evaluaciones ubicadas en las categorías *Excelente* y *Mejor imaginable*, lo cual evidencia baja fricción de uso y pertinencia para el público universitario.
+4. La verificación automatizada con Playwright en resolución móvil (`390x844`) confirmó cero errores de consola, funcionamiento íntegro del Acceso Rápido Demo, correcta generación de descargas y fidelidad visual en todas las vistas.
+
+### 6.2 Recomendaciones
+
+1. **Adopción institucional en la D.U.B.S.S.:** Disponer un enlace QR en el Módulo 292 y en los portales informativos de la U.A.G.R.M. apuntando al despliegue web de SaludUAGRM para fomentar el autocuidado voluntario durante el calendario académico 2026–2027.
+2. **Habilitación de proyecto Firebase institucional:** Configurar las credenciales productivas en `FIREBASE_CONFIG` con reglas de seguridad por usuario autenticado para consolidar series longitudinales semestrales en Cloud Firestore.
+3. **Articulación con orientación médica y psicológica:** Definir un protocolo de invitación voluntaria para estudiantes que acumulen múltiples registros consecutivos en estado *Riesgo*, canalizándolos hacia consulta preventiva en la D.U.B.S.S.
+4. **Extensión de analítica agregada:** Incorporar en futuras versiones un panel administrativo anonimizado por facultad que permita a la D.U.B.S.S. identificar semanas críticas del semestre y planificar campañas focalizadas de higiene del sueño, hidratación y manejo del estrés.
 
 ---
 
-## 7. Recomendaciones
-
-1. **Despliegue institucional progresivo en la D.U.B.S.S.:** Habilitar una instancia productiva conectada a Firebase Auth/Cloud Firestore con reglas de seguridad por Registro Universitario e integrar un enlace directo desde los canales informativos del Módulo 292 y la plataforma estudiantil.
-2. **Protocolo de derivación temprana:** Establecer un flujo de orientación voluntaria para que los estudiantes que acumulen tres o más días consecutivos en clasificación *Riesgo* reciban invitación directa a consulta preventiva médica o psicológica en la D.U.B.S.S.
-3. **Ampliación longitudinal y nuevas métricas:** En futuras versiones, incorporar recordatorios configurables de hidratación y pausas activas, así como reportes agregados anónimos por facultad para orientar campañas semestrales de salud estudiantil.
-
----
-
-## 8. Referencias Bibliográficas
+## Referencias Bibliográficas
 
 Bangor, A., Kortum, P. T., & Miller, J. T. (2009). Determining what individual SUS scores mean: Adding an adjective rating scale. *Journal of Usability Studies*, *4*(3), 114–123.
 
@@ -206,14 +274,14 @@ World Health Organization. (2020). *WHO guidelines on physical activity and sede
 
 ---
 
-## 9. Anexos
+## Anexos
 
-### Anexo A: Matriz completa de registros piloto (`n = 15`)
+### Anexo A: Matriz completa de registros piloto (`n = 15`) y diccionario de datos
 
-Fuente verificada: [`data/respaldo_piloto_estudiantes_uagrm.csv`](../data/respaldo_piloto_estudiantes_uagrm.csv)
+Fuente: [`data/respaldo_piloto_estudiantes_uagrm.csv`](../data/respaldo_piloto_estudiantes_uagrm.csv)
 
 | ID | RU | Estudiante | Carrera | Sueño (h) | Agua (L) | Ejercicio | Estrés | Promedio | Clasificación |
-| :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | PIL-001 | 221048392 | Camila Mendoza Rojas | Ingeniería de Sistemas | 7.50 | 2.25 | Sí | 2 | 3.00 | **Bueno** |
 | PIL-002 | 220091455 | Mateo Justiniano Vaca | Medicina Humana | 5.00 | 1.25 | No | 5 | 1.50 | **Riesgo** |
 | PIL-003 | 222015678 | Valeria Saucedo Roca | Psicología | 6.50 | 1.50 | Sí | 3 | 2.25 | **Cuidado** |
@@ -230,29 +298,37 @@ Fuente verificada: [`data/respaldo_piloto_estudiantes_uagrm.csv`](../data/respal
 | PIL-014 | 223077190 | Kevin Eduardo Viruez | Arquitectura | 6.50 | 1.25 | Sí | 3 | 2.25 | **Cuidado** |
 | PIL-015 | 220063814 | Fernanda Hurtado Paz | Ciencias de la Comunicación | 7.50 | 2.50 | Sí | 1 | 3.00 | **Bueno** |
 
-### Anexo B: Resultados individuales de la Escala SUS (`n = 15`)
+### Anexo B: Matriz completa de la Escala SUS (`n = 15`)
 
-Fuente verificada: [`data/evaluacion_usabilidad_sus.csv`](../data/evaluacion_usabilidad_sus.csv)
+Fuente: [`data/evaluacion_usabilidad_sus.csv`](../data/evaluacion_usabilidad_sus.csv)
 
-| Participante | RU | Carrera | Puntaje Bruto (0–40) | Puntaje SUS (0–100) | Categoría Adjetiva |
-| :--- | :--- | :--- | :---: | :---: | :--- |
-| P01 | 221048392 | Ingeniería de Sistemas | 37 | 92.50 | Mejor imaginable |
-| P02 | 220091455 | Medicina Humana | 35 | 87.50 | Mejor imaginable |
-| P03 | 222015678 | Psicología | 31 | 77.50 | Excelente |
-| P04 | 219073210 | Ingeniería Civil | 35 | 87.50 | Mejor imaginable |
-| P05 | 223034901 | Administración de Empresas | 32 | 80.00 | Excelente |
-| P06 | 221062884 | Ingeniería Informática | 37 | 92.50 | Mejor imaginable |
-| P07 | 220044129 | Bioquímica y Farmacia | 30 | 75.00 | Excelente |
-| P08 | 222089341 | Derecho | 33 | 82.50 | Excelente |
-| P09 | 221019773 | Enfermería | 34 | 85.00 | Excelente |
-| P10 | 223051208 | Ingeniería Industrial | 31 | 77.50 | Excelente |
-| P11 | 219088430 | Contaduría Pública | 35 | 87.50 | Mejor imaginable |
-| P12 | 222037615 | Redes y Telecomunicaciones | 33 | 82.50 | Excelente |
-| P13 | 221094502 | Economía | 31 | 77.50 | Excelente |
-| P14 | 223077190 | Arquitectura | 36 | 90.00 | Mejor imaginable |
-| P15 | 220063814 | Ciencias de la Comunicación | 31 | 77.50 | Excelente |
-| **Promedio** | — | **n = 15** | **33.40** | **83.50** | **Excelente / Mejor imaginable** |
+| ID | RU | Carrera | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Bruto | SUS | Categoría |
+| :--- | :--- | :--- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :---: | :---: | :--- |
+| P01 | 221048392 | Ing. de Sistemas | 5 | 1 | 5 | 2 | 5 | 1 | 4 | 1 | 5 | 2 | 37 | 92.50 | Mejor imaginable |
+| P02 | 220091455 | Medicina Humana | 5 | 2 | 4 | 2 | 5 | 1 | 5 | 2 | 4 | 1 | 35 | 87.50 | Mejor imaginable |
+| P03 | 222015678 | Psicología | 4 | 2 | 4 | 2 | 4 | 2 | 5 | 2 | 4 | 2 | 31 | 77.50 | Excelente |
+| P04 | 219073210 | Ing. Civil | 5 | 1 | 4 | 2 | 5 | 2 | 5 | 1 | 4 | 2 | 35 | 87.50 | Mejor imaginable |
+| P05 | 223034901 | Adm. de Empresas | 4 | 2 | 5 | 2 | 4 | 2 | 4 | 2 | 4 | 1 | 32 | 80.00 | Excelente |
+| P06 | 221062884 | Ing. Informática | 5 | 1 | 5 | 1 | 5 | 2 | 5 | 1 | 4 | 2 | 37 | 92.50 | Mejor imaginable |
+| P07 | 220044129 | Bioq. y Farmacia | 4 | 2 | 4 | 2 | 4 | 2 | 4 | 2 | 4 | 2 | 30 | 75.00 | Excelente |
+| P08 | 222089341 | Derecho | 5 | 2 | 4 | 2 | 4 | 1 | 4 | 2 | 4 | 1 | 33 | 82.50 | Excelente |
+| P09 | 221019773 | Enfermería | 5 | 2 | 5 | 2 | 4 | 1 | 4 | 2 | 5 | 2 | 34 | 85.00 | Excelente |
+| P10 | 223051208 | Ing. Industrial | 4 | 2 | 4 | 2 | 4 | 2 | 4 | 2 | 5 | 2 | 31 | 77.50 | Excelente |
+| P11 | 219088430 | Contaduría Pública | 5 | 1 | 4 | 2 | 5 | 2 | 4 | 1 | 5 | 2 | 35 | 87.50 | Mejor imaginable |
+| P12 | 222037615 | Redes y Telecom. | 4 | 2 | 5 | 2 | 4 | 1 | 4 | 2 | 5 | 2 | 33 | 82.50 | Excelente |
+| P13 | 221094502 | Economía | 5 | 2 | 4 | 2 | 4 | 2 | 4 | 2 | 4 | 2 | 31 | 77.50 | Excelente |
+| P14 | 223077190 | Arquitectura | 5 | 1 | 5 | 2 | 4 | 1 | 5 | 1 | 4 | 2 | 36 | 90.00 | Mejor imaginable |
+| P15 | 220063814 | Cs. Comunicación | 4 | 2 | 4 | 2 | 5 | 2 | 4 | 2 | 4 | 2 | 31 | 77.50 | Excelente |
 
-### Anexo C: Evidencias automatizadas de interfaz móvil (`390x844`)
+### Anexo C: Evidencias visuales de interfaz móvil (`390x844`)
 
-Las capturas automatizadas generadas mediante `scripts/generar_evidencias.py` se almacenan en el directorio `evidencias/`, validando la vista de autenticación, el panel de inicio tras el Acceso Rápido Demo, el formulario de registro diario con previsualización determinística, los gráficos de Chart.js en estadísticas y el modal de Ficha Resumen de Resultados.
+Las capturas automatizadas generadas por `scripts/generar_evidencias.py` se conservan en [`evidencias/`](../evidencias/) y documentan:
+1. `01_auth_movil.png` — Pantalla de autenticación e ingreso rápido demo.
+2. `02_inicio_demo_movil.png` — Tablero de inicio tras cargar 7 días evolutivos.
+3. `03_registro_diario_movil.png` — Formulario de registro con evaluación determinística.
+4. `04_estadisticas_graficos_movil.png` — Analítica visual en Chart.js y botones CSV/JSON.
+5. `05_guia_ficha_resumen_movil.png` — Modal de Ficha Resumen de Resultados lista para copiar.
+
+### Anexo D: Versión PDF paginada oficial (30 páginas)
+
+El documento académico formal maquetado en formato Carta (30 páginas exactas con gráficos estadísticos `matplotlib` y capturas embebidas) se genera de forma reproducible mediante `python scripts/generar_pdf_30p.py` y se encuentra disponible en [`docs/TRABAJO_FINAL_DUBSS_UAGRM_2026.pdf`](./TRABAJO_FINAL_DUBSS_UAGRM_2026.pdf).
