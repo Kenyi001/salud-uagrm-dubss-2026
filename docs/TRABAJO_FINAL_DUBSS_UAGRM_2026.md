@@ -256,21 +256,73 @@ Al analizar ítem por ítem (`Q1` a `Q10`), los enunciados positivos obtuvieron 
 
 ---
 
+## Capítulo VII: Propuestas (Protocolo D.I.C.I.T. – D.U.B.S.S. 2026)
+
+Se propone la adopción del **Protocolo Institucional de Tamizaje y Derivación Preventiva SaludUAGRM–D.U.B.S.S.**, estructurado en tres niveles de actuación sin costo adicional de licencias:
+
+| Nivel Detectado | Criterio de Activación | Acción en Plataforma | Articulación con D.U.B.S.S. |
+| :--- | :--- | :--- | :--- |
+| **Verde (Bueno)** | Promedio `>= 2.55` sin alerta compuesta | Refuerzo positivo semanal | Campañas generales de bienestar |
+| **Ámbar (Cuidado)** | Promedio `1.85` a `< 2.55` | Recomendación focalizada por variable | Material educativo y pausas activas |
+| **Rojo (Riesgo)** | Promedio `< 1.85` o regla compuesta (`>= 3` días en 7) | Banner prioritario y Ficha Resumen | Derivación voluntaria a Módulo 292 (`dubs@uagrm.edu.bo`) |
+
+---
+
 ## Referencias Bibliográficas
 
+American Psychological Association. (2020). *Publication manual of the American Psychological Association* (7th ed.). https://doi.org/10.1037/0000165-000
+
+Amú-Ruiz, F., Coronado-Amaya, J. A., Afanador-Restrepo, D. F., & Revelo-Cano, J. A. (2024). Efectos de la actividad física en estudiantes universitarios con trastornos de salud mental: una revisión sistemática con metaanálisis. *Retos*, *59*, 982–1002. https://doi.org/10.47197/retos.v59.108367
+
 Bangor, A., Kortum, P. T., & Miller, J. T. (2009). Determining what individual SUS scores mean: Adding an adjective rating scale. *Journal of Usability Studies*, *4*(3), 114–123.
+
+Bi, S., Yuan, J., Wang, Y., Zhang, W., Zhang, L., Zhang, Y., Zhu, R., & Luo, L. (2024). Effectiveness of digital health interventions in promoting physical activity among college students: Systematic review and meta-analysis. *Journal of Medical Internet Research*, *26*, e51714. https://doi.org/10.2196/51714
 
 Brooke, J. (1996). SUS: A quick and dirty usability scale. En P. W. Jordan, B. Thomas, I. A. McClelland, & B. Weerdmeester (Eds.), *Usability evaluation in industry* (pp. 189–194). Taylor & Francis.
 
 Bull, F. C., Al-Ansari, S. S., Biddle, S., Borodulin, K., Buman, M. P., Cardon, G., Carty, C., Chaput, J.-P., Chastin, S., Chou, R., Dempsey, P. C., DiPietro, L., Ekelund, U., Firth, J., Friedenreich, C. M., Garcia, L., Gichu, M., Jürgens, R., Katzmarzyk, P. T., … Willumsen, J. F. (2020). World Health Organization 2020 guidelines on physical activity and sedentary behaviour. *British Journal of Sports Medicine*, *54*(24), 1451–1462. https://doi.org/10.1136/bjsports-2020-103055
 
+Chust-Hernández, P., & López-González, E. (2023). Efficacy of non-pharmacological interventions to reduce academic stress in higher education students: A systematic review. *Ansiedad y Estrés*, *29*(1), 45–62. https://doi.org/10.5093/anyes2023a6
+
 Cohen, S., Kamarck, T., & Mermelstein, R. (1983). A global measure of perceived stress. *Journal of Health and Social Behavior*, *24*(4), 385–396. https://doi.org/10.2307/2136404
+
+De la Hoz, A., Melo, L., Álvarez, A., Cañada, F., & Cubero, J. (2023). The promotion of healthy hydration habits through educational robotics in university students. *Healthcare*, *11*(15), 2160. https://doi.org/10.3390/healthcare11152160
+
+Doolin, J., Vilches, J. E., Cooper, C. M., Gipson, C. S., & Sorensen, W. (2018). Perceived stress and worldview influence sleep quality in Bolivian and United States university students. *Sleep Health*, *4*(6), 537–543. https://doi.org/10.1016/j.sleh.2018.08.006
+
+Dube, A., Gouws, C., & Breukelman, G. (2022). Effects of hypohydration and fluid balance in athletes' cognitive performance: A systematic review. *African Health Sciences*, *22*(1), 367–376. https://doi.org/10.4314/ahs.v22i1.45
+
+Gao, X., Li, C., Han, B., Xu, P., & Qu, C. (2023). The relationship between health belief and sleep quality of Chinese college students: The mediating role of physical activity and moderating effect of mobile phone addiction. *Frontiers in Public Health*, *11*, 1108911. https://doi.org/10.3389/fpubh.2023.1108911
+
+Gardani, M., Bradford, D. R. R., Russell, K., Allan, S., Beattie, L., Ellis, J. G., & Kyle, S. D. (2022). A systematic review and meta-analysis of poor sleep, insomnia symptoms and stress in undergraduate students. *Sleep Medicine Reviews*, *61*, 101565. https://doi.org/10.1016/j.smrv.2021.101565
 
 Hirshkowitz, M., Whiton, K., Albert, S. M., Alessi, C., Bruni, O., DonCarlos, L., Hazen, N., Herman, J., Katz, E. S., Kheirandish-Gozal, L., Neubauer, D. N., O'Donnell, A. E., Ohayon, M., Peever, J., Rawding, R., Sachdeva, R. C., Setters, B., Vitiello, M. V., Ware, J. C., & Adams Hillard, P. J. (2015). National Sleep Foundation's sleep time duration recommendations: Methodology and results summary. *Sleep Health*, *1*(1), 40–43. https://doi.org/10.1016/j.sleh.2014.12.010
 
+Hyzy, M., Bond, R., Mulvenna, M., Bai, L., Dix, A., Leigh, S., & Hunt, S. (2022). System Usability Scale benchmarking for digital health apps: Meta-analysis. *JMIR mHealth and uHealth*, *10*(8), e37290. https://doi.org/10.2196/37290
+
 Jéquier, E., & Constant, F. (2010). Water as an essential nutrient: The physiological basis of hydration. *European Journal of Clinical Nutrition*, *64*(2), 115–123. https://doi.org/10.1038/ejcn.2009.111
 
+Lu, Y.-A., Lin, H.-C., & Tsai, P.-S. (2025). Effects of digital sleep interventions on sleep among college students and young adults: Systematic review and meta-analysis. *Journal of Medical Internet Research*, *27*, e69657. https://doi.org/10.2196/69657
+
+Muñoz-Donoso, D., Soto-Sánchez, J., Leyton, B., Carrasco-Beltrán, H., & Valdés Cabezas, E. (2023). Nivel de actividad física y estrés académico percibido por estudiantes universitarios del área de salud durante el periodo de exámenes. *Retos*, *49*, 22–28. https://doi.org/10.47197/retos.v49.98037
+
+Nishi, S. K., Babio, N., Paz-Graniel, I., Serra-Majem, L., Vioque, J., Fitó, M., Corella, D., Pintó, X., Bueno-Cavanillas, A., Tur, J. A., Diez-Ricote, L., Martínez, J. A., Gómez-Martínez, C., González-Botella, A., Castañer, O., Alvarez-Sala, A., Montesdeoca-Mendoza, C., Fanlo-Maresma, M., Cano-Ibáñez, N., … Salas-Salvadó, J. (2023). Water intake, hydration status and 2-year changes in cognitive performance: A prospective cohort study. *BMC Medicine*, *21*, 82. https://doi.org/10.1186/s12916-023-02771-4
+
+Paricahua-Peralta, J. N., Estrada-Araoz, E. G., Poma-Mollocondo, R. S., Velasquez-Giersch, L., Herrera-Osorio, A. J., Cruz-Visa, G. J., Guevara-Duarez, M. F., Mora-Estrada, O., & Cruz-Laricano, E. O. (2024). Calidad de sueño, salud mental y actividad física en estudiantes universitarios de la Amazonía peruana. *Retos*, *61*, 59–68. https://doi.org/10.47197/retos.v61.109649
+
+Park, S. H., Petrunoff, N. A., Wang, N. X., van Dam, R. M., Sia, A., Tan, C. S., & Müller-Riemenschneider, F. (2022). Daily park use, physical activity, and psychological stress: A study using smartphone-based ecological momentary assessment amongst a multi-ethnic Asian cohort. *Mental Health and Physical Activity*, *22*, 100440. https://doi.org/10.1016/j.mhpa.2022.100440
+
+Salamanca-Sanabria, A., Fogel, A., Padmapriya, N., Meenushree, C., Rodriguez, A., & Eriksson, J. G. (2025). Active components in digital health interventions for sleep among adolescents: A systematic review and meta-analysis of randomized controlled trials. *npj Digital Medicine*, *8*(1), Article 743. https://doi.org/10.1038/s41746-025-02152-6
+
+Santos, M., Sirtoli, R., Rodrigues, R., López-Gil, J. F., Martínez-Vizcaíno, V., Molino Guidoni, C., & García-Hermoso, A. (2023). Relationship between free-time physical activity and sleep quality in Brazilian university students. *Scientific Reports*, *13*(1), Article 6652. https://doi.org/10.1038/s41598-023-33851-3
+
 World Health Organization. (2020). *WHO guidelines on physical activity and sedentary behaviour*. World Health Organization. https://apps.who.int/iris/handle/10665/336656
+
+Zapata-López, J. S., Gutierrez-Arce, K., Bojórquez-Castro, L., & Betancourt-Peña, J. (2024). Estrés académico y calidad del sueño en estudiantes universitarios en dos países de Latinoamérica. *Ansiedad y Estrés*, *30*(2), 94–101. https://doi.org/10.5093/anyes2024a12
+
+Zhou, J., Liu, Y., Yue, C., Wang, M., Chen, K., & Rosales, K. P. (2026). The effect of sleep quality on academic performance: A systematic review and meta-analysis study. *Behavioral Sciences*, *16*(5), 634. https://doi.org/10.3390/bs16050634
+
+> **Nota:** El Informe del Trabajo de Investigación fue elaborado en cumplimiento de los principios éticos y de integridad científica. Asimismo, las herramientas de Inteligencia Artificial, cuando fueron utilizadas, se emplearon de manera responsable y transparente, garantizando la originalidad del documento y la responsabilidad del (los) autor (es) sobre su contenido.
 
 ---
 
@@ -329,6 +381,6 @@ Las capturas automatizadas generadas por `scripts/generar_evidencias.py` se cons
 4. `04_estadisticas_graficos_movil.png` — Analítica visual en Chart.js y botones CSV/JSON.
 5. `05_guia_ficha_resumen_movil.png` — Modal de Ficha Resumen de Resultados lista para copiar.
 
-### Anexo D: Versión PDF paginada oficial (30 páginas)
+### Anexo D: Versión PDF paginada oficial (Formato D.I.C.I.T. U.A.G.R.M. 2026)
 
-El documento académico formal maquetado en formato Carta (30 páginas exactas con gráficos estadísticos `matplotlib` y capturas embebidas) se genera de forma reproducible mediante `python scripts/generar_pdf_30p.py` y se encuentra disponible en [`docs/TRABAJO_FINAL_DUBSS_UAGRM_2026.pdf`](./TRABAJO_FINAL_DUBSS_UAGRM_2026.pdf).
+El documento académico formal maquetado bajo los lineamientos oficiales de la Dirección de Investigación, Ciencia, Innovación y Tecnología (D.I.C.I.T. – U.A.G.R.M. 2026) —hoja Carta, márgenes de 2,5 cm, tipografía Arial 12 pt, interlineado 1,5, sangría de 1,27 cm, alineación a la izquierda, 26 referencias APA 7.ª edición e índices dinámicos exactos (26 páginas de cuerpo del texto / 34 páginas totales)— se genera de forma reproducible mediante `python scripts/generar_pdf_30p.py` y se encuentra disponible en [`docs/TRABAJO_FINAL_DUBSS_UAGRM_2026.pdf`](./TRABAJO_FINAL_DUBSS_UAGRM_2026.pdf).

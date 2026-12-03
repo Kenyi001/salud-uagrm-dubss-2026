@@ -14,14 +14,15 @@ Plataforma web *mobile-first*, autocontenida y responsiva diseñada para el regi
 ├── README.md                                   # Documentación técnica del repositorio
 ├── docs/
 │   ├── TRABAJO_FINAL_DUBSS_UAGRM_2026.md       # Informe Final institucional (APA 7.ª ed., piloto n=15 y SUS)
-│   └── TRABAJO_FINAL_DUBSS_UAGRM_2026.pdf      # Informe Final paginado oficial (30 páginas exactas)
+│   ├── TRABAJO_FINAL_DUBSS_UAGRM_2026.pdf      # Informe Final DICIT-UAGRM 2026 (26 págs. cuerpo / 34 totales)
+│   └── assets/uagrm_logo.png                   # Logotipo institucional U.A.G.R.M. para portada oficial
 ├── data/
 │   ├── respaldo_piloto_estudiantes_uagrm.csv   # Dataset piloto UTF-8 (15 registros de estudiantes UAGRM)
 │   ├── evaluacion_usabilidad_sus.csv           # Matriz de 10 ítems SUS (n=15, promedio 83.50/100)
 │   └── muestra_exportacion_sistema.json        # Respaldo JSON consolidado del sistema y métricas piloto
 ├── scripts/
 │   ├── generar_evidencias.py                   # Verificación de CSV/JSON, lógica evaluateHabits y capturas móviles
-│   └── generar_pdf_30p.py                      # Generador reproducible del Informe Final PDF (30 páginas)
+│   └── generar_pdf_30p.py                      # Generador DICIT-UAGRM 2026 en dos pasadas (índices exactos)
 └── evidencias/                                 # Capturas móviles automatizadas (390x844) generadas por Playwright
 ```
 
@@ -77,7 +78,7 @@ Cada variable se puntúa en una escala de 1 a 3 puntos:
    ```bash
    python scripts/generar_evidencias.py
    ```
-3. Regenerar el Informe Final oficial en PDF (30 páginas exactas con gráficos `matplotlib` y capturas):
+3. Regenerar el Informe Final oficial en PDF bajo formato **D.I.C.I.T. U.A.G.R.M. 2026** (Arial 12 pt, interlineado 1.5, márgenes 2.5 cm, sangría 1.27 cm, alineación izquierda, 26 referencias APA 7.ª ed., índices con paginación automática):
    ```bash
    python scripts/generar_pdf_30p.py
    ```
