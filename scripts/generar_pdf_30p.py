@@ -1,30 +1,26 @@
 """
-Generador oficial del Informe Final DICIT-UAGRM 2026 en PDF:
+Generador oficial del Informe Final DICIT-UAGRM 2026 en PDF con formato clásico
+de documentos universitarios de la Universidad Autónoma "Gabriel René Moreno":
   docs/TRABAJO_FINAL_DUBSS_UAGRM_2026.pdf
 
-Cumple estrictamente el "FORMATO DE INFORME FINAL DE TRABAJO DE INVESTIGACIÓN 2026"
-de la Dirección de Investigación, Ciencia, Innovación y Tecnología (DICIT - UAGRM):
-  - PORTADA oficial con escudo UAGRM, unidad de investigación, facultad/carrera,
-    título, categoría, área de conocimiento, autora en orden alfabético, supervisión y fecha.
-  - ÍNDICE dinámico de contenido, de cuadros/tablas y de figuras/ilustraciones con
-    numeración exacta calculada mediante renderizado en dos pasadas (two-pass layout).
-  - CUERPO DEL TEXTO: Resumen (150-250 palabras, 1 párrafo continuo), Abstract,
-    1. Introducción, 2. Marco Teórico, 3. Marco Metodológico, 4. Resultados Obtenidos
-    y Análisis, 5. Conclusiones y Recomendaciones, 6. Propuestas.
-  - MATERIAL DE REFERENCIA: 26 Referencias Bibliográficas verificadas en formato APA 7.ª ed.
-    (todas citadas explícitamente en el texto) + Anexos 1 al 4 numerados y citados.
-  - FORMATO: Hoja Carta, márgenes 2,5 cm en los cuatro lados, fuente Arial 12 pt texto
-    general (10 pt notas/fuentes y tablas), interlineado 1,5 (sencillo en tablas),
-    sangría de primera línea 1,27 cm, alineación a la izquierda (bandera, sin justificar),
-    y nota ética institucional.
+Características principales:
+  - PORTADA clásica U.A.G.R.M. (sin encabezados ni pies de página): encabezados
+    institucionales centrados en Arial negro, escudo ovalado oficial a color,
+    bloque D.I.C.I.T. + título centrado, datos de tutor/estudiante/área alineados
+    a la izquierda sin bordes y lugar/fecha al pie.
+  - Títulos, índices y tablas sencillas en blanco y negro (bordes finos 0.6 pt,
+    cabecera gris suave, tipografía Arial).
+  - Formato D.I.C.I.T. 2026: Hoja Carta, márgenes 2,5 cm en los cuatro lados,
+    Arial 12 pt (10 pt en tablas/fuentes/notas), interlineado 1,5 (sencillo en tablas),
+    sangría de primera línea 1,27 cm, alineación a la izquierda (texto en bandera).
+  - Dos pasadas automáticas para índices exactos de contenido, tablas y figuras,
+    26 referencias verificadas en APA 7.ª ed. (100% citadas) y Anexos 1 al 4.
 """
 
 import base64
 import csv
 import html
 import io
-import os
-import re
 import statistics
 import tempfile
 from collections import Counter
@@ -35,13 +31,13 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from playwright.sync_api import sync_playwright
-from pypdf import PdfReader
+from pypdf import PdfReader, PdfWriter
 
 ROOT = Path(__file__).resolve().parent.parent
 PILOT_CSV = ROOT / "data" / "respaldo_piloto_estudiantes_uagrm.csv"
 SUS_CSV = ROOT / "data" / "evaluacion_usabilidad_sus.csv"
 EVIDENCIAS_DIR = ROOT / "evidencias"
-LOGO_PATH = ROOT / "docs" / "assets" / "uagrm_logo.png"
+SHIELD_PATH = ROOT / "docs" / "assets" / "escudo_uagrm.png"
 OUT_PDF = ROOT / "docs" / "TRABAJO_FINAL_DUBSS_UAGRM_2026.pdf"
 
 
@@ -66,25 +62,25 @@ def img_to_b64(path: Path) -> str:
 
 def build_charts(pilot: list, sus: list) -> dict:
     plt.rcParams["font.sans-serif"] = ["Arial", "DejaVu Sans"]
-    plt.rcParams["axes.edgecolor"] = "#CBD5E1"
+    plt.rcParams["axes.edgecolor"] = "#333333"
     plt.rcParams["axes.linewidth"] = 0.8
 
     # Figura 1: Distribución Clasificación Global
     dist = Counter(r["clasificacion_global"] for r in pilot)
     labels = ["Bueno", "Cuidado", "Riesgo"]
     counts = [dist.get(k, 0) for k in labels]
-    colors = ["#0D9488", "#D97706", "#C8102E"]
+    colors = ["#4B5563", "#9CA3AF", "#1F2937"]
 
-    fig1, ax1 = plt.subplots(figsize=(6.2, 3.1))
-    bars = ax1.bar(labels, counts, color=colors, width=0.50, edgecolor="#0F294A", linewidth=0.6)
+    fig1, ax1 = plt.subplots(figsize=(6.2, 3.0))
+    bars = ax1.bar(labels, counts, color=colors, width=0.48, edgecolor="#000000", linewidth=0.7)
     ax1.set_ylim(0, max(counts) + 2)
-    ax1.set_ylabel("Número de Estudiantes", fontsize=9, color="#0F294A")
-    ax1.set_title("Distribución de Clasificación Global en Muestra Piloto (n = 15)", fontsize=10, fontweight="bold", color="#0F294A", pad=8)
+    ax1.set_ylabel("Número de Estudiantes", fontsize=9, color="#000000")
+    ax1.set_title("Distribución de Clasificación Global en Muestra Piloto (n = 15)", fontsize=10, fontweight="bold", color="#000000", pad=8)
     ax1.grid(axis="y", linestyle="--", alpha=0.4)
     ax1.set_axisbelow(True)
     for bar, c in zip(bars, counts):
         pct = c / len(pilot) * 100
-        ax1.text(bar.get_x() + bar.get_width() / 2, c + 0.18, f"{c} est. ({pct:.2f}%)", ha="center", va="bottom", fontsize=8.5, fontweight="bold", color="#0F294A")
+        ax1.text(bar.get_x() + bar.get_width() / 2, c + 0.18, f"{c} est. ({pct:.2f}%)", ha="center", va="bottom", fontsize=8.5, fontweight="bold", color="#000000")
     fig1_b64 = fig_to_b64(fig1)
 
     # Figura 2: Puntajes promedio por dimensión
@@ -96,34 +92,34 @@ def build_charts(pilot: list, sus: list) -> dict:
         statistics.mean(float(r["puntaje_estres"]) for r in pilot),
         statistics.mean(float(r["promedio_global"]) for r in pilot),
     ]
-    fig2, ax2 = plt.subplots(figsize=(6.2, 3.1))
-    bar_colors = ["#0F294A", "#0D9488", "#059669", "#C8102E", "#1D4ED8"]
-    bars2 = ax2.barh(dims[::-1], means[::-1], color=bar_colors[::-1], height=0.55)
+    fig2, ax2 = plt.subplots(figsize=(6.2, 3.0))
+    bar_colors = ["#374151", "#4B5563", "#6B7280", "#4B5563", "#111827"]
+    bars2 = ax2.barh(dims[::-1], means[::-1], color=bar_colors[::-1], height=0.55, edgecolor="#000000", linewidth=0.6)
     ax2.set_xlim(0, 3.25)
-    ax2.axvline(1.85, color="#C8102E", linestyle=":", linewidth=1.2, label="Umbral Riesgo (< 1.85)")
-    ax2.axvline(2.55, color="#0D9488", linestyle="--", linewidth=1.2, label="Umbral Bueno (>= 2.55)")
-    ax2.set_xlabel("Puntaje Promedio (Escala 1.00 - 3.00)", fontsize=9, color="#0F294A")
+    ax2.axvline(1.85, color="#000000", linestyle=":", linewidth=1.2, label="Umbral Riesgo (< 1.85)")
+    ax2.axvline(2.55, color="#374151", linestyle="--", linewidth=1.2, label="Umbral Bueno (>= 2.55)")
+    ax2.set_xlabel("Puntaje Promedio (Escala 1.00 - 3.00)", fontsize=9, color="#000000")
+    ax2.set_title("Desempeño Promedio por Dimensión Conductual (n = 15)", fontsize=10, fontweight="bold", color="#000000", pad=8)
     ax2.grid(axis="x", linestyle="--", alpha=0.4)
     ax2.set_axisbelow(True)
-    ax2.legend(loc="upper center", bbox_to_anchor=(0.5, -0.18), ncol=2, fontsize=8, frameon=True)
-    ax2.set_title("Desempeño Promedio por Dimensión Conductual (n = 15)", fontsize=10, fontweight="bold", color="#0F294A", pad=10)
+    ax2.legend(loc="upper center", bbox_to_anchor=(0.5, -0.19), ncol=2, fontsize=8, frameon=True)
     for b, m in zip(bars2, means[::-1]):
-        ax2.text(m + 0.05, b.get_y() + b.get_height() / 2, f"{m:.2f}", va="center", fontsize=8.5, fontweight="bold", color="#0F294A")
+        ax2.text(m + 0.05, b.get_y() + b.get_height() / 2, f"{m:.2f}", va="center", fontsize=8.5, fontweight="bold", color="#000000")
     fig2_b64 = fig_to_b64(fig2)
 
     # Figura 3: Puntajes individuales SUS
     pids = [r["id_participante"] for r in sus]
     sscores = [float(r["puntaje_sus"]) for r in sus]
     sus_mean = statistics.mean(sscores)
-    fig3, ax3 = plt.subplots(figsize=(6.3, 3.1))
-    c_sus = ["#0D9488" if s >= 85.5 else "#0F294A" for s in sscores]
-    ax3.bar(pids, sscores, color=c_sus, width=0.60)
-    ax3.axhline(sus_mean, color="#C8102E", linestyle="-", linewidth=1.5, label=f"Media Piloto = {sus_mean:.2f}/100")
-    ax3.axhline(85.5, color="#0D9488", linestyle="--", linewidth=1.1, label="Mejor Imaginable (85.5)")
-    ax3.axhline(71.4, color="#D97706", linestyle=":", linewidth=1.1, label="Umbral Excelente (71.4)")
-    ax3.set_ylim(0, 106)
-    ax3.set_ylabel("Puntaje SUS (0 - 100)", fontsize=9, color="#0F294A")
-    ax3.set_title("Puntaje de Usabilidad SUS por Participante (n = 15)", fontsize=10, fontweight="bold", color="#0F294A", pad=8)
+    fig3, ax3 = plt.subplots(figsize=(6.3, 3.0))
+    c_sus = ["#1F2937" if s >= 85.5 else "#6B7280" for s in sscores]
+    ax3.bar(pids, sscores, color=c_sus, width=0.58, edgecolor="#000000", linewidth=0.6)
+    ax3.axhline(sus_mean, color="#000000", linestyle="-", linewidth=1.5, label=f"Media Piloto = {sus_mean:.2f}/100")
+    ax3.axhline(85.5, color="#374151", linestyle="--", linewidth=1.1, label="Mejor Imaginable (85.5)")
+    ax3.axhline(71.4, color="#6B7280", linestyle=":", linewidth=1.1, label="Umbral Excelente (71.4)")
+    ax3.set_ylim(0, 108)
+    ax3.set_ylabel("Puntaje SUS (0 - 100)", fontsize=9, color="#000000")
+    ax3.set_title("Puntaje de Usabilidad SUS por Participante (n = 15)", fontsize=10, fontweight="bold", color="#000000", pad=8)
     ax3.tick_params(axis="x", labelsize=8)
     ax3.grid(axis="y", linestyle="--", alpha=0.4)
     ax3.set_axisbelow(True)
@@ -145,25 +141,24 @@ def build_charts(pilot: list, sus: list) -> dict:
     ]
     q_labels = [lbl for _, lbl in q_cols]
     q_means = [statistics.mean(float(r[col]) for r in sus) for col, _ in q_cols]
-    q_colors = ["#0D9488" if "(+)" in lbl else "#C8102E" for lbl in q_labels]
+    q_colors = ["#374151" if "(+)" in lbl else "#9CA3AF" for lbl in q_labels]
 
-    fig4, ax4 = plt.subplots(figsize=(6.3, 3.1))
-    bars4 = ax4.bar(range(10), q_means, color=q_colors, width=0.56)
+    fig4, ax4 = plt.subplots(figsize=(6.3, 3.0))
+    bars4 = ax4.bar(range(10), q_means, color=q_colors, width=0.55, edgecolor="#000000", linewidth=0.6)
     ax4.set_xticks(range(10))
     ax4.set_xticklabels(q_labels, rotation=26, ha="right", fontsize=7.5)
     ax4.set_ylim(0, 5.5)
-    ax4.set_ylabel("Promedio Likert (1 - 5)", fontsize=9, color="#0F294A")
-    ax4.set_title("Perfil Promedio por Ítem SUS: Positivos (+) vs. Negativos (-)", fontsize=10, fontweight="bold", color="#0F294A", pad=8)
+    ax4.set_ylabel("Promedio Likert (1 - 5)", fontsize=9, color="#000000")
+    ax4.set_title("Perfil Promedio por Ítem SUS: Positivos (+) vs. Negativos (-)", fontsize=10, fontweight="bold", color="#000000", pad=8)
     ax4.grid(axis="y", linestyle="--", alpha=0.4)
     ax4.set_axisbelow(True)
     for b, m in zip(bars4, q_means):
-        ax4.text(b.get_x() + b.get_width() / 2, m + 0.1, f"{m:.2f}", ha="center", va="bottom", fontsize=7.5, fontweight="bold", color="#0F294A")
+        ax4.text(b.get_x() + b.get_width() / 2, m + 0.1, f"{m:.2f}", ha="center", va="bottom", fontsize=7.5, fontweight="bold", color="#000000")
     fig4_b64 = fig_to_b64(fig4)
 
     return {"fig1": fig1_b64, "fig2": fig2_b64, "fig3": fig3_b64, "fig4": fig4_b64}
 
 
-# 26 referencias verificadas en formato APA 7.ª edición (19 de 2022-2026 + 7 clásicos/manuales)
 REFERENCES = [
     ("American Psychological Association", "2020", "American Psychological Association. (2020). <i>Publication manual of the American Psychological Association</i> (7th ed.). https://doi.org/10.1037/0000165-000"),
     ("Amú-Ruiz", "2024", "Amú-Ruiz, F., Coronado-Amaya, J. A., Afanador-Restrepo, D. F., &amp; Revelo-Cano, J. A. (2024). Efectos de la actividad física en estudiantes universitarios con trastornos de salud mental: una revisión sistemática con metaanálisis. <i>Retos</i>, <i>59</i>, 982–1002. https://doi.org/10.47197/retos.v59.108367"),
@@ -192,7 +187,6 @@ REFERENCES = [
     ("Zapata-López", "2024", "Zapata-López, J. S., Gutierrez-Arce, K., Bojórquez-Castro, L., &amp; Betancourt-Peña, J. (2024). Estrés académico y calidad del sueño en estudiantes universitarios en dos países de Latinoamérica. <i>Ansiedad y Estrés</i>, <i>30</i>(2), 94–101. https://doi.org/10.5093/anyes2024a12"),
     ("Zhou", "2026", "Zhou, J., Liu, Y., Yue, C., Wang, M., Chen, K., &amp; Rosales, K. P. (2026). The effect of sleep quality on academic performance: A systematic review and meta-analysis study. <i>Behavioral Sciences</i>, <i>16</i>(5), 634. https://doi.org/10.3390/bs16050634"),
 ]
-
 
 RESUMEN_TEXT = (
     "El presente trabajo tuvo como objetivo diseñar, implementar y validar el sistema web mobile-first "
@@ -229,14 +223,122 @@ ABSTRACT_TEXT = (
 )
 
 
-def build_html(pilot: list, sus: list, charts: dict, page_map: dict = None) -> str:
+def build_cover_html() -> str:
+    shield_b64 = img_to_b64(SHIELD_PATH)
+    return f"""<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Carátula U.A.G.R.M.</title>
+  <style>
+    @page {{
+      size: letter;
+      margin: 2.5cm 2.5cm 2.5cm 2.5cm;
+    }}
+    html, body {{
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #000000;
+      background: #FFFFFF;
+      height: 100%;
+    }}
+    .cover {{
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 22.8cm;
+      text-align: center;
+    }}
+    .top-block p {{
+      margin: 0 0 4pt 0;
+      font-size: 12pt;
+      font-weight: bold;
+      line-height: 1.35;
+      text-transform: uppercase;
+    }}
+    .top-block .sub {{
+      font-size: 11pt;
+      font-weight: bold;
+    }}
+    .shield {{
+      margin: 14pt auto 14pt auto;
+      height: 4.9cm;
+      width: auto;
+      display: block;
+    }}
+    .mid-block p {{
+      margin: 0 0 8pt 0;
+      font-size: 11.5pt;
+      font-weight: bold;
+      line-height: 1.38;
+      text-transform: uppercase;
+    }}
+    .mid-block .doc-title {{
+      margin-top: 10pt;
+      font-size: 12pt;
+      font-weight: bold;
+      line-height: 1.45;
+      padding: 0 0.4cm;
+    }}
+    .meta-block {{
+      text-align: left;
+      margin: 18pt 0 18pt 0;
+      font-size: 11.5pt;
+      line-height: 1.75;
+    }}
+    .meta-block p {{
+      margin: 0 0 4pt 0;
+      text-align: left;
+    }}
+    .bottom-block p {{
+      margin: 0 0 3pt 0;
+      font-size: 11.5pt;
+      line-height: 1.35;
+      text-align: center;
+    }}
+  </style>
+</head>
+<body>
+  <div class="cover">
+    <div class="top-block">
+      <p>UNIVERSIDAD AUTÓNOMA "GABRIEL RENÉ MORENO"</p>
+      <p class="sub">DIRECCIÓN UNIVERSITARIA DE BIENESTAR SOCIAL Y SALUD (D.U.B.S.S.)</p>
+      <p class="sub">PROGRAMA DE SEGUIMIENTO PREVENTIVO ESTUDIANTIL</p>
+    </div>
+
+    <img class="shield" src="{shield_b64}" alt="Escudo Oficial U.A.G.R.M." />
+
+    <div class="mid-block">
+      <p>DIRECCIÓN DE INVESTIGACIÓN, CIENCIA, INNOVACIÓN Y TECNOLOGÍA</p>
+      <p>INFORME FINAL DE PROYECTO DE INVESTIGACIÓN CIENTÍFICA</p>
+      <p class="doc-title">SALUDUAGRM: SISTEMA WEB MOBILE-FIRST DE SEGUIMIENTO PREVENTIVO DE HÁBITOS DE SALUD ESTUDIANTIL EN LA D.U.B.S.S. (GESTIÓN 2026)</p>
+    </div>
+
+    <div class="meta-block">
+      <p><strong>Nombre del Tutor:</strong> Supervisión Técnica D.U.B.S.S. – U.A.G.R.M.</p>
+      <p><strong>Nombre del Estudiante:</strong> Somoza, Ariane</p>
+      <p><strong>Categoría de Postulación:</strong> Desarrollo Tecnológico e Innovación Universitaria</p>
+      <p><strong>Área de Conocimiento:</strong> Tecnología y Ciencias de la Salud</p>
+    </div>
+
+    <div class="bottom-block">
+      <p>Santa Cruz de la Sierra – Bolivia</p>
+      <p>Noviembre de 2026</p>
+    </div>
+  </div>
+</body>
+</html>
+"""
+
+
+def build_interior_html(pilot: list, sus: list, charts: dict, page_map: dict = None) -> str:
     if page_map is None:
         page_map = {}
 
     def pg(key: str) -> str:
         return str(page_map.get(key, "00"))
 
-    logo_b64 = img_to_b64(LOGO_PATH)
     e1 = img_to_b64(EVIDENCIAS_DIR / "01_auth_movil.png")
     e2 = img_to_b64(EVIDENCIAS_DIR / "02_inicio_demo_movil.png")
     e3 = img_to_b64(EVIDENCIAS_DIR / "03_registro_diario_movil.png")
@@ -341,7 +443,7 @@ def build_html(pilot: list, sus: list, charts: dict, page_map: dict = None) -> s
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <title>Informe Final DICIT-UAGRM 2026 — SaludUAGRM</title>
+  <title>Informe Final U.A.G.R.M. 2026 — SaludUAGRM</title>
   <style>
     @page {{
       size: letter;
@@ -356,105 +458,21 @@ def build_html(pilot: list, sus: list, charts: dict, page_map: dict = None) -> s
       font-family: Arial, Helvetica, sans-serif;
       font-size: 12pt;
       line-height: 1.5;
-      color: #111827;
+      color: #000000;
       text-align: left;
     }}
-    /* Portada */
-    .portada {{
-      text-align: center;
-      page-break-after: always;
-      break-after: page;
-      padding-top: 0.2cm;
-    }}
-    .portada p {{
-      text-indent: 0;
-      text-align: center;
-      margin: 0 0 6pt 0;
-    }}
-    .p-uni {{
-      font-size: 15pt;
-      font-weight: bold;
-      color: #0F294A;
-      text-transform: uppercase;
-    }}
-    .p-dicit {{
-      font-size: 11.5pt;
-      font-weight: bold;
-      color: #C8102E;
-      text-transform: uppercase;
-    }}
-    .p-unidad {{
-      font-size: 11pt;
-      font-weight: bold;
-      color: #1E293B;
-    }}
-    .p-logo {{
-      margin: 14pt auto 14pt auto;
-      height: 2.1cm;
-      width: auto;
-      display: block;
-    }}
-    .p-conv {{
-      font-size: 10.5pt;
-      font-weight: bold;
-      letter-spacing: 0.5pt;
-      color: #334155;
-      margin-top: 10pt;
-      text-transform: uppercase;
-    }}
-    .p-titulo-box {{
-      border-top: 2px solid #0F294A;
-      border-bottom: 2px solid #C8102E;
-      padding: 14pt 10pt;
-      margin: 14pt 0 18pt 0;
-      background-color: #F8FAFC;
-    }}
-    .p-titulo {{
-      font-size: 14.5pt;
-      font-weight: bold;
-      color: #0F294A;
-      line-height: 1.35;
-      margin: 0;
-    }}
-    .portada-meta {{
-      width: 92%;
-      margin: 16pt auto 24pt auto;
-      border-collapse: collapse;
-      font-size: 11pt;
-      line-height: 1.35;
-      text-align: left;
-    }}
-    .portada-meta td {{
-      padding: 6pt 8pt;
-      border-bottom: 0.6pt solid #CBD5E1;
-      vertical-align: top;
-      text-align: left;
-    }}
-    .portada-meta td.lbl {{
-      width: 36%;
-      font-weight: bold;
-      color: #0F294A;
-    }}
-    .p-fecha {{
-      margin-top: 28pt;
-      font-size: 12pt;
-      font-weight: bold;
-      color: #0F294A;
-    }}
-
-    /* Secciones e índices */
     .page-break {{
       page-break-before: always;
       break-before: page;
     }}
+
+    /* Títulos sencillos estilo documento clásico UAGRM */
     h1.sec-title {{
-      font-size: 14pt;
+      font-size: 12pt;
       font-weight: bold;
-      color: #0F294A;
+      color: #000000;
       text-align: left;
-      margin: 0 0 10pt 0;
-      padding-bottom: 4pt;
-      border-bottom: 1.5pt solid #0F294A;
+      margin: 0 0 12pt 0;
       text-transform: uppercase;
       page-break-after: avoid;
       break-after: avoid;
@@ -462,9 +480,9 @@ def build_html(pilot: list, sus: list, charts: dict, page_map: dict = None) -> s
     h2.sub-title {{
       font-size: 12pt;
       font-weight: bold;
-      color: #0F294A;
+      color: #000000;
       text-align: left;
-      margin: 14pt 0 6pt 0;
+      margin: 12pt 0 6pt 0;
       page-break-after: avoid;
       break-after: avoid;
     }}
@@ -472,14 +490,14 @@ def build_html(pilot: list, sus: list, charts: dict, page_map: dict = None) -> s
       font-size: 12pt;
       font-weight: bold;
       font-style: italic;
-      color: #1E293B;
+      color: #000000;
       text-align: left;
       margin: 10pt 0 4pt 0;
       page-break-after: avoid;
       break-after: avoid;
     }}
 
-    /* Regla estricta DICIT: Arial 12pt, interlineado 1.5, sangría 1.27cm, bandera izquierda */
+    /* Párrafos: Arial 12pt, interlineado 1.5, sangría 1.27cm, bandera izquierda */
     p.body-p {{
       font-size: 12pt;
       line-height: 1.5;
@@ -512,36 +530,35 @@ def build_html(pilot: list, sus: list, charts: dict, page_map: dict = None) -> s
       margin-bottom: 4pt;
     }}
 
-    /* Índices */
+    /* Índices simples */
     table.toc-table {{
       width: 100%;
       border-collapse: collapse;
       font-size: 9.5pt;
-      line-height: 1.18;
+      line-height: 1.14;
       margin-bottom: 10pt;
     }}
     table.toc-table td {{
-      padding: 2.2pt 4pt;
-      border-bottom: 0.5pt dotted #CBD5E1;
+      padding: 1.5pt 3pt;
+      border-bottom: 0.5pt dotted #999999;
       text-align: left;
       vertical-align: top;
+      color: #000000;
     }}
     table.toc-table tr.toc-main td:first-child {{
       font-weight: bold;
-      color: #0F294A;
     }}
     table.toc-table tr.toc-sub td:first-child {{
       padding-left: 14pt;
     }}
     table.toc-table td.toc-pg {{
-      width: 36pt;
+      width: 32pt;
       text-align: right;
       font-weight: bold;
-      color: #0F294A;
       white-space: nowrap;
     }}
 
-    /* Tablas internas (10 pt e interlineado sencillo según DICIT) */
+    /* Tablas clásicas universitarias en blanco y negro (10pt, interlineado sencillo) */
     .table-caption {{
       font-size: 10pt;
       line-height: 1.25;
@@ -554,7 +571,7 @@ def build_html(pilot: list, sus: list, charts: dict, page_map: dict = None) -> s
     }}
     .table-caption strong {{
       display: block;
-      color: #0F294A;
+      color: #000000;
     }}
     table.data-table {{
       width: 100%;
@@ -562,36 +579,35 @@ def build_html(pilot: list, sus: list, charts: dict, page_map: dict = None) -> s
       font-size: 10pt;
       line-height: 1.15;
       margin: 0 0 4pt 0;
+      color: #000000;
+      page-break-inside: avoid;
+      break-inside: avoid;
     }}
     table.data-table th {{
-      border-top: 1.5pt solid #0F294A;
-      border-bottom: 1pt solid #0F294A;
-      background-color: #F4F7FB;
-      color: #0F294A;
+      border: 0.6pt solid #000000;
+      background-color: #F2F2F2;
+      color: #000000;
       font-weight: bold;
-      padding: 5pt 5pt;
+      padding: 4.5pt 5pt;
       text-align: left;
     }}
     table.data-table td {{
-      border-bottom: 0.5pt solid #E2E8F0;
-      padding: 4.5pt 5pt;
+      border: 0.6pt solid #000000;
+      padding: 4pt 5pt;
       text-align: left;
       vertical-align: top;
-    }}
-    table.data-table tbody tr:last-child td {{
-      border-bottom: 1.5pt solid #0F294A;
     }}
     table.dense-table {{
       font-size: 8.5pt;
       line-height: 1.12;
     }}
     table.dense-table th, table.dense-table td {{
-      padding: 3.5pt 3pt;
+      padding: 3pt 3pt;
     }}
     .source-note {{
       font-size: 10pt;
       line-height: 1.15;
-      color: #334155;
+      color: #000000;
       text-align: left;
       text-indent: 0;
       margin: 3pt 0 12pt 0;
@@ -606,10 +622,10 @@ def build_html(pilot: list, sus: list, charts: dict, page_map: dict = None) -> s
     }}
     figure.apa-fig img {{
       max-width: 100%;
-      max-height: 3.0in;
+      max-height: 2.95in;
       display: block;
       margin: 4pt auto;
-      border: 0.5pt solid #CBD5E1;
+      border: 0.5pt solid #666666;
       padding: 3pt;
       background: #FFFFFF;
     }}
@@ -617,30 +633,27 @@ def build_html(pilot: list, sus: list, charts: dict, page_map: dict = None) -> s
       font-size: 10pt;
       line-height: 1.25;
       margin-bottom: 4pt;
-      color: #111827;
+      color: #000000;
     }}
 
-    /* Bloques de código técnico */
+    /* Código y notas sencillas */
     pre.code-box {{
       font-family: "Consolas", "Courier New", monospace;
       font-size: 9pt;
       line-height: 1.25;
-      background: #F8FAFC;
-      border: 0.6pt solid #CBD5E1;
-      border-left: 3pt solid #0F294A;
+      background: #FAFAFA;
+      border: 0.6pt solid #000000;
       padding: 8pt 10pt;
       margin: 6pt 0 10pt 0;
       white-space: pre-wrap;
       text-align: left;
+      color: #000000;
     }}
     code {{
       font-family: "Consolas", "Courier New", monospace;
-      font-size: 10.5pt;
-      background: #F1F5F9;
-      padding: 0.5pt 3pt;
+      font-size: 10pt;
+      color: #000000;
     }}
-
-    /* Referencias APA 7 */
     p.apa-ref {{
       font-size: 12pt;
       line-height: 1.5;
@@ -649,19 +662,17 @@ def build_html(pilot: list, sus: list, charts: dict, page_map: dict = None) -> s
       text-align: left;
       margin: 0 0 8pt 0;
     }}
-
-    /* Nota ética */
     .ethics-note {{
       margin-top: 14pt;
-      padding: 10pt 12pt;
-      border: 1pt solid #0F294A;
-      background: #F4F7FB;
+      padding: 8pt 10pt;
+      border: 0.6pt solid #000000;
+      background: #FAFAFA;
       font-size: 10pt;
-      line-height: 1.35;
+      line-height: 1.3;
       text-align: left;
     }}
 
-    /* Galería de capturas en Anexo 4 */
+    /* Capturas Anexo 4 */
     .shot-grid-3 {{
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -676,17 +687,17 @@ def build_html(pilot: list, sus: list, charts: dict, page_map: dict = None) -> s
       padding: 0 0.8cm;
     }}
     .shot-item {{
-      border: 0.6pt solid #CBD5E1;
-      background: #F8FAFC;
+      border: 0.6pt solid #000000;
+      background: #FFFFFF;
       padding: 6pt;
       text-align: center;
     }}
     .shot-item img {{
       width: 100%;
-      max-height: 3.6in;
+      max-height: 3.55in;
       object-fit: contain;
       background: #FFFFFF;
-      border: 0.5pt solid #CBD5E1;
+      border: 0.5pt solid #999999;
     }}
     .shot-item p {{
       font-size: 9pt;
@@ -699,40 +710,7 @@ def build_html(pilot: list, sus: list, charts: dict, page_map: dict = None) -> s
 </head>
 <body>
 
-  <!-- =================================================================== -->
-  <!-- PORTADA OFICIAL DICIT - UAGRM 2026                                  -->
-  <!-- =================================================================== -->
-  <section class="portada">
-    <p class="p-uni">UNIVERSIDAD AUTÓNOMA "GABRIEL RENÉ MORENO"</p>
-    <p class="p-dicit">DIRECCIÓN DE INVESTIGACIÓN, CIENCIA, INNOVACIÓN Y TECNOLOGÍA - DICIT</p>
-    <p class="p-unidad">Unidad de Cooperación Institucional: Dirección Universitaria de Bienestar Social y Salud (D.U.B.S.S.)</p>
-    <p class="p-unidad">Ámbito Académico: Facultad de Ingeniería en Ciencias de la Computación y Telecomunicaciones / Ciencias de la Salud (Articulación Multifacultativa)</p>
-
-    <img class="p-logo" src="{logo_b64}" alt="Logotipo oficial U.A.G.R.M." />
-
-    <p class="p-conv">INFORME FINAL DE TRABAJO DE INVESTIGACIÓN — GESTIÓN 2026</p>
-
-    <div class="p-titulo-box">
-      <p class="p-titulo">SaludUAGRM: Sistema Web Mobile-First de Seguimiento Preventivo de Hábitos de Salud Estudiantil para la Dirección Universitaria de Bienestar Social y Salud (D.U.B.S.S.)</p>
-    </div>
-
-    <table class="portada-meta">
-      <tbody>
-        <tr><td class="lbl">Categoría de Postulación:</td><td>Desarrollo Tecnológico e Innovación Universitaria (Convocatoria D.I.C.I.T. 2026)</td></tr>
-        <tr><td class="lbl">Área de Conocimiento:</td><td>Área de Tecnología y Área de Ciencias de la Salud (Salud Digital Preventiva)</td></tr>
-        <tr><td class="lbl">Autora (Orden alfabético):</td><td>Somoza, Ariane</td></tr>
-        <tr><td class="lbl">Supervisión / Guía Institucional:</td><td>Supervisión Técnica D.U.B.S.S. — U.A.G.R.M. (Campus Central, Módulo 292)</td></tr>
-        <tr><td class="lbl">Muestra de Validación Piloto:</td><td>15 estudiantes regulares de 9 carreras y 8 facultades de la U.A.G.R.M.</td></tr>
-        <tr><td class="lbl">Repositorio y Despliegue:</td><td>https://github.com/Kenyi001/salud-uagrm-dubss-2026</td></tr>
-      </tbody>
-    </table>
-
-    <p class="p-fecha">Santa Cruz de la Sierra, noviembre de 2026</p>
-  </section>
-
-  <!-- =================================================================== -->
-  <!-- ÍNDICES DINÁMICOS                                                   -->
-  <!-- =================================================================== -->
+  <!-- ÍNDICES DINÁMICOS -->
   <section class="indices">
     <h1 class="sec-title">ÍNDICE DE CONTENIDO</h1>
     <table class="toc-table">
@@ -744,15 +722,11 @@ def build_html(pilot: list, sus: list, charts: dict, page_map: dict = None) -> s
       <tbody>{tables_idx_rows}</tbody>
     </table>
 
-    <h1 class="sec-title" style="margin-top: 18pt;">ÍNDICE DE FIGURAS E ILUSTRACIONES</h1>
+    <h1 class="sec-title" style="margin-top: 16pt;">ÍNDICE DE FIGURAS E ILUSTRACIONES</h1>
     <table class="toc-table">
       <tbody>{figs_idx_rows}</tbody>
     </table>
   </section>
-
-  <!-- =================================================================== -->
-  <!-- CUERPO DEL TEXTO                                                    -->
-  <!-- =================================================================== -->
 
   <!-- RESUMEN Y PALABRAS CLAVE -->
   <section id="sec-resumen" class="page-break">
@@ -780,7 +754,7 @@ def build_html(pilot: list, sus: list, charts: dict, page_map: dict = None) -> s
 
     <h2 id="sec-1-3" class="sub-title">1.3 Justificación, importancia y relevancia del estudio</h2>
     <p class="body-p">El proyecto se justifica en tres dimensiones complementarias. Desde la perspectiva sanitaria y social, fomenta el autocuidado preventivo y ofrece un canal temprano de sensibilización alineado con los servicios presenciales de la D.U.B.S.S. Desde el punto de vista metodológico, reemplaza evaluaciones subjetivas dispersas por un algoritmo determinístico auditable (<code>evaluateHabits</code>), cuyos umbrales se sustentan en recomendaciones internacionales vigentes (Bull et al., 2020; Hirshkowitz et al., 2015; Jéquier &amp; Constant, 2010).</p>
-    <p class="body-p">Desde el enfoque tecnológico, la adopción de una aplicación web <em>mobile-first</em> autocontenida elimina barreras de instalación en tiendas móviles, funciona en teléfonos de gama media o baja y admite despliegue abierto y gratuito mediante GitHub Pages, garantizando además la portabilidad clínica mediante archivos CSV (UTF-8 con BOM) y JSON.</p>
+    <p class="body-p">Desde el enfoque tecnológico, la adopción de una aplicación web <em>mobile-first</em> autocontenida elimina barreras de instalación en tiendas móviles, funciona en teléfonos de gama media o baja y admite despliegue abierto y gratuito mediante GitHub Pages y Vercel, garantizando además la portabilidad clínica mediante archivos CSV (UTF-8 con BOM) y JSON.</p>
 
     <h2 id="sec-1-4" class="sub-title">1.4 Objetivo general, objetivos específicos y propósito</h2>
     <p class="body-p">El objetivo general de la investigación consiste en diseñar, implementar y validar mediante prueba piloto y evaluación de usabilidad el sistema web <em>mobile-first</em> <strong>SaludUAGRM</strong> para el seguimiento diario y la clasificación preventiva de hábitos de sueño, hidratación, ejercicio físico y estrés percibido en estudiantes de la U.A.G.R.M., con el propósito de dotar a la D.U.B.S.S. de una herramienta digital reproducible de tamizaje temprano durante la gestión 2026.</p>
@@ -801,11 +775,11 @@ def build_html(pilot: list, sus: list, charts: dict, page_map: dict = None) -> s
     <h2 id="sec-2-2" class="sub-title">2.2 Sueño nocturno, arquitectura circadiana y rendimiento académico</h2>
     <p class="body-p">El sueño constituye un proceso neurofisiológico esencial para la consolidación de la memoria declarativa, la depuración metabólica cerebral y la regulación emocional. El consenso científico de la <em>National Sleep Foundation</em> formulado por Hirshkowitz et al. (2015) determinó que tanto adultos jóvenes (18–25 años) como adultos (26–64 años) requieren entre <strong>7 y 9 horas</strong> diarias de descanso nocturno, clasificando duraciones inferiores a 6 horas como inadecuadas para el mantenimiento cognitivo.</p>
     <p class="body-p">Estudios contemporáneos corroboran la magnitud de este determinante en la educación superior. En un metaanálisis que integró 59 investigaciones y más de 163 000 estudiantes, Zhou et al. (2026) confirmaron una correlación positiva estadísticamente significativa entre calidad del sueño y rendimiento académico, modulada por el desfase circadiano (<em>social jetlag</em>) y las demandas disciplinares. De forma concordante, Gardani et al. (2022) evidenciaron en su revisión sistemática que la mala calidad del sueño y los síntomas de insomnio afectan mayoritariamente a estudiantes universitarios expuestos a alta carga estresora, mientras que Gao et al. (2023) identificaron que la actividad física actúa como mediadora positiva entre creencias de salud y calidad del descanso.</p>
-    <p class="body-p">Con base en este diálogo científico, SaludUAGRM adopta umbrales determinísticos claros para el sueño nocturno: <code>≥ 7,0 horas</code> corresponde a estado <em>Bueno</em> (3 puntos), <code>6,0 a &lt; 7,0 horas</code> a <em>Cuidado</em> (2 puntos) y <code>&lt; 6,0 horas</code> a <em>Riesgo</em> (1 punto).</p>
+    <p class="body-p">Con base en este diálogo científico, SaludUAGRM adopta umbrales determinísticos claros para el sueño nocturno: <code>&gt;= 7,0 horas</code> corresponde a estado <em>Bueno</em> (3 puntos), <code>6,0 a &lt; 7,0 horas</code> a <em>Cuidado</em> (2 puntos) y <code>&lt; 6,0 horas</code> a <em>Riesgo</em> (1 punto).</p>
 
     <h2 id="sec-2-3" class="sub-title">2.3 Hidratación fisiológica, clima regional y desempeño cognitivo</h2>
     <p class="body-p">El agua desempeña funciones estructurales y termorreguladoras críticas sin contar con depósitos corporales de reserva prolongada (Jéquier &amp; Constant, 2010). La evidencia experimental y de cohortes demuestra que estados incluso leves de hipohidratación deterioran la velocidad psicomotora, la memoria de trabajo y el estado de ánimo en jóvenes adultos y estudiantes (Dube et al., 2022; Nishi et al., 2023). En su estudio prospectivo de dos años, Nishi et al. (2023) observaron que patrones insuficientes de ingesta hídrica se asocian con descensos medibles en pruebas de desempeño cognitivo global.</p>
-    <p class="body-p">En el ámbito universitario, De la Hoz et al. (2023) constataron un déficit generalizado de conocimientos y prácticas adecuadas de hidratación en estudiantes de grado, demostrando que las intervenciones tecnológicas educativas elevan significativamente la alfabetización en salud hídrica. En el clima subtropical cálido de Santa Cruz de la Sierra, las pérdidas insensibles de líquido durante traslados en el Campus Central acentúan la necesidad de monitorear este hábito. SaludUAGRM parametriza el consumo diario de agua pura en <code>≥ 2,0 L</code> (<em>Bueno</em>, 3 pts), <code>1,0 a &lt; 2,0 L</code> (<em>Cuidado</em>, 2 pts) y <code>&lt; 1,0 L</code> (<em>Riesgo</em>, 1 pt).</p>
+    <p class="body-p">En el ámbito universitario, De la Hoz et al. (2023) constataron un déficit generalizado de conocimientos y prácticas adecuadas de hidratación en estudiantes de grado, demostrando que las intervenciones tecnológicas educativas elevan significativamente la alfabetización en salud hídrica. En el clima subtropical cálido de Santa Cruz de la Sierra, las pérdidas insensibles de líquido durante traslados en el Campus Central acentúan la necesidad de monitorear este hábito. SaludUAGRM parametriza el consumo diario de agua pura en <code>&gt;= 2,0 L</code> (<em>Bueno</em>, 3 pts), <code>1,0 a &lt; 2,0 L</code> (<em>Cuidado</em>, 2 pts) y <code>&lt; 1,0 L</code> (<em>Riesgo</em>, 1 pt).</p>
 
     <h2 id="sec-2-4" class="sub-title">2.4 Actividad física preventiva en jóvenes adultos</h2>
     <p class="body-p">Las directrices globales publicadas por la Organización Mundial de la Salud (World Health Organization, 2020) y sintetizadas por Bull et al. (2020) recomiendan acumular entre 150 y 300 minutos semanales de actividad física aeróbica moderada para reducir el riesgo cardiometabólico y fortalecer la salud mental. En poblaciones universitarias latinoamericanas, el metaanálisis de Amú-Ruiz et al. (2024) y el estudio empírico de Santos et al. (2023) demuestran que el ejercicio físico en tiempo libre disminuye significativamente los síntomas de ansiedad, depresión y trastornos del sueño.</p>
@@ -889,7 +863,7 @@ if (average &lt; 1.85 || compoundRiskTriggered) {{
         <tr><td>Agosto</td><td>Persistencia y Gráficos</td><td>Integración Firebase Auth/Firestore + fallback local; gráficos <code>Chart.js</code>.</td><td>Tablero analítico y modo demo de 7 días</td></tr>
         <tr><td>Septiembre</td><td>Exportación e Informe</td><td>Descargas CSV (UTF-8 BOM), JSON y modal de Ficha Resumen copiable.</td><td>Módulos de portabilidad y respaldo abiertos</td></tr>
         <tr><td>Octubre</td><td>Pruebas QA Móviles</td><td>Automatización con Playwright a <code>390×844 px</code> y corrección visual de modales.</td><td>Build candidato con 0 errores de consola</td></tr>
-        <tr><td>Noviembre</td><td>Piloto, SUS y Cierre</td><td>Validación piloto <code>n = 15</code>, encuesta SUS (<code>83,50/100</code>) e Informe Final.</td><td>Repositorio GitHub, GitHub Pages e Informe PDF</td></tr>
+        <tr><td>Noviembre</td><td>Piloto, SUS y Cierre</td><td>Validación piloto <code>n = 15</code>, encuesta SUS (<code>83,50/100</code>) e Informe Final.</td><td>Repositorio GitHub, Vercel e Informe PDF</td></tr>
       </tbody>
     </table>
     <p class="source-note">Fuente: Registro de seguimiento técnico de gestión del proyecto (2026).</p>
@@ -985,7 +959,7 @@ if (average &lt; 1.85 || compoundRiskTriggered) {{
     <figure id="fig-3" class="apa-fig">
       <div class="fig-caption"><strong>Figura 3.</strong> <i>Puntaje individual de usabilidad SUS obtenido por participante (P01–P15) frente a los puntos de corte de Bangor et al. (2009)</i></div>
       <img src="{charts['fig3']}" alt="Puntaje individual SUS" />
-      <p class="source-note">Nota: En verde se destacan los puntajes iguales o superiores a 85,5 (categoría Mejor imaginable).</p>
+      <p class="source-note">Nota: En tono oscuro se destacan los puntajes iguales o superiores a 85,5 (categoría Mejor imaginable).</p>
     </figure>
 
     <p class="body-p">La desagregación por ítem (Figura 4) muestra puntuaciones muy altas en facilidad de uso (<code>Q3 = 4,40</code>), integración armónica de funciones (<code>Q5 = 4,47</code>), confianza operativa (<code>Q9 = 4,47</code>) y velocidad de aprendizaje (<code>Q7 = 4,33</code>), acompañadas por valores mínimos en percepción de complejidad (<code>Q2 = 1,67</code>), necesidad de soporte técnico (<code>Q4 = 1,87</code>) e inconsistencias de interfaz (<code>Q6 = 1,53</code>). Estos hallazgos confirman que el diseño participativo y la simplificación visual favorecen la adopción inmediata sin manuales extensos (Brooke, 1996; Salamanca-Sanabria et al., 2025).</p>
@@ -1009,7 +983,7 @@ if (average &lt; 1.85 || compoundRiskTriggered) {{
       <li><strong>Cumplimiento del objetivo tecnológico institucional:</strong> Se diseñó, implementó y desplegó exitosamente la plataforma web <em>mobile-first</em> <strong>SaludUAGRM</strong> en formato autocontenido (<code>index.html</code>), satisfaciendo los requerimientos de identidad visual U.A.G.R.M., navegación táctil de cuatro vistas y persistencia híbrida resiliente (Firebase Auth/Cloud Firestore con respaldo local automático).</li>
       <li><strong>Precisión determinística y detección de riesgo compuesto:</strong> El motor <code>evaluateHabits</code> demostró consistencia matemática absoluta entre la ejecución en navegador y la auditoría independiente en Python sobre los 15 casos del piloto (índice global promedio de <code>2,28/3,00</code>). La validación del caso <code>PIL-004</code> comprobó que la regla compuesta sueño–estrés previene falsas sensaciones de bienestar cuando coexisten privación de descanso y sobrecarga emocional.</li>
       <li><strong>Alta usabilidad y aceptación estudiantil:</strong> La evaluación mediante la Escala SUS alcanzó una media de <strong>83,50 / 100</strong> (DE = 5,89), ubicando al 100% de la muestra piloto en las categorías <em>Excelente</em> y <em>Mejor imaginable</em>, superando los promedios de referencia reportados para aplicaciones digitales de salud.</li>
-      <li><strong>Aseguramiento de calidad e interoperabilidad abierta:</strong> La verificación automatizada en Playwright confirmó estabilidad total en dispositivos móviles (<code>390×844 px</code>), exportación íntegra en CSV (UTF-8 BOM) y JSON, y trazabilidad completa en repositorio público con despliegue activo en GitHub Pages.</li>
+      <li><strong>Aseguramiento de calidad e interoperabilidad abierta:</strong> La verificación automatizada en Playwright confirmó estabilidad total en dispositivos móviles (<code>390×844 px</code>), exportación íntegra en CSV (UTF-8 BOM) y JSON, y trazabilidad completa en repositorio público con despliegue activo en Vercel y GitHub Pages.</li>
     </ol>
 
     <h2 id="sec-5-2" class="sub-title">5.2 Recomendaciones</h2>
@@ -1027,7 +1001,7 @@ if (average &lt; 1.85 || compoundRiskTriggered) {{
 
     <h2 id="sec-6-1" class="sub-title">6.1 Protocolo Institucional de Tamizaje y Derivación Preventiva SaludUAGRM–D.U.B.S.S.</h2>
     <p class="body-p">En coherencia directa con el propósito preventivo del objetivo general y con los hallazgos del piloto —donde un 33,33% de los estudiantes presentó clasificación de <strong>Riesgo</strong>—, se propone la implementación operativa de un <strong>Protocolo de Tamizaje y Derivación Temprana</strong> articulado entre la plataforma SaludUAGRM y los equipos médicos y psicológicos de la D.U.B.S.S. (Tabla 8).</p>
-    <p class="body-p">Desde el punto de vista de factibilidad técnica y operativa, la propuesta no requiere inversión en licencias ni hardware adicional: aprovecha el despliegue estático gratuito en GitHub Pages, el respaldo abierto en CSV/JSON que el propio estudiante puede presentar voluntariamente en consulta y los recursos profesionales ya existentes en el Módulo 292.</p>
+    <p class="body-p">Desde el punto de vista de factibilidad técnica y operativa, la propuesta no requiere inversión en licencias ni hardware adicional: aprovecha el despliegue estático gratuito en Vercel y GitHub Pages, el respaldo abierto en CSV/JSON que el propio estudiante puede presentar voluntariamente en consulta y los recursos profesionales ya existentes en el Módulo 292.</p>
 
     <p id="tbl-8" class="table-caption"><strong>Tabla 8</strong><i>Flujo operativo propuesto de derivación preventiva SaludUAGRM–D.U.B.S.S. por nivel de alerta</i></p>
     <table class="data-table">
@@ -1052,9 +1026,7 @@ if (average &lt; 1.85 || compoundRiskTriggered) {{
     </div>
   </section>
 
-  <!-- =================================================================== -->
-  <!-- ANEXOS                                                              -->
-  <!-- =================================================================== -->
+  <!-- ANEXOS -->
   <section id="anexo-1" class="page-break">
     <h1 class="sec-title">ANEXO 1: MATRIZ COMPLETA DE REGISTROS PILOTO (n = 15)</h1>
     <p class="no-indent">Conjunto de datos íntegro en UTF-8 correspondiente a la muestra piloto multifacultativa de la U.A.G.R.M. (<code>data/respaldo_piloto_estudiantes_uagrm.csv</code>), citado en las Secciones 3.2, 3.3 y 4.1 del presente informe.</p>
@@ -1100,8 +1072,7 @@ python scripts/generar_evidencias.py
 # 2. Generación reproducible del Informe Final DICIT-UAGRM en PDF con numeración exacta
 python scripts/generar_pdf_30p.py
 
-# Repositorio GitHub: https://github.com/Kenyi001/salud-uagrm-dubss-2026
-# Sitio GitHub Pages: https://kenyi001.github.io/salud-uagrm-dubss-2026/</pre>
+# Repositorio GitHub: https://github.com/Kenyi001/salud-uagrm-dubss-2026</pre>
   </section>
 
   <section id="anexo-4" class="page-break">
@@ -1131,8 +1102,62 @@ python scripts/generar_pdf_30p.py
 """
 
 
+def render_single_pdf(html_content: str, out_path: Path) -> None:
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        page = browser.new_page()
+        page.set_content(html_content, wait_until="load")
+        page.pdf(
+            path=str(out_path),
+            format="Letter",
+            print_background=True,
+            display_header_footer=False,
+            margin={"top": "2.5cm", "right": "2.5cm", "bottom": "2.5cm", "left": "2.5cm"},
+        )
+        browser.close()
+
+
+def merge_and_stamp(cover_pdf: Path, interior_pdf: Path, out_pdf: Path, stamp_numbers: bool = True) -> None:
+    writer = PdfWriter()
+    for src in (cover_pdf, interior_pdf):
+        reader = PdfReader(str(src))
+        for page in reader.pages:
+            writer.add_page(page)
+
+    with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as tf:
+        merged_tmp = Path(tf.name)
+    try:
+        with merged_tmp.open("wb") as f:
+            writer.write(f)
+
+        if not stamp_numbers:
+            out_pdf.write_bytes(merged_tmp.read_bytes())
+            return
+
+        doc = fitz.open(str(merged_tmp))
+        total = len(doc)
+        arial_ttf = Path(r"C:\Windows\Fonts\arial.ttf")
+        font_kwargs = {"fontfile": str(arial_ttf), "fontname": "ArialCustom"} if arial_ttf.exists() else {"fontname": "helv"}
+
+        # Estampar paginación sencilla desde la página 2 (índice 1); carátula intacta sin pie
+        for idx in range(1, total):
+            page = doc[idx]
+            rect = page.rect
+            label = f"{idx + 1}"
+            # Alineado a la derecha respetando margen derecho de 2.5cm (~70.87 pt)
+            tw = fitz.get_text_length(label, fontname="helv", fontsize=10)
+            x = rect.width - 70.87 - tw
+            y = rect.height - 38.0
+            page.insert_text((x, y), label, fontsize=10, color=(0, 0, 0), **font_kwargs)
+
+        doc.save(str(out_pdf))
+        doc.close()
+    finally:
+        if merged_tmp.exists():
+            merged_tmp.unlink()
+
+
 def extract_page_map(pdf_path: Path) -> dict:
-    """Escanea el PDF de la primera pasada y localiza la página exacta de cada sección, tabla, figura y anexo."""
     markers = {
         "sec-resumen": "RESUMEN Y PALABRAS CLAVE",
         "sec-abstract": "ABSTRACT Y KEY WORDS",
@@ -1188,7 +1213,6 @@ def extract_page_map(pdf_path: Path) -> dict:
         "fig-6": "Figura 6. Capturas automatizadas en vista móvil (390 × 844 px): Estadísticas",
     }
     doc = fitz.open(str(pdf_path))
-    # Localizar exactamente dónde empieza el cuerpo (página donde RESUMEN Y PALABRAS CLAVE aparece como título H1 con el texto real, después de los índices)
     body_start_idx = 3
     for pno in range(1, len(doc)):
         txt_norm = " ".join(doc[pno].get_text("text").split())
@@ -1207,63 +1231,23 @@ def extract_page_map(pdf_path: Path) -> dict:
     return found
 
 
-def render_pdf(html_content: str, out_path: Path) -> None:
-    header_tpl = (
-        '<div style="width:100%; font-family:Arial,sans-serif; font-size:8pt; color:#64748B; '
-        'padding:0 2.5cm; display:flex; justify-content:space-between; border-bottom:0.5pt solid #CBD5E1; padding-bottom:3pt;">'
-        '<span>U.A.G.R.M. · D.I.C.I.T. — Informe Final de Investigación 2026</span>'
-        '<span>SaludUAGRM (D.U.B.S.S.)</span>'
-        '</div>'
-    )
-    footer_tpl = (
-        '<div style="width:100%; font-family:Arial,sans-serif; font-size:8.5pt; color:#475569; '
-        'padding:0 2.5cm; display:flex; justify-content:space-between;">'
-        '<span>Somoza, Ariane — Santa Cruz de la Sierra, Bolivia</span>'
-        '<span>Página <span class="pageNumber"></span> de <span class="totalPages"></span></span>'
-        '</div>'
-    )
-    with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
-        page = browser.new_page()
-        page.set_content(html_content, wait_until="load")
-        page.pdf(
-            path=str(out_path),
-            format="Letter",
-            print_background=True,
-            display_header_footer=True,
-            header_template=header_tpl,
-            footer_template=footer_tpl,
-            margin={"top": "2.5cm", "right": "2.5cm", "bottom": "2.5cm", "left": "2.5cm"},
-        )
-        browser.close()
-
-
 def validate_dicit_constraints(html_content: str, pdf_path: Path, page_map: dict) -> None:
-    # 1. Validar conteo de palabras de Resumen y Abstract (150-250 palabras)
     resumen_words = len(RESUMEN_TEXT.split())
     abstract_words = len(ABSTRACT_TEXT.split())
-    assert 150 <= resumen_words <= 250, f"Resumen fuera de rango DICIT (150-250): {resumen_words} palabras"
-    assert 150 <= abstract_words <= 250, f"Abstract fuera de rango DICIT (150-250): {abstract_words} palabras"
-
-    # 2. Validar 20-30 referencias y que TODAS estén citadas en el cuerpo
+    assert 150 <= resumen_words <= 250, f"Resumen fuera de rango DICIT (150-250): {resumen_words}"
+    assert 150 <= abstract_words <= 250, f"Abstract fuera de rango DICIT (150-250): {abstract_words}"
     assert 20 <= len(REFERENCES) <= 30, f"Referencias fuera de rango DICIT (20-30): {len(REFERENCES)}"
+
     body_only = html_content.split('<section id="sec-refs"')[0]
-    missing_citations = []
-    for surname, year, _ in REFERENCES:
-        if surname not in body_only or year not in body_only:
-            missing_citations.append(f"{surname} ({year})")
-    assert not missing_citations, f"Referencias no citadas en el cuerpo: {missing_citations}"
+    missing = [f"{s} ({y})" for s, y, _ in REFERENCES if s not in body_only or y not in body_only]
+    assert not missing, f"Referencias no citadas en el cuerpo: {missing}"
 
-    # 3. Validar que todos los Anexos (1..4) estén mencionados en el cuerpo
     for i in range(1, 5):
-        assert f"Anexo {i}" in body_only, f"Anexo {i} no fue mencionado explícitamente en el cuerpo."
+        assert f"Anexo {i}" in body_only, f"Anexo {i} no mencionado en el cuerpo."
 
-    # 4. Validar paginación total y extensión del cuerpo (15-30 páginas sin portada, índices ni anexos)
     reader = PdfReader(str(pdf_path))
     total_pages = len(reader.pages)
-    first_body_pg = page_map["sec-resumen"]
-    first_annex_pg = page_map["anexo-1"]
-    body_pages = first_annex_pg - first_body_pg
+    body_pages = page_map["anexo-1"] - page_map["sec-resumen"]
     assert 15 <= body_pages <= 30, f"Extensión del cuerpo fuera de rango DICIT (15-30 págs): {body_pages}"
 
     doc = fitz.open(str(pdf_path))
@@ -1275,7 +1259,6 @@ def validate_dicit_constraints(html_content: str, pdf_path: Path, page_map: dict
 
     print(f"[OK] Resumen: {resumen_words} palabras | Abstract: {abstract_words} palabras (150-250).")
     print(f"[OK] Referencias APA 7: {len(REFERENCES)} referencias verificadas y 100% citadas en el cuerpo.")
-    print(f"[OK] Anexos 1-4 citados explícitamente e indexados dinámicamente.")
     print(f"[OK] Cuerpo del texto (sin portada, índices ni anexos): {body_pages} páginas (rango DICIT 15-30).")
     print(f"[OK] Total del PDF verificado con pypdf: {total_pages} páginas ({pdf_path.stat().st_size / 1024:.1f} KB).")
 
@@ -1283,21 +1266,30 @@ def validate_dicit_constraints(html_content: str, pdf_path: Path, page_map: dict
 def main() -> None:
     pilot, sus = load_data()
     charts = build_charts(pilot, sus)
-
     OUT_PDF.parent.mkdir(parents=True, exist_ok=True)
+
     with tempfile.TemporaryDirectory() as tmpdir:
-        pass1_pdf = Path(tmpdir) / "pass1.pdf"
-        html_pass1 = build_html(pilot, sus, charts, page_map={})
-        render_pdf(html_pass1, pass1_pdf)
-        page_map = extract_page_map(pass1_pdf)
+        tmp = Path(tmpdir)
+        cover_pdf = tmp / "cover.pdf"
+        pass1_int = tmp / "interior_p1.pdf"
+        pass1_merged = tmp / "merged_p1.pdf"
+        pass2_int = tmp / "interior_p2.pdf"
 
-    html_pass2 = build_html(pilot, sus, charts, page_map=page_map)
-    render_pdf(html_pass2, OUT_PDF)
+        render_single_pdf(build_cover_html(), cover_pdf)
+        assert len(PdfReader(str(cover_pdf)).pages) == 1, "La portada debe ocupar exactamente 1 página."
 
-    # Re-verificar el mapa de páginas final en el PDF definitivo
+        html_p1 = build_interior_html(pilot, sus, charts, page_map={})
+        render_single_pdf(html_p1, pass1_int)
+        merge_and_stamp(cover_pdf, pass1_int, pass1_merged, stamp_numbers=False)
+        page_map = extract_page_map(pass1_merged)
+
+        html_p2 = build_interior_html(pilot, sus, charts, page_map=page_map)
+        render_single_pdf(html_p2, pass2_int)
+        merge_and_stamp(cover_pdf, pass2_int, OUT_PDF, stamp_numbers=True)
+
     final_map = extract_page_map(OUT_PDF)
     assert final_map == page_map, f"Desajuste entre Pasada 1 y Pasada 2: {final_map} vs {page_map}"
-    validate_dicit_constraints(html_pass2, OUT_PDF, final_map)
+    validate_dicit_constraints(html_p2, OUT_PDF, final_map)
 
 
 if __name__ == "__main__":

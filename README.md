@@ -1,7 +1,9 @@
 # SaludUAGRM — Sistema Web de Seguimiento de Hábitos de Salud Estudiantil
 
 **Dirección Universitaria de Bienestar Social y Salud (D.U.B.S.S.) · Universidad Autónoma "Gabriel René Moreno" (U.A.G.R.M.) · Gestión 2026**  
-**Autora:** Ariane Somoza
+**Autora:** Ariane Somoza  
+**Sitio en Producción (Vercel):** https://salud-uagrm-dubss-2026.vercel.app/  
+**Sitio Alternativo (GitHub Pages):** https://kenyi001.github.io/salud-uagrm-dubss-2026/
 
 Plataforma web *mobile-first*, autocontenida y responsiva diseñada para el registro diario, evaluación determinística y seguimiento preventivo de hábitos de salud en estudiantes universitarios (sueño, hidratación, ejercicio físico y estrés percibido).
 
@@ -14,8 +16,10 @@ Plataforma web *mobile-first*, autocontenida y responsiva diseñada para el regi
 ├── README.md                                   # Documentación técnica del repositorio
 ├── docs/
 │   ├── TRABAJO_FINAL_DUBSS_UAGRM_2026.md       # Informe Final institucional (APA 7.ª ed., piloto n=15 y SUS)
-│   ├── TRABAJO_FINAL_DUBSS_UAGRM_2026.pdf      # Informe Final DICIT-UAGRM 2026 (26 págs. cuerpo / 34 totales)
-│   └── assets/uagrm_logo.png                   # Logotipo institucional U.A.G.R.M. para portada oficial
+│   ├── TRABAJO_FINAL_DUBSS_UAGRM_2026.pdf      # Informe Final clásico U.A.G.R.M. / D.I.C.I.T. (25 págs. cuerpo / 33 totales)
+│   └── assets/
+│       ├── escudo_uagrm.png                    # Escudo ovalado oficial U.A.G.R.M. para carátula
+│       └── uagrm_logo.png                      # Logotipo institucional U.A.G.R.M.
 ├── data/
 │   ├── respaldo_piloto_estudiantes_uagrm.csv   # Dataset piloto UTF-8 (15 registros de estudiantes UAGRM)
 │   ├── evaluacion_usabilidad_sus.csv           # Matriz de 10 ítems SUS (n=15, promedio 83.50/100)
