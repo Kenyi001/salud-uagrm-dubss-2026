@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F294A" />
+  <meta name="description" content="SaludUAGRM — Sistema Web de Seguimiento de Hábitos de Salud Estudiantil para la Dirección Universitaria de Bienestar Social y Salud (D.U.B.S.S.) de la U.A.G.R.M., Gestión 2026." />
+  <title>SaludUAGRM · D.U.B.S.S. 2026</title>
+
+  <!-- Google Fonts: Sora & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            uagrm: {
+              navy: '#0F294A',
+              navyDark: '#0A1C33',
+              red: '#C8102E',
+              teal: '#0D9488',
+              bg: '#F4F7FB',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Sora', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 8px 30px -10px rgba(15, 41, 74, 0.10)',
+            card: '0 2px 12px -2px rgba(15, 41, 74, 0.06)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@0.453.0/dist/umd/lucide.min.js"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <!-- Firebase Compat SDK (Auth + Firestore) con fallback resiliente en memoria/localStorage -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <style>
+    html, body {
+      background-color: #F4F7FB;
+      font-family: 'Inter', system-ui, sans-serif;
+      color: #0F294A;
+      -webkit-tap-highlight-color: transparent;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Sora', system-ui, sans-serif;
+    }
+    .pb-safe {
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    }
+    input[type="range"] {
+      accent-color: #0F294A;
+    }
+    .tab-panel {
+      animation: fadeSlide 0.2s ease-out;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-uagrm-bg text-uagrm-navy antialiased">
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="fixed top-16 md:top-20 right-4 left-4 md:left-auto md:w-96 z-50 pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- ===================================================================== -->
+  <!-- PANTALLA DE AUTENTICACIÓN                                             -->
+  <!-- ===================================================================== -->
+  <section id="auth-screen" class="min-h-screen flex flex-col justify-between px-4 py-6 sm:px-6 lg:px-8 bg-gradient-to-b from-[#0F294A] via-[#0F294A] to-[#153661]">
+    <div class="max-w-md w-full mx-auto my-auto">
+      <!-- Institutional Header -->
+      <div class="text-center mb-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-white/90 text-xs font-medium mb-3">
+          <span class="w-2 h-2 rounded-full bg-[#0D9488]"></span>
+          U.A.G.R.M. · D.U.B.S.S. · Gestión 2026
+        </div>
+        <div class="flex items-center justify-center gap-3 mb-2">
+          <div class="w-12 h-12 rounded-2xl bg-[#C8102E] flex items-center justify-center shadow-lg border border-white/20">
+            <i data-lucide="heart-pulse" class="w-6 h-6 text-white"></i>
+          </div>
+          <div class="text-left">
+            <h1 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight leading-none">
+              Salud<span class="text-[#5EEAD4]">UAGRM</span>
+            </h1>
+            <p class="text-xs text-blue-100/80 mt-1">Seguimiento de Hábitos Estudiantiles</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Auth Card -->
+      <div class="bg-white rounded-3xl shadow-2xl overflow-hidden border border-white/20">
+        <!-- Quick Demo Banner -->
+        <div class="bg-gradient-to-r from-[#0D9488] to-[#0F766E] p-4 text-white">
+          <p class="text-xs uppercase tracking-wider font-semibold text-teal-100 mb-1">Evaluación inmediata</p>
+          <p class="text-xs text-white/90 mb-3 leading-relaxed">
+            Explora la plataforma completa con 7 días evolutivos reales de seguimiento preventivo.
+          </p>
+          <button
+            id="btn-demo-access"
+            type="button"
+            class="w-full py-3 px-4 rounded-xl bg-white text-[#0F294A] font-display font-bold text-sm shadow-md hover:bg-teal-50 active:scale-[0.99] transition flex items-center justify-center gap-2"
+          >
+            <i data-lucide="sparkles" class="w-4 h-4 text-[#0D9488]"></i>
+            Acceso Rápido Demo (Con datos precargados)
+          </button>
+        </div>
+
+        <div class="p-5 sm:p-6">
+          <!-- Auth Tabs -->
+          <div class="grid grid-cols-2 gap-1 p-1 bg-[#F4F7FB] rounded-xl mb-5">
+            <button id="tab-login" type="button" class="py-2 rounded-lg text-sm font-semibold transition bg-white text-[#0F294A] shadow-sm">
+              Iniciar Sesión
+            </button>
+            <button id="tab-register" type="button" class="py-2 rounded-lg text-sm font-semibold transition text-slate-500 hover:text-[#0F294A]">
+              Registrarse
+            </button>
+          </div>
+
+          <!-- Login Form -->
+          <form id="form-login" class="space-y-4">
+            <div>
+              <label for="login-email" class="block text-xs font-semibold text-slate-600 mb-1">Correo electrónico</label>
+              <input id="login-email" type="email" required placeholder="estudiante@uagrm.edu.bo"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F294A]/20 focus:border-[#0F294A]" />
+            </div>
+            <div>
+              <label for="login-password" class="block text-xs font-semibold text-slate-600 mb-1">Contraseña</label>
+              <input id="login-password" type="password" required minlength="6" placeholder="••••••••"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F294A]/20 focus:border-[#0F294A]" />
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-[#0F294A] text-white font-semibold text-sm hover:bg-[#0A1C33] transition flex items-center justify-center gap-2">
+              <i data-lucide="log-in" class="w-4 h-4"></i>
+              Ingresar a SaludUAGRM
+            </button>
+          </form>
+
+          <!-- Register Form -->
+          <form id="form-register" class="space-y-3.5 hidden">
+            <div>
+              <label for="reg-name" class="block text-xs font-semibold text-slate-600 mb-1">Nombre completo</label>
+              <input id="reg-name" type="text" required placeholder="Ej. Camila Mendoza Rojas"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F294A]/20 focus:border-[#0F294A]" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="reg-ru" class="block text-xs font-semibold text-slate-600 mb-1">Registro Universitario</label>
+                <input id="reg-ru" type="text" required pattern="[0-9]{7,10}" placeholder="221048392"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F294A]/20 focus:border-[#0F294A]" />
+              </div>
+              <div>
+                <label for="reg-career" class="block text-xs font-semibold text-slate-600 mb-1">Carrera UAGRM</label>
+                <select id="reg-career" required
+                  class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#0F294A]/20 focus:border-[#0F294A]">
+                  <option value="">Seleccionar...</option>
+                  <optgroup label="FICCT">
+                    <option value="Ingeniería de Sistemas">Ingeniería de Sistemas</option>
+                    <option value="Ingeniería Informática">Ingeniería Informática</option>
+                    <option value="Redes y Telecomunicaciones">Redes y Telecomunicaciones</option>
+                  </optgroup>
+                  <optgroup label="Ciencias de la Salud Humana">
+                    <option value="Medicina Humana">Medicina Humana</option>
+                    <option value="Enfermería">Enfermería</option>
+                    <option value="Bioquímica y Farmacia">Bioquímica y Farmacia</option>
+                    <option value="Odontología">Odontología</option>
+                  </optgroup>
+                  <optgroup label="FICET">
+                    <option value="Ingeniería Civil">Ingeniería Civil</option>
+                    <option value="Ingeniería Industrial">Ingeniería Industrial</option>
+                    <option value="Ingeniería Petrolera">Ingeniería Petrolera</option>
+                  </optgroup>
+                  <optgroup label="FCEE y Contaduría">
+                    <option value="Administración de Empresas">Administración de Empresas</option>
+                    <option value="Economía">Economía</option>
+                    <option value="Ingeniería Comercial">Ingeniería Comercial</option>
+                    <option value="Contaduría Pública">Contaduría Pública</option>
+                  </optgroup>
+                  <optgroup label="Humanidades, Jurídicas y Hábitat">
+                    <option value="Psicología">Psicología</option>
+                    <option value="Ciencias de la Comunicación">Ciencias de la Comunicación</option>
+                    <option value="Derecho">Derecho</option>
+                    <option value="Arquitectura">Arquitectura</option>
+                  </optgroup>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label for="reg-email" class="block text-xs font-semibold text-slate-600 mb-1">Correo electrónico</label>
+              <input id="reg-email" type="email" required placeholder="estudiante@uagrm.edu.bo"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F294A]/20 focus:border-[#0F294A]" />
+            </div>
+            <div>
+              <label for="reg-password" class="block text-xs font-semibold text-slate-600 mb-1">Contraseña (mín. 6 caracteres)</label>
+              <input id="reg-password" type="password" required minlength="6" placeholder="••••••••"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F294A]/20 focus:border-[#0F294A]" />
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-[#C8102E] text-white font-semibold text-sm hover:bg-[#a60d25] transition flex items-center justify-center gap-2">
+              <i data-lucide="user-plus" class="w-4 h-4"></i>
+              Crear Cuenta Estudiantil
+            </button>
+          </form>
+
+          <p class="mt-4 text-[11px] text-center text-slate-400 leading-relaxed">
+            Persistencia híbrida: Firebase Auth + Cloud Firestore con respaldo resiliente local cuando se opera sin credenciales en la nube.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="text-center text-xs text-blue-100/70 pt-4">
+      Autoría: Ariane Somoza · D.U.B.S.S. U.A.G.R.M. · Santa Cruz de la Sierra, 2026
+    </footer>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- APLICACIÓN PRINCIPAL (AUTENTICADA)                                    -->
+  <!-- ===================================================================== -->
+  <div id="app-shell" class="hidden min-h-screen flex flex-col">
+
+    <!-- Desktop Fixed Top Navbar -->
+    <header class="hidden md:flex fixed top-0 inset-x-0 z-40 bg-[#0F294A] text-white border-b border-white/10 shadow-md">
+      <div class="max-w-6xl w-full mx-auto px-6 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-[#C8102E] flex items-center justify-center">
+            <i data-lucide="heart-pulse" class="w-5 h-5 text-white"></i>
+          </div>
+          <div>
+            <span class="font-display font-bold text-lg tracking-tight">Salud<span class="text-[#5EEAD4]">UAGRM</span></span>
+            <span class="block text-[10px] text-blue-200 uppercase tracking-wider">D.U.B.S.S. · Bienestar Estudiantil</span>
+          </div>
+        </div>
+
+        <nav class="flex items-center gap-1" aria-label="Navegación principal">
+          <button data-nav="inicio" class="nav-btn-desktop px-3.5 py-2 rounded-xl text-sm font-medium transition flex items-center gap-2">
+            <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Inicio
+          </button>
+          <button data-nav="registro" class="nav-btn-desktop px-3.5 py-2 rounded-xl text-sm font-medium transition flex items-center gap-2">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i> Registro Diario
+          </button>
+          <button data-nav="estadisticas" class="nav-btn-desktop px-3.5 py-2 rounded-xl text-sm font-medium transition flex items-center gap-2">
+            <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Estadísticas
+          </button>
+          <button data-nav="guia" class="nav-btn-desktop px-3.5 py-2 rounded-xl text-sm font-medium transition flex items-center gap-2">
+            <i data-lucide="book-open-check" class="w-4 h-4"></i> Guía e Informe
+          </button>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <span id="desktop-sync-badge" class="text-[11px] px-2.5 py-1 rounded-full bg-white/10 text-teal-200 font-medium">
+            Modo Demo Local
+          </span>
+          <div class="text-right hidden lg:block">
+            <p id="desktop-user-name" class="text-xs font-semibold leading-tight">Estudiante</p>
+            <p id="desktop-user-ru" class="text-[10px] text-blue-200">RU: ---</p>
+          </div>
+          <button id="btn-logout-desktop" type="button" title="Cerrar sesión"
+            class="p-2 rounded-xl bg-white/10 hover:bg-[#C8102E] transition text-white">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Compact Top Header -->
+    <header class="md:hidden sticky top-0 z-30 bg-[#0F294A] text-white px-4 py-3 flex items-center justify-between shadow-sm">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-[#C8102E] flex items-center justify-center">
+          <i data-lucide="heart-pulse" class="w-4 h-4 text-white"></i>
+        </div>
+        <div>
+          <h1 class="font-display font-bold text-base leading-none">Salud<span class="text-[#5EEAD4]">UAGRM</span></h1>
+          <p class="text-[10px] text-blue-200 mt-0.5">D.U.B.S.S. · Gestión 2026</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="mobile-sync-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-white/15 text-teal-200 font-medium">
+          Local
+        </span>
+        <button id="btn-logout-mobile" type="button" aria-label="Cerrar sesión"
+          class="p-2 rounded-lg bg-white/10 active:bg-[#C8102E] transition">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 pt-4 pb-24 md:pt-24 md:pb-10 md:px-6">
+
+      <!-- =============================================================== -->
+      <!-- VISTA 1: INICIO                                                 -->
+      <!-- =============================================================== -->
+      <section id="view-inicio" class="tab-panel space-y-5">
+        <!-- Welcome Strip -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#0D9488]">Panel Preventivo Estudiantil</p>
+            <h2 id="home-greeting" class="font-display text-xl sm:text-2xl font-bold text-[#0F294A]">Hola, Estudiante</h2>
+            <p id="home-career-line" class="text-xs sm:text-sm text-slate-500 mt-0.5">Carrera · Registro Universitario</p>
+          </div>
+          <button type="button" onclick="navigateTo('registro')"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#C8102E] text-white font-semibold text-sm shadow-sm hover:bg-[#a60d25] active:scale-[0.99] transition">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            Registrar Hábitos de Hoy
+          </button>
+        </div>
+
+        <!-- Global Status Hero Card -->
+        <div id="home-hero-card" class="rounded-3xl p-5 sm:p-6 text-white shadow-soft bg-gradient-to-br from-[#0F294A] to-[#1A3F6E] relative overflow-hidden">
+          <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-2 max-w-xl">
+              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/15 text-xs font-semibold">
+                <i data-lucide="activity" class="w-3.5 h-3.5"></i>
+                Última evaluación: <span id="hero-last-date">---</span>
+              </div>
+              <div class="flex items-center gap-3 flex-wrap">
+                <h3 class="font-display text-2xl sm:text-3xl font-bold">Estado: <span id="hero-status-label">---</span></h3>
+                <span id="hero-status-pill" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-white text-[#0F294A]">
+                  ---
+                </span>
+              </div>
+              <p id="hero-recommendation" class="text-sm text-blue-100 leading-relaxed">
+                Registra tus hábitos diarios para recibir orientación preventiva personalizada de la D.U.B.S.S.
+              </p>
+            </div>
+            <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4 text-center min-w-[130px]">
+              <p class="text-[11px] uppercase tracking-wider text-blue-100 font-semibold">Índice Global</p>
+              <p id="hero-score" class="font-display text-3xl font-extrabold mt-1">0.00</p>
+              <p class="text-[11px] text-blue-200">Escala 1.00 – 3.00</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compound Risk Alert Banner (Conditional) -->
+        <div id="home-compound-alert" class="hidden rounded-2xl border border-[#C8102E]/30 bg-red-50 p-4 flex items-start gap-3">
+          <div class="w-9 h-9 rounded-xl bg-[#C8102E] text-white flex items-center justify-center shrink-0">
+            <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-sm text-[#C8102E]">Alerta Compuesta Activa (Sueño + Estrés en Riesgo)</h4>
+            <p class="text-xs text-slate-700 mt-1 leading-relaxed">
+              Aunque tu promedio numérico supere 1.85, la combinación simultánea de déficit de sueño (&lt; 6.0 h) y estrés elevado (4–5) activa clasificación preventiva de <strong>Riesgo</strong>. Se recomienda acudir a orientación psicológica y médica de la D.U.B.S.S. (Módulo 292).
+            </p>
+          </div>
+        </div>
+
+        <!-- 4 KPI Dimension Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <article class="bg-white rounded-2xl p-4 shadow-card border border-slate-100">
+            <div class="flex items-center justify-between mb-2">
+              <span class="w-9 h-9 rounded-xl bg-blue-50 text-[#0F294A] flex items-center justify-center">
+                <i data-lucide="moon" class="w-5 h-5"></i>
+              </span>
+              <span id="kpi-sleep-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full">---</span>
+            </div>
+            <p class="text-xs text-slate-500 font-medium">Sueño Nocturno</p>
+            <p id="kpi-sleep-val" class="font-display text-xl font-bold text-[#0F294A] mt-0.5">-- h</p>
+            <p id="kpi-sleep-pts" class="text-[11px] text-slate-400 mt-1">-- / 3 pts</p>
+          </article>
+
+          <article class="bg-white rounded-2xl p-4 shadow-card border border-slate-100">
+            <div class="flex items-center justify-between mb-2">
+              <span class="w-9 h-9 rounded-xl bg-teal-50 text-[#0D9488] flex items-center justify-center">
+                <i data-lucide="droplets" class="w-5 h-5"></i>
+              </span>
+              <span id="kpi-water-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full">---</span>
+            </div>
+            <p class="text-xs text-slate-500 font-medium">Hidratación</p>
+            <p id="kpi-water-val" class="font-display text-xl font-bold text-[#0F294A] mt-0.5">-- L</p>
+            <p id="kpi-water-pts" class="text-[11px] text-slate-400 mt-1">-- / 3 pts</p>
+          </article>
+
+          <article class="bg-white rounded-2xl p-4 shadow-card border border-slate-100">
+            <div class="flex items-center justify-between mb-2">
+              <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                <i data-lucide="dumbbell" class="w-5 h-5"></i>
+              </span>
+              <span id="kpi-exercise-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full">---</span>
+            </div>
+            <p class="text-xs text-slate-500 font-medium">Ejercicio Físico</p>
+            <p id="kpi-exercise-val" class="font-display text-xl font-bold text-[#0F294A] mt-0.5">--</p>
+            <p id="kpi-exercise-pts" class="text-[11px] text-slate-400 mt-1">-- / 3 pts</p>
+          </article>
+
+          <article class="bg-white rounded-2xl p-4 shadow-card border border-slate-100">
+            <div class="flex items-center justify-between mb-2">
+              <span class="w-9 h-9 rounded-xl bg-rose-50 text-[#C8102E] flex items-center justify-center">
+                <i data-lucide="brain" class="w-5 h-5"></i>
+              </span>
+              <span id="kpi-stress-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full">---</span>
+            </div>
+            <p class="text-xs text-slate-500 font-medium">Estrés Percibido</p>
+            <p id="kpi-stress-val" class="font-display text-xl font-bold text-[#0F294A] mt-0.5">-- / 5</p>
+            <p id="kpi-stress-pts" class="text-[11px] text-slate-400 mt-1">-- / 3 pts</p>
+          </article>
+        </div>
+
+        <!-- Recent History Preview -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-card border border-slate-100">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-display font-bold text-base text-[#0F294A]">Últimos registros evolutivos</h3>
+            <button type="button" onclick="navigateTo('estadisticas')" class="text-xs font-semibold text-[#0D9488] hover:underline flex items-center gap-1">
+              Ver estadísticas <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+          <div id="home-recent-list" class="divide-y divide-slate-100"></div>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- VISTA 2: REGISTRO DIARIO                                        -->
+      <!-- =============================================================== -->
+      <section id="view-registro" class="tab-panel hidden space-y-5">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-[#0D9488]">Autoevaluación Diaria</p>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-[#0F294A]">Registro Diario de Hábitos</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Ingresa tus parámetros de hoy. El algoritmo determinístico calcula tu nivel de riesgo al instante.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Form Card -->
+          <form id="habit-form" class="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-6 shadow-card border border-slate-100 space-y-5">
+            <div>
+              <label for="input-date" class="block text-xs font-semibold text-slate-600 mb-1.5">Fecha del registro</label>
+              <input id="input-date" type="date" required
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#0F294A]/20 focus:border-[#0F294A]" />
+            </div>
+
+            <!-- Sueño -->
+            <div class="p-4 rounded-2xl bg-[#F4F7FB] border border-slate-200/70">
+              <div class="flex items-center justify-between mb-2">
+                <label for="input-sleep" class="text-sm font-bold text-[#0F294A] flex items-center gap-2">
+                  <i data-lucide="moon" class="w-4 h-4 text-[#0F294A]"></i> Horas de sueño
+                </label>
+                <span id="display-sleep" class="font-display font-bold text-base text-[#0F294A] bg-white px-3 py-1 rounded-lg border border-slate-200">7.0 h</span>
+              </div>
+              <input id="input-sleep" type="range" min="3.0" max="10.0" step="0.5" value="7.0" class="w-full cursor-pointer" />
+              <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                <span>&lt; 6.0h Riesgo</span>
+                <span>6.0–6.5h Cuidado</span>
+                <span>≥ 7.0h Bueno</span>
+              </div>
+            </div>
+
+            <!-- Agua -->
+            <div class="p-4 rounded-2xl bg-[#F4F7FB] border border-slate-200/70">
+              <div class="flex items-center justify-between mb-2">
+                <label for="input-water" class="text-sm font-bold text-[#0F294A] flex items-center gap-2">
+                  <i data-lucide="droplets" class="w-4 h-4 text-[#0D9488]"></i> Consumo de agua (Litros)
+                </label>
+                <span id="display-water" class="font-display font-bold text-base text-[#0D9488] bg-white px-3 py-1 rounded-lg border border-slate-200">2.00 L</span>
+              </div>
+              <input id="input-water" type="range" min="0.25" max="4.0" step="0.25" value="2.0" class="w-full cursor-pointer" />
+              <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                <span>&lt; 1.0L Riesgo</span>
+                <span>1.0–1.75L Cuidado</span>
+                <span>≥ 2.0L Bueno</span>
+              </div>
+            </div>
+
+            <!-- Ejercicio -->
+            <div class="p-4 rounded-2xl bg-[#F4F7FB] border border-slate-200/70">
+              <span class="block text-sm font-bold text-[#0F294A] mb-2 flex items-center gap-2">
+                <i data-lucide="dumbbell" class="w-4 h-4 text-emerald-700"></i> Actividad física (≥ 30 min)
+              </span>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" id="btn-ex-si" data-ex="Si"
+                  class="ex-toggle py-2.5 px-4 rounded-xl text-sm font-semibold border transition flex items-center justify-center gap-2">
+                  <i data-lucide="check-circle-2" class="w-4 h-4"></i> Sí realicé (3 pts)
+                </button>
+                <button type="button" id="btn-ex-no" data-ex="No"
+                  class="ex-toggle py-2.5 px-4 rounded-xl text-sm font-semibold border transition flex items-center justify-center gap-2">
+                  <i data-lucide="minus-circle" class="w-4 h-4"></i> No realicé (2 pts)
+                </button>
+              </div>
+            </div>
+
+            <!-- Estrés -->
+            <div class="p-4 rounded-2xl bg-[#F4F7FB] border border-slate-200/70">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-sm font-bold text-[#0F294A] flex items-center gap-2">
+                  <i data-lucide="brain" class="w-4 h-4 text-[#C8102E]"></i> Nivel de estrés percibido (1–5)
+                </span>
+                <span id="display-stress" class="text-xs font-semibold text-slate-600">Nivel 2 (Bajo)</span>
+              </div>
+              <div class="grid grid-cols-5 gap-2">
+                <button type="button" data-stress="1" class="stress-btn py-2.5 rounded-xl text-sm font-bold border transition">1</button>
+                <button type="button" data-stress="2" class="stress-btn py-2.5 rounded-xl text-sm font-bold border transition">2</button>
+                <button type="button" data-stress="3" class="stress-btn py-2.5 rounded-xl text-sm font-bold border transition">3</button>
+                <button type="button" data-stress="4" class="stress-btn py-2.5 rounded-xl text-sm font-bold border transition">4</button>
+                <button type="button" data-stress="5" class="stress-btn py-2.5 rounded-xl text-sm font-bold border transition">5</button>
+              </div>
+              <div class="flex justify-between text-[11px] text-slate-500 mt-1.5">
+                <span>1–2 Bueno</span>
+                <span>3 Cuidado</span>
+                <span>4–5 Riesgo</span>
+              </div>
+            </div>
+
+            <div>
+              <label for="input-note" class="block text-xs font-semibold text-slate-600 mb-1.5">Observación académica o de bienestar (opcional)</label>
+              <input id="input-note" type="text" maxlength="140" placeholder="Ej. Semana de exámenes parciales, caminata en el campus..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F294A]/20 focus:border-[#0F294A]" />
+            </div>
+
+            <button type="submit"
+              class="w-full py-3.5 rounded-xl bg-[#0F294A] text-white font-display font-bold text-sm hover:bg-[#0A1C33] active:scale-[0.99] transition shadow-md flex items-center justify-center gap-2">
+              <i data-lucide="save" class="w-4 h-4"></i>
+              Guardar Registro Diario
+            </button>
+          </form>
+
+          <!-- Live Evaluation Preview -->
+          <aside class="lg:col-span-5 space-y-4">
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-card border border-slate-100 sticky top-24">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-display font-bold text-base text-[#0F294A]">Previsualización Determinística</h3>
+                <span class="text-[11px] font-mono bg-slate-100 text-slate-600 px-2 py-0.5 rounded">evaluateHabits()</span>
+              </div>
+
+              <div id="preview-global-box" class="rounded-2xl p-4 mb-4 border transition">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider opacity-80">Clasificación Global</p>
+                    <p id="preview-global-label" class="font-display text-2xl font-extrabold mt-0.5">Bueno</p>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-xs opacity-80">Promedio</p>
+                    <p id="preview-global-avg" class="font-display text-2xl font-extrabold">3.00</p>
+                  </div>
+                </div>
+                <p id="preview-rule-note" class="text-xs mt-2 leading-relaxed opacity-90"></p>
+              </div>
+
+              <div class="space-y-2.5 text-sm">
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#F4F7FB]">
+                  <span class="font-medium text-slate-700">Sueño</span>
+                  <span id="preview-sleep-res" class="font-semibold">--</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#F4F7FB]">
+                  <span class="font-medium text-slate-700">Agua</span>
+                  <span id="preview-water-res" class="font-semibold">--</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#F4F7FB]">
+                  <span class="font-medium text-slate-700">Ejercicio</span>
+                  <span id="preview-ex-res" class="font-semibold">--</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#F4F7FB]">
+                  <span class="font-medium text-slate-700">Estrés</span>
+                  <span id="preview-stress-res" class="font-semibold">--</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- VISTA 3: ESTADÍSTICAS                                           -->
+      <!-- =============================================================== -->
+      <section id="view-estadisticas" class="tab-panel hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#0D9488]">Analítica Longitudinal</p>
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-[#0F294A]">Estadísticas y Exportación</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Tendencia evolutiva, balance multidimensional y respaldo en formatos abiertos.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="btn-export-csv" type="button"
+              class="px-3.5 py-2.5 rounded-xl bg-[#0D9488] text-white text-xs sm:text-sm font-semibold hover:bg-[#0F766E] transition flex items-center gap-2 shadow-sm">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+              Descargar CSV (UTF-8)
+            </button>
+            <button id="btn-export-json" type="button"
+              class="px-3.5 py-2.5 rounded-xl bg-[#0F294A] text-white text-xs sm:text-sm font-semibold hover:bg-[#0A1C33] transition flex items-center gap-2 shadow-sm">
+              <i data-lucide="file-json" class="w-4 h-4"></i>
+              Descargar JSON
+            </button>
+          </div>
+        </div>
+
+        <!-- Summary Metrics -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-white rounded-2xl p-4 shadow-card border border-slate-100">
+            <p class="text-xs text-slate-500">Registros Totales</p>
+            <p id="stat-total-count" class="font-display text-2xl font-bold text-[#0F294A] mt-1">0</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 shadow-card border border-slate-100">
+            <p class="text-xs text-slate-500">Índice Promedio</p>
+            <p id="stat-avg-global" class="font-display text-2xl font-bold text-[#0D9488] mt-1">0.00</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 shadow-card border border-slate-100">
+            <p class="text-xs text-slate-500">Sueño Promedio</p>
+            <p id="stat-avg-sleep" class="font-display text-2xl font-bold text-[#0F294A] mt-1">0.0 h</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 shadow-card border border-slate-100">
+            <p class="text-xs text-slate-500">Días con Ejercicio</p>
+            <p id="stat-pct-exercise" class="font-display text-2xl font-bold text-[#C8102E] mt-1">0%</p>
+          </div>
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-7 bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-slate-100">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-display font-bold text-sm sm:text-base text-[#0F294A]">Evolución Temporal (Índice Global y Sueño)</h3>
+              <span class="text-[11px] text-slate-400">Chart.js</span>
+            </div>
+            <div class="relative h-64 w-full">
+              <canvas id="chart-evolution"></canvas>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-slate-100">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-display font-bold text-sm sm:text-base text-[#0F294A]">Distribución de Clasificación</h3>
+              <span class="text-[11px] text-slate-400">Global</span>
+            </div>
+            <div class="relative h-64 w-full flex items-center justify-center">
+              <canvas id="chart-distribution"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- History Table / Mobile Cards -->
+        <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-slate-100">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-display font-bold text-base text-[#0F294A]">Historial de Seguimiento</h3>
+            <button id="btn-reset-demo" type="button" class="text-xs font-semibold text-slate-500 hover:text-[#C8102E] transition">
+              Restaurar 7 días demo
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-500">
+                  <th class="py-2.5 pr-3 font-semibold">Fecha</th>
+                  <th class="py-2.5 px-2 font-semibold">Sueño</th>
+                  <th class="py-2.5 px-2 font-semibold">Agua</th>
+                  <th class="py-2.5 px-2 font-semibold">Ejerc.</th>
+                  <th class="py-2.5 px-2 font-semibold">Estrés</th>
+                  <th class="py-2.5 px-2 font-semibold">Prom.</th>
+                  <th class="py-2.5 px-2 font-semibold">Estado</th>
+                  <th class="py-2.5 pl-2 text-right font-semibold">Acción</th>
+                </tr>
+              </thead>
+              <tbody id="history-table-body" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- VISTA 4: GUÍA E INFORME                                         -->
+      <!-- =============================================================== -->
+      <section id="view-guia" class="tab-panel hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#0D9488]">Protocolo Clínico-Preventivo &amp; Validación</p>
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-[#0F294A]">Guía D.U.B.S.S. e Informe Final 2026</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Criterios de evaluación, resultados piloto (n=15) y ficha resumen para informe universitario.</p>
+          </div>
+          <button id="btn-open-ficha" type="button"
+            class="px-4 py-2.5 rounded-xl bg-[#0F294A] text-white text-sm font-semibold hover:bg-[#0A1C33] transition flex items-center justify-center gap-2 shadow-sm">
+            <i data-lucide="clipboard-list" class="w-4 h-4 text-[#5EEAD4]"></i>
+            Ficha Resumen de Resultados
+          </button>
+        </div>
+
+        <!-- Threshold Reference Matrix -->
+        <div class="bg-white rounded-3xl p-5 shadow-card border border-slate-100">
+          <h3 class="font-display font-bold text-base text-[#0F294A] mb-3">Matriz de Puntuación Determinística (1–3 puntos)</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="p-3.5 rounded-2xl bg-[#F4F7FB] border border-slate-200/60">
+              <p class="font-bold text-[#0F294A] mb-1">1. Sueño Nocturno</p>
+              <p class="text-slate-600"><span class="text-[#C8102E] font-semibold">Riesgo (1 pt):</span> &lt; 6.0 h · <span class="text-amber-700 font-semibold">Cuidado (2 pts):</span> 6.0 a 6.5 h · <span class="text-[#0D9488] font-semibold">Bueno (3 pts):</span> ≥ 7.0 h</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-[#F4F7FB] border border-slate-200/60">
+              <p class="font-bold text-[#0F294A] mb-1">2. Hidratación Diaria</p>
+              <p class="text-slate-600"><span class="text-[#C8102E] font-semibold">Riesgo (1 pt):</span> &lt; 1.0 L · <span class="text-amber-700 font-semibold">Cuidado (2 pts):</span> 1.0 a 1.75 L · <span class="text-[#0D9488] font-semibold">Bueno (3 pts):</span> ≥ 2.0 L</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-[#F4F7FB] border border-slate-200/60">
+              <p class="font-bold text-[#0F294A] mb-1">3. Ejercicio Físico (≥ 30 min)</p>
+              <p class="text-slate-600"><span class="text-amber-700 font-semibold">Cuidado (2 pts):</span> No · <span class="text-[#0D9488] font-semibold">Bueno (3 pts):</span> Sí</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-[#F4F7FB] border border-slate-200/60">
+              <p class="font-bold text-[#0F294A] mb-1">4. Estrés Académico (1–5)</p>
+              <p class="text-slate-600"><span class="text-[#C8102E] font-semibold">Riesgo (1 pt):</span> 4 a 5 · <span class="text-amber-700 font-semibold">Cuidado (2 pts):</span> 3 · <span class="text-[#0D9488] font-semibold">Bueno (3 pts):</span> 1 a 2</p>
+            </div>
+          </div>
+          <div class="mt-3 p-3.5 rounded-2xl bg-[#0F294A] text-white text-xs sm:text-sm">
+            <strong>Regla de Clasificación Global:</strong> <code>Bueno</code> si promedio ≥ 2.55 · <code>Cuidado</code> si 1.85 ≤ promedio &lt; 2.55 · <code>Riesgo</code> si promedio &lt; 1.85 <strong>o</strong> (Sueño == Riesgo <strong>y</strong> Estrés == Riesgo).
+          </div>
+        </div>
+
+        <!-- Pilot & SUS Summary Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-white rounded-2xl p-5 shadow-card border border-slate-100">
+            <p class="text-xs font-semibold text-[#0D9488] uppercase">Validación Piloto</p>
+            <p class="font-display text-2xl font-bold text-[#0F294A] mt-1">n = 15 estudiantes</p>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              40.00% Bueno (6), 26.67% Cuidado (4) y 33.33% Riesgo (5). Promedio global de bienestar: <strong>2.28 / 3.00</strong>.
+            </p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-card border border-slate-100">
+            <p class="text-xs font-semibold text-[#0D9488] uppercase">Usabilidad (Escala SUS)</p>
+            <p class="font-display text-2xl font-bold text-[#0F294A] mt-1">83.50 / 100</p>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Desviación estándar 5.89 (rango 75.00–92.50). Calificación adjetiva: <strong>Excelente / Mejor imaginable</strong> (Bangor et al., 2009).
+            </p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-card border border-slate-100">
+            <p class="text-xs font-semibold text-[#C8102E] uppercase">Contacto D.U.B.S.S.</p>
+            <p class="font-display text-base font-bold text-[#0F294A] mt-1">U.A.G.R.M. Campus Central</p>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Av. Busch, Módulos Universitarios (Módulo 292), Santa Cruz de la Sierra. Correo: <strong>dubs@uagrm.edu.bo</strong>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Fixed Tactile Bottom Navigation -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 shadow-[0_-4px_20px_rgba(15,41,74,0.08)] pb-safe" aria-label="Navegación móvil">
+      <div class="grid grid-cols-4">
+        <button data-nav="inicio" class="nav-btn-mobile min-h-[60px] flex flex-col items-center justify-center gap-1 text-[11px] font-semibold transition">
+          <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+          <span>Inicio</span>
+        </button>
+        <button data-nav="registro" class="nav-btn-mobile min-h-[60px] flex flex-col items-center justify-center gap-1 text-[11px] font-semibold transition">
+          <i data-lucide="plus-circle" class="w-5 h-5"></i>
+          <span>Registro</span>
+        </button>
+        <button data-nav="estadisticas" class="nav-btn-mobile min-h-[60px] flex flex-col items-center justify-center gap-1 text-[11px] font-semibold transition">
+          <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+          <span>Estadísticas</span>
+        </button>
+        <button data-nav="guia" class="nav-btn-mobile min-h-[60px] flex flex-col items-center justify-center gap-1 text-[11px] font-semibold transition">
+          <i data-lucide="book-open-check" class="w-5 h-5"></i>
+          <span>Guía</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: FICHA RESUMEN DE RESULTADOS                                    -->
+  <!-- ===================================================================== -->
+  <div id="modal-ficha-resumen" class="hidden fixed inset-0 z-50 bg-[#0F294A]/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-ficha-title">
+    <div class="bg-white rounded-3xl max-w-xl w-full shadow-2xl overflow-hidden border border-slate-200 max-h-[90vh] flex flex-col">
+      <div class="px-5 py-4 bg-[#0F294A] text-white flex items-center justify-between">
+        <div>
+          <h3 id="modal-ficha-title" class="font-display font-bold text-base">Ficha Resumen de Resultados</h3>
+          <p class="text-[11px] text-blue-200">D.U.B.S.S. · U.A.G.R.M. · Gestión 2026 · Ariane Somoza</p>
+        </div>
+        <button id="btn-close-ficha" type="button" aria-label="Cerrar modal" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-3">
+        <p class="text-xs text-slate-500">Texto estructurado listo para copiar e incorporar en actas, presentaciones o el documento final:</p>
+        <pre id="ficha-resumen-text" class="bg-[#F4F7FB] border border-slate-200 rounded-2xl p-4 text-xs text-[#0F294A] whitespace-pre-wrap break-words overflow-x-auto font-mono leading-relaxed"></pre>
+      </div>
+
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2">
+        <button id="btn-close-ficha-footer" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200 transition">
+          Cerrar
+        </button>
+        <button id="btn-copy-ficha" type="button" class="px-4 py-2 rounded-xl bg-[#0D9488] text-white text-xs font-semibold hover:bg-[#0F766E] transition flex items-center gap-1.5">
+          <i data-lucide="copy" class="w-4 h-4"></i>
+          Copiar al portapapeles
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Configuración de Firebase (opcional para despliegue en la nube).
+     * Si apiKey está vacío, el sistema opera con fallback resiliente local/en memoria.
+     */
+    const FIREBASE_CONFIG = {
+      apiKey: '',
+      authDomain: '',
+      projectId: '',
+      storageBucket: '',
+      messagingSenderId: '',
+      appId: ''
+    };
+
+    const STORAGE_KEY = 'saluduagrm_state_v1';
+
+    /**
+     * Algoritmo determinístico oficial SaludUAGRM (D.U.B.S.S. 2026).
+     * Evalúa 4 dimensiones de hábitos y calcula la clasificación global.
+     */
+    function evaluateHabits({ sleepHours, waterLiters, exercise, stressLevel }) {
+      const sleepNum = Number(sleepHours);
+      const waterNum = Number(waterLiters);
+      const stressNum = Number(stressLevel);
+      const didExercise = exercise === true || exercise === 'Si' || exercise === 'Sí';
+
+      let sleep;
+      if (sleepNum < 6.0) {
+        sleep = { label: 'Riesgo', points: 1 };
+      } else if (sleepNum < 7.0) {
+        sleep = { label: 'Cuidado', points: 2 };
+      } else {
+        sleep = { label: 'Bueno', points: 3 };
+      }
+
+      let water;
+      if (waterNum < 1.0) {
+        water = { label: 'Riesgo', points: 1 };
+      } else if (waterNum < 2.0) {
+        water = { label: 'Cuidado', points: 2 };
+      } else {
+        water = { label: 'Bueno', points: 3 };
+      }
+
+      const exerciseEval = didExercise
+        ? { label: 'Bueno', points: 3, value: 'Si' }
+        : { label: 'Cuidado', points: 2, value: 'No' };
+
+      let stress;
+      if (stressNum >= 4) {
+        stress = { label: 'Riesgo', points: 1 };
+      } else if (stressNum === 3) {
+        stress = { label: 'Cuidado', points: 2 };
+      } else {
+        stress = { label: 'Bueno', points: 3 };
+      }
+
+      const average = Number(((sleep.points + water.points + exerciseEval.points + stress.points) / 4).toFixed(2));
+      const compoundRiskTriggered = sleep.label === 'Riesgo' && stress.label === 'Riesgo';
+
+      let classification;
+      if (average < 1.85 || compoundRiskTriggered) {
+        classification = 'Riesgo';
+      } else if (average >= 2.55) {
+        classification = 'Bueno';
+      } else {
+        classification = 'Cuidado';
+      }
+
+      return {
+        sleep,
+        water,
+        exercise: exerciseEval,
+        stress,
+        average,
+        classification,
+        compoundRiskTriggered
+      };
+    }
+
+    window.evaluateHabits = evaluateHabits;
+
+    /**
+     * Construye 7 días evolutivos de demostración (desde alerta en exámenes hacia recuperación).
+     */
+    function buildDemoLogs() {
+      const rawDays = [
+        { offset: -6, sleepHours: 5.0, waterLiters: 0.75, exercise: 'No', stressLevel: 5, note: 'Inicio de semana de parciales y trasnoche' },
+        { offset: -5, sleepHours: 5.5, waterLiters: 1.50, exercise: 'Si', stressLevel: 4, note: 'Alerta compuesta: poco sueño y carga académica alta' },
+        { offset: -4, sleepHours: 6.0, waterLiters: 1.50, exercise: 'No', stressLevel: 3, note: 'Ajuste de horarios y pausa de estudio' },
+        { offset: -3, sleepHours: 6.5, waterLiters: 1.75, exercise: 'Si', stressLevel: 3, note: 'Caminata de 35 min en campus central' },
+        { offset: -2, sleepHours: 7.0, waterLiters: 2.00, exercise: 'Si', stressLevel: 2, note: 'Mejora sostenida de descanso e hidratación' },
+        { offset: -1, sleepHours: 7.5, waterLiters: 2.25, exercise: 'No', stressLevel: 2, note: 'Descanso reparador post evaluaciones' },
+        { offset: 0,  sleepHours: 7.5, waterLiters: 2.50, exercise: 'Si', stressLevel: 1, note: 'Rutina preventiva consolidada D.U.B.S.S.' }
+      ];
+
+      const baseDate = new Date();
+      return rawDays.map((item, idx) => {
+        const d = new Date(baseDate);
+        d.setDate(baseDate.getDate() + item.offset);
+        const isoDate = d.toISOString().slice(0, 10);
+        return {
+          id: `DEMO-${idx + 1}`,
+          date: isoDate,
+          sleepHours: item.sleepHours,
+          waterLiters: item.waterLiters,
+          exercise: item.exercise,
+          stressLevel: item.stressLevel,
+          note: item.note,
+          evaluation: evaluateHabits(item)
+        };
+      });
+    }
+
+    // Estado de aplicación y persistencia
+    const appState = {
+      user: null,
+      logs: [],
+      activeView: 'inicio',
+      persistenceMode: 'local', // 'firebase' | 'local' | 'memory'
+      firebaseReady: false,
+      auth: null,
+      db: null,
+      charts: {
+        evolution: null,
+        distribution: null
+      }
+    };
+
+    const memoryFallbackStore = { user: null, logs: [] };
+
+    function initFirebaseIfConfigured() {
+      try {
+        if (FIREBASE_CONFIG.apiKey && typeof firebase !== 'undefined') {
+          if (!firebase.apps.length) {
+            firebase.initializeApp(FIREBASE_CONFIG);
+          }
+          appState.auth = firebase.auth();
+          appState.db = firebase.firestore();
+          appState.firebaseReady = true;
+          appState.persistenceMode = 'firebase';
+          return true;
+        }
+      } catch (err) {
+        console.warn('Firebase no inicializado, activando fallback local:', err.message);
+      }
+      appState.persistenceMode = 'local';
+      return false;
+    }
+
+    function persistState() {
+      const payload = { user: appState.user, logs: appState.logs };
+      memoryFallbackStore.user = appState.user;
+      memoryFallbackStore.logs = appState.logs;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch {
+        appState.persistenceMode = 'memory';
+      }
+      if (appState.firebaseReady && appState.db && appState.user && !appState.user.isDemo && appState.user.uid) {
+        appState.db.collection('estudiantes_habitos').doc(appState.user.uid).set({
+          perfil: appState.user,
+          registros: appState.logs,
+          actualizadoEn: new Date().toISOString()
+        }, { merge: true }).catch(() => {});
+      }
+    }
+
+    function loadPersistedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.user) {
+            appState.user = parsed.user;
+            appState.logs = Array.isArray(parsed.logs) ? parsed.logs.map(l => ({
+              ...l,
+              evaluation: evaluateHabits(l)
+            })) : [];
+            return true;
+          }
+        }
+      } catch {
+        if (memoryFallbackStore.user) {
+          appState.user = memoryFallbackStore.user;
+          appState.logs = memoryFallbackStore.logs;
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function showToast(message, tone = 'teal') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        teal: 'bg-[#0D9488] text-white',
+        navy: 'bg-[#0F294A] text-white',
+        red: 'bg-[#C8102E] text-white'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-semibold flex items-center gap-2 ${colors[tone] || colors.navy}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.remove();
+      }, 3200);
+    }
+
+    function badgeClasses(label) {
+      if (label === 'Bueno') return 'bg-teal-100 text-[#0F766E]';
+      if (label === 'Cuidado') return 'bg-amber-100 text-amber-800';
+      return 'bg-rose-100 text-[#C8102E]';
+    }
+
+    function renderAll() {
+      const isAuthed = Boolean(appState.user);
+      document.getElementById('auth-screen').classList.toggle('hidden', isAuthed);
+      document.getElementById('app-shell').classList.toggle('hidden', !isAuthed);
+      if (!isAuthed) {
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      // Sync & user header info
+      const modeLabel = appState.persistenceMode === 'firebase'
+        ? 'Cloud Firestore'
+        : (appState.user.isDemo ? 'Modo Demo Local' : 'Respaldo Local');
+      document.getElementById('desktop-sync-badge').textContent = modeLabel;
+      document.getElementById('mobile-sync-badge').textContent = appState.persistenceMode === 'firebase' ? 'Cloud' : 'Local';
+      document.getElementById('desktop-user-name').textContent = appState.user.name;
+      document.getElementById('desktop-user-ru').textContent = `RU: ${appState.user.ru}`;
+
+      renderHomeView();
+      renderStatsView();
+      updateFichaModalText();
+      updateNavButtons();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function getSortedLogsDesc() {
+      return [...appState.logs].sort((a, b) => b.date.localeCompare(a.date));
+    }
+
+    function getSortedLogsAsc() {
+      return [...appState.logs].sort((a, b) => a.date.localeCompare(b.date));
+    }
+
+    function renderHomeView() {
+      document.getElementById('home-greeting').textContent = `Hola, ${appState.user.name}`;
+      document.getElementById('home-career-line').textContent = `${appState.user.career} · Registro Universitario ${appState.user.ru}`;
+
+      const sorted = getSortedLogsDesc();
+      const latest = sorted[0];
+
+      const alertBanner = document.getElementById('home-compound-alert');
+      if (!latest) {
+        document.getElementById('hero-last-date').textContent = 'Sin registros';
+        document.getElementById('hero-status-label').textContent = 'Pendiente';
+        document.getElementById('hero-status-pill').textContent = 'Sin datos';
+        document.getElementById('hero-score').textContent = '0.00';
+        document.getElementById('hero-recommendation').textContent = 'Completa tu primer Registro Diario para activar la evaluación preventiva.';
+        alertBanner.classList.add('hidden');
+        return;
+      }
+
+      const ev = latest.evaluation || evaluateHabits(latest);
+      document.getElementById('hero-last-date').textContent = latest.date;
+      document.getElementById('hero-status-label').textContent = ev.classification;
+      const heroPill = document.getElementById('hero-status-pill');
+      heroPill.textContent = ev.classification;
+      heroPill.className = `px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide ${badgeClasses(ev.classification)}`;
+      document.getElementById('hero-score').textContent = ev.average.toFixed(2);
+
+      const recommendations = {
+        Bueno: 'Tus indicadores preventivos se encuentran en rango saludable. Mantén la constancia en descanso, hidratación y actividad física.',
+        Cuidado: 'Se observan variables en zona intermedia. Prioriza alcanzar 7.0 h de sueño y 2.0 L diarios de agua para consolidar tu bienestar.',
+        Riesgo: 'Estado de alerta preventiva. Te recomendamos regular tus horarios de sueño, reducir carga estresora y acudir a orientación en la D.U.B.S.S.'
+      };
+      document.getElementById('hero-recommendation').textContent = recommendations[ev.classification];
+      alertBanner.classList.toggle('hidden', !ev.compoundRiskTriggered);
+
+      // KPIs
+      document.getElementById('kpi-sleep-val').textContent = `${Number(latest.sleepHours).toFixed(1)} h`;
+      document.getElementById('kpi-sleep-pts').textContent = `${ev.sleep.points} / 3 pts`;
+      const sb = document.getElementById('kpi-sleep-badge');
+      sb.textContent = ev.sleep.label;
+      sb.className = `text-[11px] font-bold px-2 py-0.5 rounded-full ${badgeClasses(ev.sleep.label)}`;
+
+      document.getElementById('kpi-water-val').textContent = `${Number(latest.waterLiters).toFixed(2)} L`;
+      document.getElementById('kpi-water-pts').textContent = `${ev.water.points} / 3 pts`;
+      const wb = document.getElementById('kpi-water-badge');
+      wb.textContent = ev.water.label;
+      wb.className = `text-[11px] font-bold px-2 py-0.5 rounded-full ${badgeClasses(ev.water.label)}`;
+
+      document.getElementById('kpi-exercise-val').textContent = latest.exercise === 'Si' ? 'Sí (≥ 30m)' : 'No';
+      document.getElementById('kpi-exercise-pts').textContent = `${ev.exercise.points} / 3 pts`;
+      const eb = document.getElementById('kpi-exercise-badge');
+      eb.textContent = ev.exercise.label;
+      eb.className = `text-[11px] font-bold px-2 py-0.5 rounded-full ${badgeClasses(ev.exercise.label)}`;
+
+      document.getElementById('kpi-stress-val').textContent = `${latest.stressLevel} / 5`;
+      document.getElementById('kpi-stress-pts').textContent = `${ev.stress.points} / 3 pts`;
+      const stb = document.getElementById('kpi-stress-badge');
+      stb.textContent = ev.stress.label;
+      stb.className = `text-[11px] font-bold px-2 py-0.5 rounded-full ${badgeClasses(ev.stress.label)}`;
+
+      // Recent list
+      const recentEl = document.getElementById('home-recent-list');
+      recentEl.innerHTML = sorted.slice(0, 4).map(log => {
+        const lev = log.evaluation || evaluateHabits(log);
+        return `
+          <div class="py-3 flex items-center justify-between gap-3">
+            <div>
+              <p class="text-sm font-semibold text-[#0F294A]">${log.date}</p>
+              <p class="text-xs text-slate-500">Sueño ${Number(log.sleepHours).toFixed(1)}h · Agua ${Number(log.waterLiters).toFixed(2)}L · Estrés ${log.stressLevel}/5</p>
+            </div>
+            <div class="text-right shrink-0">
+              <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full ${badgeClasses(lev.classification)}">${lev.classification}</span>
+              <p class="text-[11px] text-slate-400 mt-0.5">Prom: ${lev.average.toFixed(2)}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderStatsView() {
+      const logsAsc = getSortedLogsAsc();
+      const logsDesc = getSortedLogsDesc();
+      const n = logsAsc.length;
+
+      document.getElementById('stat-total-count').textContent = String(n);
+      if (n === 0) {
+        document.getElementById('stat-avg-global').textContent = '0.00';
+        document.getElementById('stat-avg-sleep').textContent = '0.0 h';
+        document.getElementById('stat-pct-exercise').textContent = '0%';
+      } else {
+        const avgGlobal = logsAsc.reduce((acc, l) => acc + (l.evaluation?.average || evaluateHabits(l).average), 0) / n;
+        const avgSleep = logsAsc.reduce((acc, l) => acc + Number(l.sleepHours), 0) / n;
+        const exCount = logsAsc.filter(l => l.exercise === 'Si').length;
+        document.getElementById('stat-avg-global').textContent = avgGlobal.toFixed(2);
+        document.getElementById('stat-avg-sleep').textContent = `${avgSleep.toFixed(1)} h`;
+        document.getElementById('stat-pct-exercise').textContent = `${Math.round((exCount / n) * 100)}%`;
+      }
+
+      // Render history table
+      const tbody = document.getElementById('history-table-body');
+      tbody.innerHTML = logsDesc.map(log => {
+        const ev = log.evaluation || evaluateHabits(log);
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2.5 pr-3 font-medium text-[#0F294A] whitespace-nowrap">${log.date}</td>
+            <td class="py-2.5 px-2 whitespace-nowrap">${Number(log.sleepHours).toFixed(1)}h</td>
+            <td class="py-2.5 px-2 whitespace-nowrap">${Number(log.waterLiters).toFixed(2)}L</td>
+            <td class="py-2.5 px-2 whitespace-nowrap">${log.exercise}</td>
+            <td class="py-2.5 px-2 whitespace-nowrap">${log.stressLevel}/5</td>
+            <td class="py-2.5 px-2 font-semibold whitespace-nowrap">${ev.average.toFixed(2)}</td>
+            <td class="py-2.5 px-2 whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${badgeClasses(ev.classification)}">${ev.classification}</span>
+            </td>
+            <td class="py-2.5 pl-2 text-right">
+              <button type="button" onclick="deleteLog('${log.id}')" class="text-xs text-slate-400 hover:text-[#C8102E] font-medium">Eliminar</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      renderCharts(logsAsc);
+    }
+
+    function renderCharts(logsAsc) {
+      if (typeof Chart === 'undefined') return;
+
+      const ctxEvo = document.getElementById('chart-evolution').getContext('2d');
+      const ctxDist = document.getElementById('chart-distribution').getContext('2d');
+
+      if (appState.charts.evolution) appState.charts.evolution.destroy();
+      if (appState.charts.distribution) appState.charts.distribution.destroy();
+
+      const labels = logsAsc.map(l => l.date.slice(5));
+      const globalSeries = logsAsc.map(l => (l.evaluation || evaluateHabits(l)).average);
+      const sleepSeries = logsAsc.map(l => Number(l.sleepHours));
+
+      appState.charts.evolution = new Chart(ctxEvo, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'Índice Global (1–3)',
+              data: globalSeries,
+              borderColor: '#0D9488',
+              backgroundColor: 'rgba(13, 148, 136, 0.14)',
+              fill: true,
+              tension: 0.32,
+              yAxisID: 'y'
+            },
+            {
+              label: 'Horas de Sueño',
+              data: sleepSeries,
+              borderColor: '#0F294A',
+              backgroundColor: 'rgba(15, 41, 74, 0.08)',
+              borderDash: [5, 4],
+              tension: 0.32,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }
+          },
+          scales: {
+            y: { min: 1, max: 3, title: { display: true, text: 'Índice (1-3)', font: { size: 10 } } },
+            y1: { position: 'right', min: 3, max: 10, grid: { drawOnChartArea: false }, title: { display: true, text: 'Horas', font: { size: 10 } } }
+          }
+        }
+      });
+
+      const counts = { Bueno: 0, Cuidado: 0, Riesgo: 0 };
+      logsAsc.forEach(l => {
+        const cls = (l.evaluation || evaluateHabits(l)).classification;
+        counts[cls] = (counts[cls] || 0) + 1;
+      });
+
+      appState.charts.distribution = new Chart(ctxDist, {
+        type: 'doughnut',
+        data: {
+          labels: ['Bueno', 'Cuidado', 'Riesgo'],
+          datasets: [{
+            data: [counts.Bueno, counts.Cuidado, counts.Riesgo],
+            backgroundColor: ['#0D9488', '#F59E0B', '#C8102E'],
+            borderWidth: 2,
+            borderColor: '#FFFFFF'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '62%',
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }
+          }
+        }
+      });
+    }
+
+    function updateNavButtons() {
+      document.querySelectorAll('.nav-btn-desktop').forEach(btn => {
+        const active = btn.dataset.nav === appState.activeView;
+        btn.className = active
+          ? 'nav-btn-desktop px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 bg-white/15 text-[#5EEAD4]'
+          : 'nav-btn-desktop px-3.5 py-2 rounded-xl text-sm font-medium transition flex items-center gap-2 text-blue-100 hover:bg-white/10 hover:text-white';
+      });
+      document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
+        const active = btn.dataset.nav === appState.activeView;
+        btn.className = active
+          ? 'nav-btn-mobile min-h-[60px] flex flex-col items-center justify-center gap-1 text-[11px] font-bold transition text-[#C8102E]'
+          : 'nav-btn-mobile min-h-[60px] flex flex-col items-center justify-center gap-1 text-[11px] font-medium transition text-slate-500';
+      });
+    }
+
+    function navigateTo(view) {
+      appState.activeView = view;
+      ['inicio', 'registro', 'estadisticas', 'guia'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view);
+      });
+      updateNavButtons();
+      if (view === 'estadisticas') {
+        renderStatsView();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    window.navigateTo = navigateTo;
+
+    function deleteLog(id) {
+      appState.logs = appState.logs.filter(l => l.id !== id);
+      persistState();
+      renderAll();
+      showToast('Registro eliminado del historial.', 'navy');
+    }
+    window.deleteLog = deleteLog;
+
+    // Formulario de Registro Diario + Previsualización
+    const formState = {
+      exercise: 'Si',
+      stressLevel: 2
+    };
+
+    function updateFormPreview() {
+      const sleepHours = Number(document.getElementById('input-sleep').value);
+      const waterLiters = Number(document.getElementById('input-water').value);
+      document.getElementById('display-sleep').textContent = `${sleepHours.toFixed(1)} h`;
+      document.getElementById('display-water').textContent = `${waterLiters.toFixed(2)} L`;
+
+      const stressLabels = { 1: 'Nivel 1 (Muy bajo)', 2: 'Nivel 2 (Bajo)', 3: 'Nivel 3 (Moderado)', 4: 'Nivel 4 (Alto)', 5: 'Nivel 5 (Muy alto)' };
+      document.getElementById('display-stress').textContent = stressLabels[formState.stressLevel];
+
+      document.querySelectorAll('.ex-toggle').forEach(btn => {
+        const selected = btn.dataset.ex === formState.exercise;
+        btn.className = selected
+          ? 'ex-toggle py-2.5 px-4 rounded-xl text-sm font-bold border border-[#0D9488] bg-[#0D9488] text-white transition flex items-center justify-center gap-2'
+          : 'ex-toggle py-2.5 px-4 rounded-xl text-sm font-semibold border border-slate-200 bg-white text-slate-600 transition flex items-center justify-center gap-2';
+      });
+
+      document.querySelectorAll('.stress-btn').forEach(btn => {
+        const selected = Number(btn.dataset.stress) === formState.stressLevel;
+        btn.className = selected
+          ? 'stress-btn py-2.5 rounded-xl text-sm font-bold border border-[#0F294A] bg-[#0F294A] text-white transition'
+          : 'stress-btn py-2.5 rounded-xl text-sm font-bold border border-slate-200 bg-white text-slate-600 transition hover:border-[#0F294A]';
+      });
+
+      const res = evaluateHabits({
+        sleepHours,
+        waterLiters,
+        exercise: formState.exercise,
+        stressLevel: formState.stressLevel
+      });
+
+      const box = document.getElementById('preview-global-box');
+      if (res.classification === 'Bueno') {
+        box.className = 'rounded-2xl p-4 mb-4 border bg-teal-50 border-teal-200 text-[#0F766E] transition';
+      } else if (res.classification === 'Cuidado') {
+        box.className = 'rounded-2xl p-4 mb-4 border bg-amber-50 border-amber-200 text-amber-900 transition';
+      } else {
+        box.className = 'rounded-2xl p-4 mb-4 border bg-rose-50 border-rose-200 text-[#C8102E] transition';
+      }
+
+      document.getElementById('preview-global-label').textContent = res.classification;
+      document.getElementById('preview-global-avg').textContent = res.average.toFixed(2);
+      document.getElementById('preview-rule-note').textContent = res.compoundRiskTriggered
+        ? 'Regla compuesta activada: Sueño en Riesgo + Estrés en Riesgo.'
+        : 'Cálculo determinístico sobre promedio de 4 dimensiones (1.00–3.00).';
+
+      document.getElementById('preview-sleep-res').textContent = `${res.sleep.label} (${res.sleep.points} pt${res.sleep.points > 1 ? 's' : ''})`;
+      document.getElementById('preview-water-res').textContent = `${res.water.label} (${res.water.points} pt${res.water.points > 1 ? 's' : ''})`;
+      document.getElementById('preview-ex-res').textContent = `${res.exercise.label} (${res.exercise.points} pts)`;
+      document.getElementById('preview-stress-res').textContent = `${res.stress.label} (${res.stress.points} pt${res.stress.points > 1 ? 's' : ''})`;
+    }
+
+    function exportCSV() {
+      const logs = getSortedLogsAsc();
+      if (!logs.length) {
+        showToast('No hay registros disponibles para exportar.', 'red');
+        return;
+      }
+      const headers = [
+        'id_registro', 'registro_universitario', 'estudiante', 'carrera', 'fecha',
+        'sueno_horas', 'agua_litros', 'ejercicio', 'estres_nivel',
+        'puntaje_sueno', 'puntaje_agua', 'puntaje_ejercicio', 'puntaje_estres',
+        'promedio_global', 'clasificacion_global', 'observacion'
+      ];
+      const escapeCsv = (val) => {
+        const s = String(val ?? '').replace(/"/g, '""');
+        return `"${s}"`;
+      };
+      const rows = logs.map(l => {
+        const ev = l.evaluation || evaluateHabits(l);
+        return [
+          l.id, appState.user.ru, appState.user.name, appState.user.career, l.date,
+          Number(l.sleepHours).toFixed(2), Number(l.waterLiters).toFixed(2), l.exercise, l.stressLevel,
+          ev.sleep.points, ev.water.points, ev.exercise.points, ev.stress.points,
+          ev.average.toFixed(2), ev.classification, l.note || ''
+        ].map(escapeCsv).join(',');
+      });
+      // UTF-8 BOM para compatibilidad con Microsoft Excel
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\r\n');
+      triggerDownload(csvContent, 'text/csv;charset=utf-8;', 'saluduagrm_historial_habitos.csv');
+      showToast('Archivo CSV (UTF-8 con BOM) descargado.', 'teal');
+    }
+
+    function exportJSON() {
+      const logs = getSortedLogsAsc();
+      if (!logs.length) {
+        showToast('No hay registros disponibles para exportar.', 'red');
+        return;
+      }
+      const payload = {
+        sistema: 'SaludUAGRM — D.U.B.S.S. U.A.G.R.M. 2026',
+        exportadoEn: new Date().toISOString(),
+        estudiante: appState.user,
+        totalRegistros: logs.length,
+        registros: logs
+      };
+      triggerDownload(JSON.stringify(payload, null, 2), 'application/json;charset=utf-8;', 'saluduagrm_respaldo_habitos.json');
+      showToast('Respaldo JSON descargado correctamente.', 'navy');
+    }
+
+    function triggerDownload(content, mimeType, filename) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 500);
+    }
+
+    function updateFichaModalText() {
+      const logs = getSortedLogsAsc();
+      const nUser = logs.length;
+      const userAvg = nUser ? (logs.reduce((a, l) => a + (l.evaluation || evaluateHabits(l)).average, 0) / nUser).toFixed(2) : '0.00';
+      const userLatest = logs[nUser - 1];
+      const latestCls = userLatest ? (userLatest.evaluation || evaluateHabits(userLatest)).classification : 'Sin datos';
+
+      const text = [
+        'FICHA RESUMEN DE RESULTADOS — SALUDUAGRM (D.U.B.S.S. 2026)',
+        '---------------------------------------',
+        'Institución: Universidad Autónoma "Gabriel René Moreno" (U.A.G.R.M.)',
+        'Unidad: Dirección Universitaria de Bienestar Social y Salud (D.U.B.S.S.)',
+        'Autoría: Ariane Somoza | Gestión: 2026',
+        '',
+        '1. VALIDACIÓN PILOTO INSTITUCIONAL (n = 15 estudiantes):',
+        '   - Clasificación Bueno: 6 estudiantes (40.00%)',
+        '   - Clasificación Cuidado: 4 estudiantes (26.67%)',
+        '   - Clasificación Riesgo: 5 estudiantes (33.33%)',
+        '   - Índice Global Promedio: 2.28 / 3.00',
+        '   - Promedio Sueño: 6.43 h | Agua: 1.68 L | Estrés: 2.87/5 | Ejercicio: 53.33%',
+        '',
+        '2. EVALUACIÓN DE USABILIDAD (ESCALA SUS, n = 15):',
+        '   - Puntaje SUS Promedio: 83.50 / 100 (DE = 5.89; rango 75.00–92.50)',
+        '   - Calificación Adjetiva (Bangor et al., 2009): Excelente / Mejor imaginable',
+        '',
+        '3. SESIÓN ACTIVA DEL USUARIO:',
+        `   - Estudiante: ${appState.user?.name || 'Demo'} (RU: ${appState.user?.ru || '---'})`,
+        `   - Carrera: ${appState.user?.career || '---'}`,
+        `   - Registros en sesión: ${nUser} | Promedio personal: ${userAvg}/3.00 | Último estado: ${latestCls}`
+      ].join('\n');
+
+      document.getElementById('ficha-resumen-text').textContent = text;
+    }
+
+    // Event Wiring
+    document.addEventListener('DOMContentLoaded', () => {
+      initFirebaseIfConfigured();
+      document.getElementById('input-date').value = new Date().toISOString().slice(0, 10);
+
+      // Auth Tab Switch
+      const tabLogin = document.getElementById('tab-login');
+      const tabReg = document.getElementById('tab-register');
+      const formLogin = document.getElementById('form-login');
+      const formReg = document.getElementById('form-register');
+
+      tabLogin.addEventListener('click', () => {
+        formLogin.classList.remove('hidden');
+        formReg.classList.add('hidden');
+        tabLogin.className = 'py-2 rounded-lg text-sm font-semibold transition bg-white text-[#0F294A] shadow-sm';
+        tabReg.className = 'py-2 rounded-lg text-sm font-semibold transition text-slate-500 hover:text-[#0F294A]';
+      });
+
+      tabReg.addEventListener('click', () => {
+        formReg.classList.remove('hidden');
+        formLogin.classList.add('hidden');
+        tabReg.className = 'py-2 rounded-lg text-sm font-semibold transition bg-white text-[#0F294A] shadow-sm';
+        tabLogin.className = 'py-2 rounded-lg text-sm font-semibold transition text-slate-500 hover:text-[#0F294A]';
+      });
+
+      // Demo Access Button
+      document.getElementById('btn-demo-access').addEventListener('click', () => {
+        appState.user = {
+          uid: 'demo-uagrm-2026',
+          name: 'Camila Mendoza Rojas (Demo)',
+          ru: '221048392',
+          career: 'Ingeniería de Sistemas',
+          email: 'camila.mendoza@uagrm.edu.bo',
+          isDemo: true
+        };
+        appState.logs = buildDemoLogs();
+        persistState();
+        renderAll();
+        navigateTo('inicio');
+        showToast('Modo Demo activado con 7 días evolutivos.', 'teal');
+      });
+
+      // Login Form Submit
+      formLogin.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('login-email').value.trim();
+        const password = document.getElementById('login-password').value;
+
+        if (appState.firebaseReady && appState.auth) {
+          try {
+            const cred = await appState.auth.signInWithEmailAndPassword(email, password);
+            appState.user = {
+              uid: cred.user.uid,
+              name: cred.user.displayName || email.split('@')[0],
+              ru: '221000001',
+              career: 'Estudiante U.A.G.R.M.',
+              email,
+              isDemo: false
+            };
+            persistState();
+            renderAll();
+            navigateTo('inicio');
+            showToast('Sesión iniciada con Firebase Auth.', 'teal');
+            return;
+          } catch (err) {
+            showToast(`Error de autenticación: ${err.message}`, 'red');
+            return;
+          }
+        }
+
+        // Fallback local login
+        appState.user = {
+          uid: 'local-user',
+          name: email.split('@')[0].replace(/[._]/g, ' '),
+          ru: '221048392',
+          career: 'Ingeniería de Sistemas',
+          email,
+          isDemo: false
+        };
+        if (!appState.logs.length) appState.logs = buildDemoLogs();
+        persistState();
+        renderAll();
+        navigateTo('inicio');
+        showToast('Sesión iniciada en modo local resiliente.', 'teal');
+      });
+
+      // Register Form Submit
+      formReg.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('reg-name').value.trim();
+        const ru = document.getElementById('reg-ru').value.trim();
+        const career = document.getElementById('reg-career').value;
+        const email = document.getElementById('reg-email').value.trim();
+        const password = document.getElementById('reg-password').value;
+
+        if (appState.firebaseReady && appState.auth) {
+          try {
+            const cred = await appState.auth.createUserWithEmailAndPassword(email, password);
+            await cred.user.updateProfile({ displayName: name });
+            appState.user = { uid: cred.user.uid, name, ru, career, email, isDemo: false };
+            appState.logs = [];
+            persistState();
+            renderAll();
+            navigateTo('registro');
+            showToast('Cuenta creada en Firebase Auth.', 'teal');
+            return;
+          } catch (err) {
+            showToast(`Error al registrar: ${err.message}`, 'red');
+            return;
+          }
+        }
+
+        appState.user = { uid: `local-${ru}`, name, ru, career, email, isDemo: false };
+        appState.logs = [];
+        persistState();
+        renderAll();
+        navigateTo('registro');
+        showToast('Cuenta estudiantil creada en almacenamiento local.', 'teal');
+      });
+
+      // Logout Buttons
+      const handleLogout = () => {
+        if (appState.firebaseReady && appState.auth) {
+          appState.auth.signOut().catch(() => {});
+        }
+        appState.user = null;
+        try { localStorage.removeItem(STORAGE_KEY); } catch {}
+        renderAll();
+        showToast('Sesión cerrada.', 'navy');
+      };
+      document.getElementById('btn-logout-desktop').addEventListener('click', handleLogout);
+      document.getElementById('btn-logout-mobile').addEventListener('click', handleLogout);
+
+      // Navigation clicks
+      document.querySelectorAll('[data-nav]').forEach(btn => {
+        btn.addEventListener('click', () => navigateTo(btn.dataset.nav));
+      });
+
+      // Habit Form Live Controls
+      document.getElementById('input-sleep').addEventListener('input', updateFormPreview);
+      document.getElementById('input-water').addEventListener('input', updateFormPreview);
+      document.querySelectorAll('.ex-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          formState.exercise = btn.dataset.ex;
+          updateFormPreview();
+        });
+      });
+      document.querySelectorAll('.stress-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          formState.stressLevel = Number(btn.dataset.stress);
+          updateFormPreview();
+        });
+      });
+
+      // Habit Form Submit
+      document.getElementById('habit-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const date = document.getElementById('input-date').value;
+        const sleepHours = Number(document.getElementById('input-sleep').value);
+        const waterLiters = Number(document.getElementById('input-water').value);
+        const exercise = formState.exercise;
+        const stressLevel = formState.stressLevel;
+        const note = document.getElementById('input-note').value.trim();
+
+        const entry = {
+          id: `REG-${Date.now()}`,
+          date,
+          sleepHours,
+          waterLiters,
+          exercise,
+          stressLevel,
+          note,
+          evaluation: evaluateHabits({ sleepHours, waterLiters, exercise, stressLevel })
+        };
+
+        const existingIndex = appState.logs.findIndex(l => l.date === date);
+        if (existingIndex >= 0) {
+          appState.logs[existingIndex] = entry;
+          showToast(`Registro del ${date} actualizado.`, 'teal');
+        } else {
+          appState.logs.push(entry);
+          showToast(`Registro del ${date} guardado.`, 'teal');
+        }
+
+        document.getElementById('input-note').value = '';
+        persistState();
+        renderAll();
+        navigateTo('inicio');
+      });
+
+      // Exports & Reset Demo
+      document.getElementById('btn-export-csv').addEventListener('click', exportCSV);
+      document.getElementById('btn-export-json').addEventListener('click', exportJSON);
+      document.getElementById('btn-reset-demo').addEventListener('click', () => {
+        appState.logs = buildDemoLogs();
+        persistState();
+        renderAll();
+        showToast('Datos de demostración restaurados (7 días).', 'teal');
+      });
+
+      // Modal Ficha Resumen
+      const modal = document.getElementById('modal-ficha-resumen');
+      const closeModal = () => modal.classList.add('hidden');
+      document.getElementById('btn-open-ficha').addEventListener('click', () => {
+        updateFichaModalText();
+        modal.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+      });
+      document.getElementById('btn-close-ficha').addEventListener('click', closeModal);
+      document.getElementById('btn-close-ficha-footer').addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      document.getElementById('btn-copy-ficha').addEventListener('click', async () => {
+        const text = document.getElementById('ficha-resumen-text').textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('Ficha Resumen copiada al portapapeles.', 'teal');
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('Ficha Resumen copiada al portapapeles.', 'teal');
+        }
+      });
+
+      loadPersistedState();
+      updateFormPreview();
+      renderAll();
+    });
+  </script>
+</body>
+</html>

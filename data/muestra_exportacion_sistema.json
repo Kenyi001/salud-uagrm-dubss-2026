@@ -1,0 +1,541 @@
+{
+  "metadatos": {
+    "sistema": "SaludUAGRM — Sistema Web de Seguimiento de Habitos de Salud Estudiantil",
+    "version": "1.0.0",
+    "institucion": "Universidad Autonoma Gabriel Rene Moreno (U.A.G.R.M.)",
+    "unidad": "Direccion Universitaria de Bienestar Social y Salud (D.U.B.S.S.)",
+    "gestion": 2026,
+    "autora": "Ariane Somoza",
+    "fecha_generacion": "2026-11-17T18:30:00-04:00",
+    "formato_fecha": "ISO-8601",
+    "total_registros_piloto": 15,
+    "total_evaluaciones_sus": 15
+  },
+  "resumen_estadistico_piloto": {
+    "n": 15,
+    "distribucion_clasificacion": {
+      "Bueno": 6,
+      "Riesgo": 5,
+      "Cuidado": 4
+    },
+    "distribucion_sueno": {
+      "Bueno": 6,
+      "Riesgo": 4,
+      "Cuidado": 5
+    },
+    "distribucion_agua": {
+      "Bueno": 7,
+      "Cuidado": 6,
+      "Riesgo": 2
+    },
+    "distribucion_ejercicio": {
+      "Bueno": 8,
+      "Cuidado": 7
+    },
+    "distribucion_estres": {
+      "Bueno": 7,
+      "Riesgo": 5,
+      "Cuidado": 3
+    },
+    "promedios": {
+      "sueno_horas": 6.43,
+      "agua_litros": 1.68,
+      "estres_nivel": 2.87,
+      "promedio_global": 2.28,
+      "porcentaje_ejercicio_si": 53.33
+    },
+    "usabilidad_sus": {
+      "n": 15,
+      "puntaje_promedio": 83.5,
+      "desviacion_estandar": 5.89,
+      "minimo": 75.0,
+      "maximo": 92.5,
+      "distribucion_adjetivo": {
+        "Mejor imaginable": 6,
+        "Excelente": 9
+      }
+    }
+  },
+  "registros_piloto": [
+    {
+      "idRegistro": "PIL-001",
+      "registroUniversitario": "221048392",
+      "estudiante": "Camila Mendoza Rojas",
+      "carrera": "Ingenieria de Sistemas",
+      "facultad": "FICCT",
+      "semestre": 6,
+      "fecha": "2026-11-10",
+      "habitos": {
+        "suenoHoras": 7.5,
+        "aguaLitros": 2.25,
+        "ejercicio": "Si",
+        "estresNivel": 2
+      },
+      "evaluacion": {
+        "puntajes": {
+          "sueno": 3,
+          "agua": 3,
+          "ejercicio": 3,
+          "estres": 3
+        },
+        "estados": {
+          "sueno": "Bueno",
+          "agua": "Bueno",
+          "ejercicio": "Bueno",
+          "estres": "Bueno"
+        },
+        "promedioGlobal": 3.0,
+        "clasificacionGlobal": "Bueno"
+      },
+      "observacion": "Rutina equilibrada durante semana regular"
+    },
+    {
+      "idRegistro": "PIL-002",
+      "registroUniversitario": "220091455",
+      "estudiante": "Mateo Justiniano Vaca",
+      "carrera": "Medicina Humana",
+      "facultad": "Ciencias de la Salud Humana",
+      "semestre": 7,
+      "fecha": "2026-11-10",
+      "habitos": {
+        "suenoHoras": 5.0,
+        "aguaLitros": 1.25,
+        "ejercicio": "No",
+        "estresNivel": 5
+      },
+      "evaluacion": {
+        "puntajes": {
+          "sueno": 1,
+          "agua": 2,
+          "ejercicio": 2,
+          "estres": 1
+        },
+        "estados": {
+          "sueno": "Riesgo",
+          "agua": "Cuidado",
+          "ejercicio": "Cuidado",
+          "estres": "Riesgo"
+        },
+        "promedioGlobal": 1.5,
+        "clasificacionGlobal": "Riesgo"
+      },
+      "observacion": "Guardia academica y sobrecarga de parciales"
+    },
+    {
+      "idRegistro": "PIL-003",
+      "registroUniversitario": "222015678",
+      "estudiante": "Valeria Saucedo Roca",
+      "carrera": "Psicologia",
+      "facultad": "Humanidades",
+      "semestre": 5,
+      "fecha": "2026-11-11",
+      "habitos": {
+        "suenoHoras": 6.5,
+        "aguaLitros": 1.5,
+        "ejercicio": "Si",
+        "estresNivel": 3
+      },
+      "evaluacion": {
+        "puntajes": {
+          "sueno": 2,
+          "agua": 2,
+          "ejercicio": 3,
+          "estres": 2
+        },
+        "estados": {
+          "sueno": "Cuidado",
+          "agua": "Cuidado",
+          "ejercicio": "Bueno",
+          "estres": "Cuidado"
+        },
+        "promedioGlobal": 2.25,
+        "clasificacionGlobal": "Cuidado"
+      },
+      "observacion": "Hidratacion moderada y descanso parcial"
+    },
+    {
+      "idRegistro": "PIL-004",
+      "registroUniversitario": "219073210",
+      "estudiante": "Sebastian Paniagua Ortiz",
+      "carrera": "Ingenieria Civil",
+      "facultad": "FICET",
+      "semestre": 8,
+      "fecha": "2026-11-11",
+      "habitos": {
+        "suenoHoras": 5.5,
+        "aguaLitros": 2.0,
+        "ejercicio": "Si",
+        "estresNivel": 4
+      },
+      "evaluacion": {
+        "puntajes": {
+          "sueno": 1,
+          "agua": 3,
+          "ejercicio": 3,
+          "estres": 1
+        },
+        "estados": {
+          "sueno": "Riesgo",
+          "agua": "Bueno",
+          "ejercicio": "Bueno",
+          "estres": "Riesgo"
+        },
+        "promedioGlobal": 2.0,
+        "clasificacionGlobal": "Riesgo"
+      },
+      "observacion": "Alerta compuesta por sueno insuficiente y estres elevado"
+    },
+    {
+      "idRegistro": "PIL-005",
+      "registroUniversitario": "223034901",
+      "estudiante": "Lucia Arancibia Torrez",
+      "carrera": "Administracion de Empresas",
+      "facultad": "FCEE",
+      "semestre": 4,
+      "fecha": "2026-11-12",
+      "habitos": {
+        "suenoHoras": 8.0,
+        "aguaLitros": 2.5,
+        "ejercicio": "Si",
+        "estresNivel": 1
+      },
+      "evaluacion": {
+        "puntajes": {
+          "sueno": 3,
+          "agua": 3,
+          "ejercicio": 3,
+          "estres": 3
+        },
+        "estados": {
+          "sueno": "Bueno",
+          "agua": "Bueno",
+          "ejercicio": "Bueno",
+          "estres": "Bueno"
+        },
+        "promedioGlobal": 3.0,
+        "clasificacionGlobal": "Bueno"
+      },
+      "observacion": "Habitos preventivos optimos y baja carga de estres"
+    },
+    {
+      "idRegistro": "PIL-006",
+      "registroUniversitario": "221062884",
+      "estudiante": "Diego Fernando Cuellar",
+      "carrera": "Ingenieria Informatica",
+      "facultad": "FICCT",
+      "semestre": 6,
+      "fecha": "2026-11-12",
+      "habitos": {
+        "suenoHoras": 6.0,
+        "aguaLitros": 1.0,
+        "ejercicio": "No",
+        "estresNivel": 3
+      },
+      "evaluacion": {
+        "puntajes": {
+          "sueno": 2,
+          "agua": 2,
+          "ejercicio": 2,
+          "estres": 2
+        },
+        "estados": {
+          "sueno": "Cuidado",
+          "agua": "Cuidado",
+          "ejercicio": "Cuidado",
+          "estres": "Cuidado"
+        },
+        "promedioGlobal": 2.0,
+        "clasificacionGlobal": "Cuidado"
+      },
+      "observacion": "Jornada prolongada frente a pantalla"
+    },
+    {
+      "idRegistro": "PIL-007",
+      "registroUniversitario": "220044129",
+      "estudiante": "Mariana Cespedes Ribera",
+      "carrera": "Bioquimica y Farmacia",
+      "facultad": "Ciencias de la Salud Humana",
+      "semestre": 7,
+      "fecha": "2026-11-13",
+      "habitos": {
+        "suenoHoras": 7.0,
+        "aguaLitros": 2.0,
+        "ejercicio": "Si",
+        "estresNivel": 2
+      },
+      "evaluacion": {
+        "puntajes": {
+          "sueno": 3,
+          "agua": 3,
+          "ejercicio": 3,
+          "estres": 3
+        },
+        "estados": {
+          "sueno": "Bueno",
+          "agua": "Bueno",
+          "ejercicio": "Bueno",
+          "estres": "Bueno"
+        },
+        "promedioGlobal": 3.0,
+        "clasificacionGlobal": "Bueno"
+      },
+      "observacion": "Cumple metas diarias de sueno e hidratacion"
+    },
+    {
+      "idRegistro": "PIL-008",
+      "registroUniversitario": "222089341",
+      "estudiante": "Alejandro Moron Velasco",
+      "carrera": "Derecho",
+      "facultad": "Ciencias Juridicas, Politicas y Sociales",
+      "semestre": 5,
+      "fecha": "2026-11-13",
+      "habitos": {
+        "suenoHoras": 5.5,
+        "aguaLitros": 0.75,
+        "ejercicio": "No",
+        "estresNivel": 4
+      },
+      "evaluacion": {
+        "puntajes": {
+          "sueno": 1,
+          "agua": 1,
+          "ejercicio": 2,
+          "estres": 1
+        },
+        "estados": {
+          "sueno": "Riesgo",
+          "agua": "Riesgo",
+          "ejercicio": "Cuidado",
+          "estres": "Riesgo"
+        },
+        "promedioGlobal": 1.25,
+        "clasificacionGlobal": "Riesgo"
+      },
+      "observacion": "Baja ingesta hidrica y descanso reducido previo a examen"
+    },
+    {
+      "idRegistro": "PIL-009",
+      "registroUniversitario": "221019773",
+      "estudiante": "Sofia Alejandra Limpias",
+      "carrera": "Enfermeria",
+      "facultad": "Ciencias de la Salud Humana",
+      "semestre": 6,
+      "fecha": "2026-11-14",
+      "habitos": {
+        "suenoHoras": 6.5,
+        "aguaLitros": 1.75,
+        "ejercicio": "No",
+        "estresNivel": 2
+      },
+      "evaluacion": {
+        "puntajes": {
+          "sueno": 2,
+          "agua": 2,
+          "ejercicio": 2,
+          "estres": 3
+        },
+        "estados": {
+          "sueno": "Cuidado",
+          "agua": "Cuidado",
+          "ejercicio": "Cuidado",
+          "estres": "Bueno"
+        },
+        "promedioGlobal": 2.25,
+        "clasificacionGlobal": "Cuidado"
+      },
+      "observacion": "Buen manejo emocional con hidratacion en rango de cuidado"
+    },
+    {
+      "idRegistro": "PIL-010",
+      "registroUniversitario": "223051208",
+      "estudiante": "Gabriel Antelo Suarez",
+      "carrera": "Ingenieria Industrial",
+      "facultad": "FICET",
+      "semestre": 4,
+      "fecha": "2026-11-14",
+      "habitos": {
+        "suenoHoras": 7.5,
+        "aguaLitros": 2.0,
+        "ejercicio": "Si",
+        "estresNivel": 2
+      },
+      "evaluacion": {
+        "puntajes": {
+          "sueno": 3,
+          "agua": 3,
+          "ejercicio": 3,
+          "estres": 3
+        },
+        "estados": {
+          "sueno": "Bueno",
+          "agua": "Bueno",
+          "ejercicio": "Bueno",
+          "estres": "Bueno"
+        },
+        "promedioGlobal": 3.0,
+        "clasificacionGlobal": "Bueno"
+      },
+      "observacion": "Actividad fisica regular en campus universitario"
+    },
+    {
+      "idRegistro": "PIL-011",
+      "registroUniversitario": "219088430",
+      "estudiante": "Paola Andrea Banegas",
+      "carrera": "Contaduria Publica",
+      "facultad": "Contaduria Publica",
+      "semestre": 8,
+      "fecha": "2026-11-15",
+      "habitos": {
+        "suenoHoras": 6.0,
+        "aguaLitros": 1.5,
+        "ejercicio": "No",
+        "estresNivel": 4
+      },
+      "evaluacion": {
+        "puntajes": {
+          "sueno": 2,
+          "agua": 2,
+          "ejercicio": 2,
+          "estres": 1
+        },
+        "estados": {
+          "sueno": "Cuidado",
+          "agua": "Cuidado",
+          "ejercicio": "Cuidado",
+          "estres": "Riesgo"
+        },
+        "promedioGlobal": 1.75,
+        "clasificacionGlobal": "Riesgo"
+      },
+      "observacion": "Estres laboral-academico durante cierre de modulo"
+    },
+    {
+      "idRegistro": "PIL-012",
+      "registroUniversitario": "222037615",
+      "estudiante": "Rodrigo Zambrana Flores",
+      "carrera": "Redes y Telecomunicaciones",
+      "facultad": "FICCT",
+      "semestre": 5,
+      "fecha": "2026-11-15",
+      "habitos": {
+        "suenoHoras": 4.5,
+        "aguaLitros": 0.75,
+        "ejercicio": "No",
+        "estresNivel": 5
+      },
+      "evaluacion": {
+        "puntajes": {
+          "sueno": 1,
+          "agua": 1,
+          "ejercicio": 2,
+          "estres": 1
+        },
+        "estados": {
+          "sueno": "Riesgo",
+          "agua": "Riesgo",
+          "ejercicio": "Cuidado",
+          "estres": "Riesgo"
+        },
+        "promedioGlobal": 1.25,
+        "clasificacionGlobal": "Riesgo"
+      },
+      "observacion": "Deprivacion severa de sueno y deshidratacion"
+    },
+    {
+      "idRegistro": "PIL-013",
+      "registroUniversitario": "221094502",
+      "estudiante": "Natalia Pereyra Choque",
+      "carrera": "Economia",
+      "facultad": "FCEE",
+      "semestre": 6,
+      "fecha": "2026-11-16",
+      "habitos": {
+        "suenoHoras": 7.0,
+        "aguaLitros": 2.25,
+        "ejercicio": "No",
+        "estresNivel": 2
+      },
+      "evaluacion": {
+        "puntajes": {
+          "sueno": 3,
+          "agua": 3,
+          "ejercicio": 2,
+          "estres": 3
+        },
+        "estados": {
+          "sueno": "Bueno",
+          "agua": "Bueno",
+          "ejercicio": "Cuidado",
+          "estres": "Bueno"
+        },
+        "promedioGlobal": 2.75,
+        "clasificacionGlobal": "Bueno"
+      },
+      "observacion": "Buen descanso e hidratacion; requiere incorporar ejercicio"
+    },
+    {
+      "idRegistro": "PIL-014",
+      "registroUniversitario": "223077190",
+      "estudiante": "Kevin Eduardo Viruez",
+      "carrera": "Arquitectura",
+      "facultad": "Ciencias del Habitat, Diseno y Arte",
+      "semestre": 3,
+      "fecha": "2026-11-16",
+      "habitos": {
+        "suenoHoras": 6.5,
+        "aguaLitros": 1.25,
+        "ejercicio": "Si",
+        "estresNivel": 3
+      },
+      "evaluacion": {
+        "puntajes": {
+          "sueno": 2,
+          "agua": 2,
+          "ejercicio": 3,
+          "estres": 2
+        },
+        "estados": {
+          "sueno": "Cuidado",
+          "agua": "Cuidado",
+          "ejercicio": "Bueno",
+          "estres": "Cuidado"
+        },
+        "promedioGlobal": 2.25,
+        "clasificacionGlobal": "Cuidado"
+      },
+      "observacion": "Entrega de taller; mantiene pausa activa"
+    },
+    {
+      "idRegistro": "PIL-015",
+      "registroUniversitario": "220063814",
+      "estudiante": "Fernanda Hurtado Paz",
+      "carrera": "Ciencias de la Comunicacion",
+      "facultad": "Humanidades",
+      "semestre": 7,
+      "fecha": "2026-11-17",
+      "habitos": {
+        "suenoHoras": 7.5,
+        "aguaLitros": 2.5,
+        "ejercicio": "Si",
+        "estresNivel": 1
+      },
+      "evaluacion": {
+        "puntajes": {
+          "sueno": 3,
+          "agua": 3,
+          "ejercicio": 3,
+          "estres": 3
+        },
+        "estados": {
+          "sueno": "Bueno",
+          "agua": "Bueno",
+          "ejercicio": "Bueno",
+          "estres": "Bueno"
+        },
+        "promedioGlobal": 3.0,
+        "clasificacionGlobal": "Bueno"
+      },
+      "observacion": "Habitos saludables consolidados"
+    }
+  ]
+}

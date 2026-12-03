@@ -1,0 +1,16 @@
+id_registro,registro_universitario,nombre_estudiante,carrera,facultad,semestre,fecha_registro,sueno_horas,agua_litros,ejercicio,estres_nivel,puntaje_sueno,estado_sueno,puntaje_agua,estado_agua,puntaje_ejercicio,estado_ejercicio,puntaje_estres,estado_estres,promedio_global,clasificacion_global,observacion
+PIL-001,221048392,Camila Mendoza Rojas,Ingenieria de Sistemas,FICCT,6,2026-11-10,7.50,2.25,Si,2,3,Bueno,3,Bueno,3,Bueno,3,Bueno,3.0,Bueno,Rutina equilibrada durante semana regular
+PIL-002,220091455,Mateo Justiniano Vaca,Medicina Humana,Ciencias de la Salud Humana,7,2026-11-10,5.00,1.25,No,5,1,Riesgo,2,Cuidado,2,Cuidado,1,Riesgo,1.5,Riesgo,Guardia academica y sobrecarga de parciales
+PIL-003,222015678,Valeria Saucedo Roca,Psicologia,Humanidades,5,2026-11-11,6.50,1.50,Si,3,2,Cuidado,2,Cuidado,3,Bueno,2,Cuidado,2.25,Cuidado,Hidratacion moderada y descanso parcial
+PIL-004,219073210,Sebastian Paniagua Ortiz,Ingenieria Civil,FICET,8,2026-11-11,5.50,2.00,Si,4,1,Riesgo,3,Bueno,3,Bueno,1,Riesgo,2.0,Riesgo,Alerta compuesta por sueno insuficiente y estres elevado
+PIL-005,223034901,Lucia Arancibia Torrez,Administracion de Empresas,FCEE,4,2026-11-12,8.00,2.50,Si,1,3,Bueno,3,Bueno,3,Bueno,3,Bueno,3.0,Bueno,Habitos preventivos optimos y baja carga de estres
+PIL-006,221062884,Diego Fernando Cuellar,Ingenieria Informatica,FICCT,6,2026-11-12,6.00,1.00,No,3,2,Cuidado,2,Cuidado,2,Cuidado,2,Cuidado,2.0,Cuidado,Jornada prolongada frente a pantalla
+PIL-007,220044129,Mariana Cespedes Ribera,Bioquimica y Farmacia,Ciencias de la Salud Humana,7,2026-11-13,7.00,2.00,Si,2,3,Bueno,3,Bueno,3,Bueno,3,Bueno,3.0,Bueno,Cumple metas diarias de sueno e hidratacion
+PIL-008,222089341,Alejandro Moron Velasco,Derecho,"Ciencias Juridicas, Politicas y Sociales",5,2026-11-13,5.50,0.75,No,4,1,Riesgo,1,Riesgo,2,Cuidado,1,Riesgo,1.25,Riesgo,Baja ingesta hidrica y descanso reducido previo a examen
+PIL-009,221019773,Sofia Alejandra Limpias,Enfermeria,Ciencias de la Salud Humana,6,2026-11-14,6.50,1.75,No,2,2,Cuidado,2,Cuidado,2,Cuidado,3,Bueno,2.25,Cuidado,Buen manejo emocional con hidratacion en rango de cuidado
+PIL-010,223051208,Gabriel Antelo Suarez,Ingenieria Industrial,FICET,4,2026-11-14,7.50,2.00,Si,2,3,Bueno,3,Bueno,3,Bueno,3,Bueno,3.0,Bueno,Actividad fisica regular en campus universitario
+PIL-011,219088430,Paola Andrea Banegas,Contaduria Publica,Contaduria Publica,8,2026-11-15,6.00,1.50,No,4,2,Cuidado,2,Cuidado,2,Cuidado,1,Riesgo,1.75,Riesgo,Estres laboral-academico durante cierre de modulo
+PIL-012,222037615,Rodrigo Zambrana Flores,Redes y Telecomunicaciones,FICCT,5,2026-11-15,4.50,0.75,No,5,1,Riesgo,1,Riesgo,2,Cuidado,1,Riesgo,1.25,Riesgo,Deprivacion severa de sueno y deshidratacion
+PIL-013,221094502,Natalia Pereyra Choque,Economia,FCEE,6,2026-11-16,7.00,2.25,No,2,3,Bueno,3,Bueno,2,Cuidado,3,Bueno,2.75,Bueno,Buen descanso e hidratacion; requiere incorporar ejercicio
+PIL-014,223077190,Kevin Eduardo Viruez,Arquitectura,"Ciencias del Habitat, Diseno y Arte",3,2026-11-16,6.50,1.25,Si,3,2,Cuidado,2,Cuidado,3,Bueno,2,Cuidado,2.25,Cuidado,Entrega de taller; mantiene pausa activa
+PIL-015,220063814,Fernanda Hurtado Paz,Ciencias de la Comunicacion,Humanidades,7,2026-11-17,7.50,2.50,Si,1,3,Bueno,3,Bueno,3,Bueno,3,Bueno,3.0,Bueno,Habitos saludables consolidados

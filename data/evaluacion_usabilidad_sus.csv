@@ -1,0 +1,16 @@
+id_participante,registro_universitario,carrera,q1_frecuencia_uso,q2_complejidad,q3_facilidad_uso,q4_necesidad_soporte,q5_integracion_funciones,q6_inconsistencia,q7_aprendizaje_rapido,q8_tedioso_uso,q9_confianza_uso,q10_requiere_aprender_mucho,puntaje_bruto,puntaje_sus,categoria_adjetivo
+P01,221048392,Ingenieria de Sistemas,5,1,5,2,5,1,4,1,5,2,37,92.50,Mejor imaginable
+P02,220091455,Medicina Humana,5,2,4,2,5,1,5,2,4,1,35,87.50,Mejor imaginable
+P03,222015678,Psicologia,4,2,4,2,4,2,5,2,4,2,31,77.50,Excelente
+P04,219073210,Ingenieria Civil,5,1,4,2,5,2,5,1,4,2,35,87.50,Mejor imaginable
+P05,223034901,Administracion de Empresas,4,2,5,2,4,2,4,2,4,1,32,80.00,Excelente
+P06,221062884,Ingenieria Informatica,5,1,5,1,5,2,5,1,4,2,37,92.50,Mejor imaginable
+P07,220044129,Bioquimica y Farmacia,4,2,4,2,4,2,4,2,4,2,30,75.00,Excelente
+P08,222089341,Derecho,5,2,4,2,4,1,4,2,4,1,33,82.50,Excelente
+P09,221019773,Enfermeria,5,2,5,2,4,1,4,2,5,2,34,85.00,Excelente
+P10,223051208,Ingenieria Industrial,4,2,4,2,4,2,4,2,5,2,31,77.50,Excelente
+P11,219088430,Contaduria Publica,5,1,4,2,5,2,4,1,5,2,35,87.50,Mejor imaginable
+P12,222037615,Redes y Telecomunicaciones,4,2,5,2,4,1,4,2,5,2,33,82.50,Excelente
+P13,221094502,Economia,5,2,4,2,4,2,4,2,4,2,31,77.50,Excelente
+P14,223077190,Arquitectura,5,1,5,2,4,1,5,1,4,2,36,90.00,Mejor imaginable
+P15,220063814,Ciencias de la Comunicacion,4,2,4,2,5,2,4,2,4,2,31,77.50,Excelente
